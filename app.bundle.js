@@ -15,8 +15,8 @@ const {
 const SALON_INFO = {
   name: "THE DAMIAN LABEL",
   shortName: "TDL",
-  tagline: "Luxury Wig Revamping, Wigging & Nails Studio 💅✨",
-  phone: "0810-002-4096",
+  tagline: "Luxury Wig Revamping, Wigging & Nails Studio",
+  phone: "+234 810 002 4096",
   phoneFormatted: "+234 810 002 4096",
   whatsappUrl: "https://wa.me/2348100024096",
   email: "bookings@thedamianlabel.com",
@@ -63,6 +63,72 @@ const WhatsAppIcon = ({
 }, /*#__PURE__*/React.createElement("path", {
   d: "M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
 }));
+const VolumeOnIcon = ({
+  className = "w-4 h-4"
+}) => /*#__PURE__*/React.createElement("svg", {
+  className: className,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.8",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  viewBox: "0 0 24 24",
+  "aria-hidden": "true"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M11 5L6 9H2v6h4l5 4V5z"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M15.54 8.46a5 5 0 0 1 0 7.07"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M19.07 4.93a10 10 0 0 1 0 14.14"
+}));
+const VolumeOffIcon = ({
+  className = "w-4 h-4"
+}) => /*#__PURE__*/React.createElement("svg", {
+  className: className,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.8",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  viewBox: "0 0 24 24",
+  "aria-hidden": "true"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M11 5L6 9H2v6h4l5 4V5z"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "23",
+  y1: "9",
+  x2: "17",
+  y2: "15"
+}), /*#__PURE__*/React.createElement("line", {
+  x1: "17",
+  y1: "9",
+  x2: "23",
+  y2: "15"
+}));
+const UploadPhotoIcon = ({
+  className = "w-7 h-7"
+}) => /*#__PURE__*/React.createElement("svg", {
+  className: className,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  viewBox: "0 0 24 24",
+  "aria-hidden": "true"
+}, /*#__PURE__*/React.createElement("rect", {
+  x: "3",
+  y: "3",
+  width: "18",
+  height: "18",
+  rx: "3"
+}), /*#__PURE__*/React.createElement("circle", {
+  cx: "8.5",
+  cy: "8.5",
+  r: "1.5"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M21 15l-5-5L5 21"
+}));
 const DEFAULT_BANK_DETAILS = {
   bankName: "Moniepoint MFB",
   accountName: "THE DAMIAN LABEL",
@@ -78,183 +144,158 @@ const DEFAULT_AVAILABILITY = {
   customNotice: "Studio open Monday - Saturday. Ago Palace Way, Lagos."
 };
 const SERVICES = [
-// 1. HAIR REVAMPING
+// 1. HAIRSTYLING (from Official Pricelist)
 {
-  id: "revamp-deluxe",
-  category: "revamp",
-  name: "Luxury Deluxe Wig Revamping & Treatment",
+  id: "hair-revamp-styling",
+  category: "Hairstyling",
+  name: "Revamping & Styling",
+  price: 12000,
+  duration: "48 hrs turnaround",
+  image: "images/tdl-revamp-after.jpg"
+}, {
+  id: "hair-stretching",
+  category: "Hairstyling",
+  name: "Stretching (from ₦6,000)",
+  price: 6000,
+  duration: "24 – 48 hrs",
+  image: "images/tdl-honey-highlight-bob.jpg"
+}, {
+  id: "hair-tiwa-wig",
+  category: "Hairstyling",
+  name: "Tiwa Wig",
   price: 15000,
   duration: "48 hrs turnaround",
-  badge: "Bestseller",
-  badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-  description: "Deep clarifying wash, intensive steam hydration spa, detangling, deep conditioning mask, silicone oil treatment, and silk press restoration.",
-  image: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80"
+  image: "images/tdl-brown-pin-curls.jpg"
 }, {
-  id: "revamp-styling-curls",
-  category: "revamp",
-  name: "Wig Revamp + Bouncy Hollywood Pin Curls",
-  price: 18000,
-  duration: "48 hrs turnaround",
-  badge: "Most Requested",
-  badgeType: "bg-amber-100 text-amber-800 border border-amber-300",
-  description: "Full revamp treatment plus bouncy barrel pin curls set and held with silk clips. Long-lasting bounce and mirror shine.",
-  image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+  id: "hair-filling",
+  category: "Hairstyling",
+  name: "Filling (from ₦6,000)",
+  price: 6000,
+  duration: "2 – 4 days",
+  image: "images/tdl-lace-after-v2.jpg"
 }, {
-  id: "revamp-bone-straight",
-  category: "revamp",
-  name: "Wig Revamp + Bone Straight Silk Press",
-  price: 16000,
-  duration: "48 hrs turnaround",
-  badge: "Glass Finish",
-  badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-  description: "Restores stiff or tangled hair to featherweight, mirror-finish bone straight texture with heat protection and zero weigh-down.",
-  image: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80"
-}, {
-  id: "hair-styling-only",
-  category: "revamp",
-  name: "Hair Styling (Curls, Crimps or Blunt Cut Bob)",
+  id: "hair-wigging",
+  category: "Hairstyling",
+  name: "Wigging",
   price: 10000,
-  duration: "Same day / 24 hrs",
-  badge: "Quick Slay",
-  badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-  description: "Professional wand curls, mermaid crimps, bob trimming, or Hollywood volume waves on your already clean wig.",
-  image: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=700&q=80"
-},
-// 2. WIGGING & GLUELESS CUSTOMIZATION
-{
-  id: "wigging-glueless",
-  category: "wigging",
-  name: "Glueless Wig Customization (Ready-to-Wear)",
-  price: 20000,
+  duration: "2 – 4 days",
+  image: "images/tdl-melt-band-curls.jpg"
+}, {
+  id: "hair-glueless",
+  category: "Hairstyling",
+  name: "Glueless",
+  price: 10000,
   duration: "48 hrs turnaround",
-  badge: "No Glue Needed",
-  badgeType: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-  description: "Bleached knots, custom plucked natural hairline, elastic band attachment, and styled straight or curled. Wear and go!",
-  image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80"
+  image: "images/tdl-black-glueless-curls.jpg"
+},
+// 2. NAILS — ACRYLIC (from Official Pricelist)
+{
+  id: "nail-acrylic-short",
+  category: "Acrylic Nails",
+  name: "Acrylic — Short",
+  price: 8000,
+  duration: "60 mins",
+  image: "images/tdl-ruby-almond-nails.jpg"
 }, {
-  id: "wigging-construction",
-  category: "wigging",
-  name: "Custom Machine Wig Making (Wigging from Bundles)",
-  price: 18000,
-  duration: "3 - 4 days",
-  badge: "Flawless Fit",
-  badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-  description: "Precision machine construction using your bundles and closure/frontal. Customized to your exact head measurement with adjustable straps.",
-  image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80"
-},
-// 3. HAIR VENTILATION & LACE REPAIR
-{
-  id: "ventilation-closure",
-  category: "ventilation",
-  name: "Hair Ventilation & Lace Repair (Closure / Frontal)",
-  price: 22000,
-  duration: "3 - 5 days",
-  badge: "Save Your Wig",
-  badgeType: "bg-amber-100 text-amber-800 border border-amber-300",
-  description: "Fix balding closures, bald spots, and torn lace. We ventilate fresh human hair strand-by-strand into your lace so your wig looks brand new.",
-  image: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80"
-},
-// 4. NAILS (ACRYLICS & GEL)
-{
-  id: "nail-acrylic-full",
-  category: "nails",
-  name: "Sculpted Acrylics Full Set (Square / Coffin / Stiletto)",
-  price: 18000,
+  id: "nail-acrylic-medium",
+  category: "Acrylic Nails",
+  name: "Acrylic — Medium",
+  price: 11000,
+  duration: "75 mins",
+  image: "images/tdl-gold-french-chrome-nails.jpg"
+}, {
+  id: "nail-acrylic-long",
+  category: "Acrylic Nails",
+  name: "Acrylic — Long",
+  price: 13000,
   duration: "90 mins",
-  badge: "Hot Girl Claws",
-  badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-  description: "Crisp shaping, durable non-lifting acrylic application, high-gloss gel top coat, and nourishing cuticle oil.",
-  image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"
+  image: "images/tdl-pink-leopard-stiletto.jpg"
 }, {
-  id: "nail-gel-overlay",
-  category: "nails",
-  name: "Gel Nails & BIAB Strength Overlay",
-  price: 12000,
-  duration: "60 mins",
-  badge: "Clean Girl",
-  badgeType: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-  description: "Builder in a bottle strengthening layer over natural nails. Prevents breakage and includes long-lasting glossy gel polish.",
-  image: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80"
-}, {
-  id: "nail-french-chrome",
-  category: "nails",
-  name: "Glazed French Chrome / 3D Floral Art Acrylics",
-  price: 22000,
+  id: "nail-acrylic-xlong",
+  category: "Acrylic Nails",
+  name: "Acrylic — X-long",
+  price: 16000,
   duration: "105 mins",
-  badge: "Trending Art",
-  badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-  description: "Showstopping 3D flower charms, glazed chrome powder, or animal print French tips exactly like our flier!",
-  image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"
-}, {
-  id: "nail-pedi-deluxe",
-  category: "nails",
-  name: "Deluxe Pedicure & Foot Spa Treatment",
-  price: 14000,
-  duration: "60 mins",
-  badge: "Pamper Session",
-  badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-  description: "Exfoliating foot scrub, dead skin buffing, soothing foot massage, hot towel wrap, and neat gel polish on toes.",
-  image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80"
+  image: "images/tdl-red-stiletto-nails.jpg"
 },
-// 5. VIP SLAY COMBOS
+// 3. NAILS — GEL-X (from Official Pricelist)
 {
-  id: "combo-tdl-glowup",
-  category: "combos",
-  name: "👑 The TDL Ultimate Glow-Up Bundle",
-  price: 32000,
-  originalPrice: 37000,
-  duration: "Wig + Nails Session",
-  badge: "Save ₦5,000",
-  badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-  description: "Deluxe Wig Revamp with Bouncy Curls OR Silk Press + Sculpted Acrylic Full Set with nail art. Look like royalty!",
-  image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+  id: "nail-gelx-short",
+  category: "Gel-X Nails",
+  name: "Gel-X — Short",
+  price: 6000,
+  duration: "45 mins",
+  image: "images/tdl-ruby-almond-nails.jpg"
 }, {
-  id: "combo-glueless-nails",
-  category: "combos",
-  name: "✨ Glueless Wig Customization + Gel Nails Combo",
-  price: 28000,
-  originalPrice: 32000,
-  duration: "Wig + Nails Session",
-  badge: "Save ₦4,000",
-  badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-  description: "Ready-to-wear glueless customization (bleached knots, plucked hairline & band) + BIAB Gel Manicure.",
-  image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=80"
+  id: "nail-gelx-medium",
+  category: "Gel-X Nails",
+  name: "Gel-X — Medium",
+  price: 8000,
+  duration: "60 mins",
+  image: "images/tdl-pink-polkadot-french.jpg"
+}, {
+  id: "nail-gelx-long",
+  category: "Gel-X Nails",
+  name: "Gel-X — Long",
+  price: 11000,
+  duration: "75 mins",
+  image: "images/tdl-silver-cateye-french.jpg"
+}, {
+  id: "nail-gelx-xlong",
+  category: "Gel-X Nails",
+  name: "Gel-X — X-long",
+  price: 12000,
+  duration: "90 mins",
+  image: "images/tdl-red-white-swirl-stiletto.jpg"
+},
+// 4. TOE (from Official Pricelist)
+{
+  id: "toe-big-toe",
+  category: "Toe",
+  name: "Toe — Big toe",
+  price: 4000,
+  duration: "30 mins",
+  image: "images/tdl-polkadot-nail-art.jpg"
+}, {
+  id: "toe-painting",
+  category: "Toe",
+  name: "Toe — Painting",
+  price: 3000,
+  duration: "30 mins",
+  image: "images/tdl-ruby-almond-nails.jpg"
+}, {
+  id: "toe-acrylic",
+  category: "Toe",
+  name: "Toe — Acrylic",
+  price: 10000,
+  duration: "60 mins",
+  image: "images/tdl-3d-floral-mix-nails.jpg"
 }];
 const ADDONS = [{
-  id: "addon-3d-art",
-  name: "3D Floral Art & Crystals (2 nails)",
-  price: 3000,
+  id: "design-chrome",
+  name: "Chrome (per finger)",
+  price: 250,
   appliesTo: "nails"
 }, {
-  id: "addon-chrome",
-  name: "Glazed Donut / Chrome Finish",
-  price: 2500,
+  id: "design-charm",
+  name: "Charm (per finger)",
+  price: 250,
   appliesTo: "nails"
 }, {
-  id: "addon-french",
-  name: "French Tips / Animal Print Tips",
-  price: 2500,
+  id: "design-3d-flower",
+  name: "3D flower (per finger)",
+  price: 250,
   appliesTo: "nails"
 }, {
-  id: "addon-extra-length",
-  name: "XXL Extra Length Acrylics",
-  price: 3000,
+  id: "design-blooming-gel",
+  name: "Blooming gel (per finger)",
+  price: 250,
   appliesTo: "nails"
 }, {
-  id: "addon-dye-black",
-  name: "Jet Black Wig Coloring / Dyeing",
-  price: 8000,
-  appliesTo: "revamp"
-}, {
-  id: "addon-bleach-knots",
-  name: "Lace Knots Bleaching & Tinting",
-  price: 5000,
-  appliesTo: "wigging"
-}, {
-  id: "addon-express",
-  name: "Express 24-Hour Revamp Rush Fee",
-  price: 6000,
-  appliesTo: "revamp"
+  id: "design-french-tip",
+  name: "French-tip (per finger)",
+  price: 200,
+  appliesTo: "nails"
 }];
 const PROMO_CODES = {
   "TDL10": {
@@ -304,10 +345,10 @@ const PROMO_CODES = {
 // The 15% Jackpot is ultra-rare (~0.05% odds with gatekeeper) - very hard to get!
 const WHEEL_PRIZES = [{
   id: "close1",
-  label: "So Close! 💋",
+  label: "So Close",
   line1: "SO CLOSE",
-  line2: "💋",
-  desc: "Aw, so close! No discount this time, but you're already 100% gorgeous babe!",
+  line2: "",
+  desc: "Aw, so close! No discount this time — thank you for visiting TDL.",
   color: "#ec4899",
   text: "#ffffff",
   isDiscount: false,
@@ -316,7 +357,7 @@ const WHEEL_PRIZES = [{
   id: "slay1k",
   label: "₦1,000 OFF",
   line1: "₦1,000",
-  line2: "OFF 💖",
+  line2: "OFF",
   desc: "You won ₦1,000 OFF any revamp or nail service!",
   code: "SLAY1K",
   color: "#e11d48",
@@ -325,40 +366,40 @@ const WHEEL_PRIZES = [{
   weight: 10
 }, {
   id: "tryagain",
-  label: "Try Tomorrow ✨",
+  label: "Try Tomorrow",
   line1: "TRY AGAIN",
-  line2: "✨",
-  desc: "Luck is saving up for you! Spin again on your next visit!",
+  line2: "",
+  desc: "Luck is saving up for you. Spin again on your next visit.",
   color: "#8b5cf6",
   text: "#ffffff",
   isDiscount: false,
   weight: 35
 }, {
   id: "tip",
-  label: "Hair Tip 🌸",
+  label: "Hair Tip",
   line1: "HAIR TIP",
-  line2: "🌸",
-  desc: "Slay Tip: Sleep with a satin bonnet to keep your steam revamp glossy & bouncy for weeks!",
+  line2: "",
+  desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.",
   color: "#10b981",
   text: "#ffffff",
   isDiscount: false,
   weight: 20
 }, {
   id: "almost",
-  label: "Almost! 💅",
+  label: "Almost!",
   line1: "ALMOST!",
-  line2: "💅",
-  desc: "Just missed the jackpot slice! Our stylists are waiting to pamper your hair!",
+  line2: "",
+  desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.",
   color: "#f43f5e",
   text: "#ffffff",
   isDiscount: false,
   weight: 35
 }, {
   id: "slay2k",
-  label: "₦2,000 OFF 💖",
+  label: "₦2,000 OFF",
   line1: "₦2,000",
-  line2: "OFF ✨",
-  desc: "Rare Win! ₦2,000 OFF your luxury revamp & styling!",
+  line2: "OFF",
+  desc: "Rare win: ₦2,000 OFF your revamp and styling.",
   code: "SLAY2K",
   color: "#d946ef",
   text: "#ffffff",
@@ -366,20 +407,20 @@ const WHEEL_PRIZES = [{
   weight: 6
 }, {
   id: "perk",
-  label: "VIP Perk 👑",
+  label: "VIP Perk",
   line1: "VIP PERK",
-  line2: "👑",
-  desc: "Complimentary cuticle oil & shine mist with your appointment!",
+  line2: "",
+  desc: "Complimentary cuticle oil and shine mist with your appointment.",
   color: "#f59e0b",
   text: "#ffffff",
   isDiscount: false,
   weight: 20
 }, {
   id: "jackpot15",
-  label: "15% JACKPOT 🏆",
+  label: "15% JACKPOT",
   line1: "15% OFF",
-  line2: "JACKPOT 🏆",
-  desc: "JACKPOT WINNER! 15% OFF your entire luxury appointment!",
+  line2: "JACKPOT",
+  desc: "JACKPOT WINNER: 15% OFF your entire appointment!",
   code: "LAGOSBABE",
   color: "#be123c",
   text: "#ffffff",
@@ -388,65 +429,162 @@ const WHEEL_PRIZES = [{
 }];
 const TRANSFORMATIONS = [{
   id: "revamp",
-  title: "Bone Straight Steam Wash & Revamp",
-  tag: "Tangled ➡️ Glass Hair",
-  beforeImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85",
-  afterImage: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=85",
-  beforeDesc: "Frizzy, heat-damaged, matte, dry synthetic/human hair with heavy tangles.",
-  afterDesc: "Deep steam treated, bone-straight silk press with ultra-mirror shine & fluid movement.",
-  price: 10000,
-  serviceId: "revamp-1"
+  title: "Wig Revamp & Bouncy Pin Curls",
+  tag: "Frizzy → Glossy Pin Curls",
+  beforeImage: "images/tdl-revamp-before.jpg?v=2",
+  afterImage: "images/tdl-revamp-after.jpg",
+  beforeDesc: "Dry, puffy, frizzy, unstyled wig with tangled waves and dull texture.",
+  afterDesc: "Deep steam washed, silky smooth, customized hairline and pinned into glossy, bouncy barrel curls.",
+  price: 12000,
+  serviceId: "hair-revamp-styling"
 }, {
   id: "ventilation",
-  title: "HD Frontal Ventilation & Knot Bleaching",
-  tag: "Bald Patches ➡️ Seamless Hairline",
-  beforeImage: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=85",
-  afterImage: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=85",
-  beforeDesc: "Shedded lace, harsh black knots, over-plucked bald frontal gaps.",
-  afterDesc: "Strand-by-strand needle ventilation, bleached invisible knots & customized scalp melt.",
+  title: "HD Frontal Ventilation & Lace Customization",
+  tag: "Frizzy & Raw → Sleek Hairline",
+  beforeImage: "images/tdl-lace-after-v2.jpg",
+  afterImage: "images/tdl-lace-before-v2.jpg",
+  beforeDesc: "Dry, puffy, frizzy wig with an unstyled, bulky hairline and rough edges.",
+  afterDesc: "Smoothly laid, pre-plucked natural lace hairline with sleek defined curls and a seamless melt.",
   price: 18000,
-  serviceId: "vent-1"
+  serviceId: "hair-filling"
 }, {
   id: "nails",
-  title: "Luxury Acrylic Full Set & Gel Polish",
-  tag: "Bare Nails ➡️ Stiletto French Ombre",
-  beforeImage: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=85",
-  afterImage: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=85",
-  beforeDesc: "Short, chipped, bare natural nails without structure.",
-  afterDesc: "Crisp almond/stiletto acrylic extensions with blush ombre, 3D charms & glossy topcoat.",
-  price: 15000,
-  serviceId: "nail-1"
+  title: "Sculpted Acrylic Stiletto & French Swirl",
+  tag: "Raw Tips → Red & White French Swirl",
+  beforeImage: "images/tdl-nails-before.jpg",
+  afterImage: "images/tdl-nails-after.jpg",
+  beforeDesc: "Raw prepped nail tips prior to acrylic sculpting, shaping, and gel artistry.",
+  afterDesc: "Smooth sculpted long stiletto acrylics with blush nude base, red & white swirl French tips, and high-gloss topcoat.",
+  price: 13000,
+  serviceId: "nail-acrylic-long"
+}];
+const STUDIO_WORK_SLIDES = [
+// ── HAIR & WIGS (ROW 1) ─────────────────────────────
+{
+  group: "hair",
+  image: "images/tdl-black-glueless-curls.jpg",
+  category: "Glueless Wigging",
+  title: "Customized Lace Hairline & Pin Curls",
+  caption: "Seamless lace customization, elastic band install, and glossy barrel pin curls ready to wear."
+}, {
+  group: "hair",
+  image: "images/tdl-brown-pin-curls.jpg",
+  category: "Hair Revamping",
+  title: "Honey-Brown Bouncy Pin Curls",
+  caption: "Deep steam revamp and structured pin curls set for lasting shine and fluid volume."
+}, {
+  group: "hair",
+  image: "images/tdl-honey-highlight-bob.jpg",
+  category: "Silk Press Bob",
+  title: "Honey-Highlighted Blunt Bob",
+  caption: "Mirror-smooth silk press finish with warm honey highlights and a crisp blunt bob trim."
+}, {
+  group: "hair",
+  image: "images/tdl-melt-band-curls.jpg",
+  category: "Lace Customization",
+  title: "Middle-Part Melt Band & Curls",
+  caption: "Customized natural part, invisible bleached knots, elastic melt band, and soft curls."
+}, {
+  group: "hair",
+  image: "images/tdl-revamp-after.jpg",
+  category: "Wig Revamp",
+  title: "Glossy Steam Revamp & Pin Curls",
+  caption: "Restored silky texture and glossy barrel pin curls pinned to hold all week."
+}, {
+  group: "hair",
+  image: "images/tdl-deep-wave-curls.jpg",
+  fit: "contain",
+  category: "Pixie Curls",
+  title: "Side-Part Pixie Curl Lace Wig",
+  caption: "Defined, bouncy pixie curls with a clean side part and seamless customized hairline."
+},
+// ── NAILS & NAIL ART (ROW 2) ────────────────────────
+{
+  group: "nails",
+  image: "images/tdl-3d-floral-mix-nails.jpg",
+  category: "3D Nail Art",
+  title: "3D Floral, Leopard & Zebra French Mix",
+  caption: "Sculpted 3D pink blooms, animal print French tips, and textured hot-pink acrylic accents."
+}, {
+  group: "nails",
+  image: "images/tdl-pink-leopard-stiletto.jpg",
+  category: "French Stiletto",
+  title: "Hot-Pink Leopard French Stiletto",
+  caption: "Sharp nude stiletto base finished with playful hot-pink leopard print French tips."
+}, {
+  group: "nails",
+  image: "images/tdl-red-white-swirl-stiletto.jpg",
+  category: "Swirl French",
+  title: "Red & White Swirl French Stiletto",
+  caption: "Sleek stiletto extensions with hand-painted crimson and milky-white abstract French swirls."
+}, {
+  group: "nails",
+  image: "images/tdl-gold-french-chrome-nails.jpg",
+  category: "Chrome French",
+  title: "Ruby & Gold Chrome French Tips",
+  caption: "Soft blush almond base finished with deep ruby shimmer tips and raised gold chrome accents."
+}, {
+  group: "nails",
+  image: "images/tdl-silver-cateye-french.jpg",
+  category: "Cat-Eye French",
+  title: "Velvet Silver Cat-Eye Almond Tips",
+  caption: "Magnetic shimmer cat-eye finish paired with crisp white French tips."
+}, {
+  group: "nails",
+  image: "images/tdl-pastel-polkadot-stiletto.jpg",
+  category: "Custom Art",
+  title: "Pastel Polka-Dot Stiletto Set",
+  caption: "Trendy mismatched butter-yellow, baby-blue, and espresso polka-dot stiletto tips."
+}, {
+  group: "nails",
+  image: "images/tdl-red-stiletto-nails.jpg",
+  category: "Sculpted Acrylics",
+  title: "Crimson Stiletto Full Set",
+  caption: "Long sculpted stiletto extensions with mirror-gloss crimson gel finish."
+}, {
+  group: "nails",
+  image: "images/tdl-ruby-almond-nails.jpg",
+  category: "Gel & BIAB",
+  title: "Velvet Ruby Almond Overlay",
+  caption: "Rich burgundy shimmer almond nails with clean cuticle work and high-gloss top coat."
+}, {
+  group: "nails",
+  image: "images/tdl-pink-polkadot-french.jpg",
+  category: "French Art",
+  title: "Matte Blush & Red Polka-Dot Almond",
+  caption: "Soft matte pink base topped with clean white French tips and dainty red polka dots."
+}, {
+  group: "nails",
+  image: "images/tdl-polkadot-nail-art.jpg",
+  category: "Custom Nail Art",
+  title: "Multi-Color Polka-Dot Square Set",
+  caption: "Hand-painted graphic polka-dot acrylics with crisp square shaping."
 }];
 const SOCIAL_PROOF_EVENTS = [{
   client: "Faustina",
   area: "Ago Palace Way",
   service: "Bone Straight Revamp & Steam",
-  time: "2m ago",
-  icon: "✨"
+  time: "2m ago"
 }, {
   client: "Stephanie",
   area: "Surulere, Lagos",
   service: "Acrylic Full Set with Chrome",
-  time: "7m ago",
-  icon: "💅"
+  time: "7m ago"
 }, {
   client: "Blessing",
   area: "Festac Town",
   service: "Glueless Wigging & Scalp Melt",
-  time: "14m ago",
-  icon: "👑"
+  time: "14m ago"
 }, {
   client: "Zainab",
   area: "Lekki Phase 1",
   service: "Frontal Ventilation & Bleach Knots",
-  time: "22m ago",
-  icon: "🪡"
+  time: "22m ago"
 }, {
   client: "Kemi",
   area: "Ikeja",
   service: "VIP Luxury Slay Combo",
-  time: "35m ago",
-  icon: "💖"
+  time: "35m ago"
 }];
 function formatNaira(amount) {
   return "₦" + Number(amount || 0).toLocaleString();
@@ -545,7 +683,7 @@ class AppErrorBoundary extends React.Component {
           fontSize: 13,
           cursor: "pointer"
         }
-      }, "Reload Studio 💅"));
+      }, "Reload Studio"));
     }
     return this.props.children;
   }
@@ -628,22 +766,38 @@ function App() {
   const lastLogoClickRef = useRef(0);
   const logoClicksRef = useRef(0);
 
-  // Style Quiz State
-  const [quizState, setQuizState] = useState({
-    wigCondition: null,
-    styleGoal: null,
-    nailGoal: null
-  });
-  const [quizResult, setQuizResult] = useState(null);
+  // FAQ & Aftercare Guide State
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [aftercareTab, setAftercareTab] = useState("wigs"); // "wigs" | "nails"
 
   // Admin & Storage
   const [adminBookings, setAdminBookings] = useState([]);
   const [emailSettings, setEmailSettings] = useState({
     enabled: false,
+    ownerEmail: "",
     serviceId: "",
     templateId: "",
+    ownerTemplateId: "",
     publicKey: ""
   });
+  const [isSendingTestEmail, setIsSendingTestEmail] = useState(false);
+
+  // Custom Order & Multi-Photo Upload State (Nails & Wigs)
+  const [inspoType, setInspoType] = useState("nails"); // "nails" | "wig"
+  const [nailInspoPhotos, setNailInspoPhotos] = useState([]); // [{ id, file, url, label, isGallery, title }]
+  const [isDraggingInspo, setIsDraggingInspo] = useState(false);
+  const [nailInspoForm, setNailInspoForm] = useState({
+    name: "",
+    phone: "",
+    shape: "Almond",
+    length: "Medium",
+    wigService: "Revamping & Styling",
+    wigLength: "",
+    preferredDate: "",
+    notes: ""
+  });
+  const nailInspoInputRef = useRef(null);
+  const nailInspoSectionRef = useRef(null);
 
   // Studio Availability & Working Days Management (Owner Controlled)
   const [availability, setAvailability] = useState(() => {
@@ -663,9 +817,9 @@ function App() {
   const [toasts, setToasts] = useState([]);
   const [newsletterEmail, setNewsletterEmail] = useState("");
 
-  // Studio Background Music State - starts minimized on mobile to prevent overlapping
+  // Studio Background Music State - plays very faintly as subtle ambient sound (no bottom-left widget)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-  const [musicVolume, setMusicVolume] = useState(0.40);
+  const [musicVolume, setMusicVolume] = useState(0.05);
   const [isMusicMinimized, setIsMusicMinimized] = useState(() => {
     try {
       return typeof window !== "undefined" ? window.innerWidth < 768 : true;
@@ -687,13 +841,24 @@ function App() {
     try {
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("tdl_music_title");
-        if (saved && saved !== "TDL Luxury Slay Beats ✨") return saved;
+        if (saved && saved !== "TDL Luxury Slay Beats") return saved;
       }
     } catch (e) {}
-    return "Jorja Smith - The One (Instrumental) ✨";
+    return "Jorja Smith - The One (Instrumental)";
   });
   const musicAudioRef = useRef(null);
   const musicFileInputRef = useRef(null);
+
+  // Studio Work Gallery Lightbox State
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = e => {
+      if (e.key === "Escape") setLightboxIndex(null);else if (e.key === "ArrowRight") setLightboxIndex(prev => (prev + 1) % STUDIO_WORK_SLIDES.length);else if (e.key === "ArrowLeft") setLightboxIndex(prev => (prev - 1 + STUDIO_WORK_SLIDES.length) % STUDIO_WORK_SLIDES.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIndex]);
 
   // 1. LUCKY SLAY WHEEL STATE
   const [isSpinWheelOpen, setIsSpinWheelOpen] = useState(false);
@@ -722,7 +887,7 @@ function App() {
 
   // 3. LIVE SOCIAL PROOF TICKER
   const [socialProofIndex, setSocialProofIndex] = useState(0);
-  const [isSocialProofVisible, setIsSocialProofVisible] = useState(true);
+  const [isSocialProofVisible, setIsSocialProofVisible] = useState(false);
 
   // 4. MOBILE STICKY BOOKING BAR
   const [showMobileStickyBar, setShowMobileStickyBar] = useState(false);
@@ -736,7 +901,7 @@ function App() {
     try {
       if (typeof window !== "undefined") {
         const audio = new Audio("cute-chime.wav");
-        audio.volume = 0.55;
+        audio.volume = 0.08;
         const p = audio.play();
         if (p && p.catch) p.catch(() => {});
       }
@@ -838,28 +1003,270 @@ function App() {
   const triggerBrowserNotification = booking => {
     try {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-        new Notification("New Appointment Submitted! 💅✨", {
+        new Notification("New Appointment Submitted!", {
           body: `${booking.clientName} booked ${booking.serviceName} (${booking.date} @ ${booking.time}). Amount: ₦${booking.amountPaidOnline || booking.depositPaid || 0}`,
           icon: "flier.jpg"
         });
       }
     } catch (e) {}
   };
+  const buildOwnerBookingWhatsAppUrl = booking => {
+    const addonsText = booking.addons && booking.addons.length > 0 ? booking.addons.join(", ") : "None";
+    const lines = [`NEW BOOKING — THE DAMIAN LABEL`, `Ref: #${booking.id}`, `Client: ${booking.clientName}`, `Phone: ${booking.clientPhone}`, `Email: ${booking.clientEmail}`, booking.clientInstagram && booking.clientInstagram !== "None" ? `Instagram: ${booking.clientInstagram}` : null, `Service: ${booking.serviceName}`, `Add-ons: ${addonsText}`, `Date & Time: ${formatReadableDate(booking.date)} at ${booking.time}`, `Mode: ${booking.deliveryMode}`, `Total Value: ${formatNaira(booking.finalTotal)}`, `Paid Online: ${formatNaira(booking.amountPaidOnline || booking.depositPaid || 0)}`, booking.dueAtSalon > 0 ? `Balance Due: ${formatNaira(booking.dueAtSalon)}` : null, booking.paymentReference ? `Payment Ref: ${booking.paymentReference}` : null, booking.notes ? `Notes: ${booking.notes}` : null, `Please find my payment proof attached to confirm my slot.`].filter(Boolean);
+    return `https://wa.me/2348100024096?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+  const handleSaveEmailSettings = updated => {
+    setEmailSettings(updated);
+    try {
+      localStorage.setItem("tdl_emailjs", JSON.stringify(updated));
+    } catch (e) {}
+  };
   const tryDispatchEmailReceipt = booking => {
     try {
-      if (typeof window !== "undefined" && window.emailjs && emailSettings && emailSettings.enabled && emailSettings.publicKey) {
+      if (typeof window === "undefined" || !window.emailjs || !emailSettings || !emailSettings.enabled || !emailSettings.publicKey || !emailSettings.serviceId) {
+        return;
+      }
+      const commonParams = {
+        booking_id: booking.id,
+        client_name: booking.clientName,
+        client_email: booking.clientEmail,
+        client_phone: booking.clientPhone,
+        phone: booking.clientPhone,
+        client_instagram: booking.clientInstagram || "None",
+        service_name: booking.serviceName,
+        addons: booking.addons && booking.addons.length > 0 ? booking.addons.join(", ") : "None",
+        booking_date: formatReadableDate(booking.date),
+        booking_time: booking.time,
+        delivery_mode: booking.deliveryMode,
+        total_amount: formatNaira(booking.finalTotal),
+        amount_paid: formatNaira(booking.amountPaidOnline || booking.depositPaid || 0),
+        balance_due: formatNaira(booking.dueAtSalon || 0),
+        payment_ref: booking.paymentReference || "N/A",
+        notes: booking.notes || "None",
+        status: booking.status || "Pending Verification"
+      };
+
+      // 1. Client receipt email
+      if (emailSettings.templateId && booking.clientEmail) {
         window.emailjs.send(emailSettings.serviceId, emailSettings.templateId, {
+          ...commonParams,
           to_name: booking.clientName,
           to_email: booking.clientEmail,
-          service_name: booking.serviceName,
-          booking_id: booking.id,
-          booking_date: booking.date,
-          booking_time: booking.time,
-          amount_paid: booking.amountPaidOnline,
-          phone: booking.clientPhone
-        }, emailSettings.publicKey);
+          reply_to: emailSettings.ownerEmail || SALON_INFO.email
+        }, emailSettings.publicKey).catch(err => console.warn("Client email send failed:", err));
       }
-    } catch (e) {}
+
+      // 2. Owner new booking alert email
+      const ownerRecipient = (emailSettings.ownerEmail || "").trim();
+      const ownerTemplate = (emailSettings.ownerTemplateId || emailSettings.templateId || "").trim();
+      if (ownerRecipient && ownerTemplate) {
+        window.emailjs.send(emailSettings.serviceId, ownerTemplate, {
+          ...commonParams,
+          to_name: "The Damian Label Studio",
+          to_email: ownerRecipient,
+          reply_to: booking.clientEmail || ownerRecipient,
+          subject: `New Booking #${booking.id} — ${booking.clientName}`
+        }, emailSettings.publicKey).catch(err => console.warn("Owner email alert failed:", err));
+      }
+    } catch (e) {
+      console.warn("Email dispatch error:", e);
+    }
+  };
+  const handleSendTestEmailAlert = () => {
+    if (!window.emailjs) {
+      showToast("EmailJS library not loaded yet. Please refresh and try again.", "warning");
+      return;
+    }
+    if (!emailSettings.serviceId || !emailSettings.publicKey || !(emailSettings.ownerTemplateId || emailSettings.templateId) || !emailSettings.ownerEmail) {
+      showToast("Enter your Owner Email, Service ID, Template ID, and Public Key first.", "warning");
+      return;
+    }
+    setIsSendingTestEmail(true);
+    const tpl = (emailSettings.ownerTemplateId || emailSettings.templateId).trim();
+    window.emailjs.send(emailSettings.serviceId.trim(), tpl, {
+      to_name: "The Damian Label Studio",
+      to_email: emailSettings.ownerEmail.trim(),
+      reply_to: emailSettings.ownerEmail.trim(),
+      client_name: "Test Client",
+      client_email: emailSettings.ownerEmail.trim(),
+      client_phone: "+234 810 002 4096",
+      phone: "+234 810 002 4096",
+      client_instagram: "@the_damian_label",
+      service_name: "Test Booking Notification",
+      addons: "None",
+      booking_id: "TDL-TEST",
+      booking_date: formatReadableDate(new Date().toISOString().slice(0, 10)),
+      booking_time: "12:00 PM",
+      delivery_mode: "In-Studio Session",
+      total_amount: formatNaira(15000),
+      amount_paid: formatNaira(5000),
+      balance_due: formatNaira(10000),
+      payment_ref: "TEST-REF",
+      notes: "This is a test booking notification from your Owner Portal.",
+      status: "Test Alert"
+    }, emailSettings.publicKey.trim()).then(() => {
+      setIsSendingTestEmail(false);
+      showToast(`Test booking alert sent to ${emailSettings.ownerEmail}!`, "success");
+    }).catch(err => {
+      setIsSendingTestEmail(false);
+      console.warn("Test email error:", err);
+      showToast("Could not send test email. Double-check your EmailJS keys and template.", "warning");
+    });
+  };
+
+  // Custom Order Multi-Photo Handlers (Nails & Wigs, up to 6 photos)
+  const handleAddInspoFiles = fileList => {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    const valid = incoming.filter(file => {
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("Skipped non-image file. Please upload JPG, PNG, WEBP, or HEIC.", "warning");
+        return false;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast(`"${file.name}" is over 15 MB. Please choose a smaller image.`, "warning");
+        return false;
+      }
+      return true;
+    });
+    if (!valid.length) return;
+    setNailInspoPhotos(prev => {
+      const remaining = Math.max(0, 6 - prev.length);
+      if (remaining === 0) {
+        showToast("Maximum of 6 photos reached. Remove one to add another.", "warning");
+        return prev;
+      }
+      const slice = valid.slice(0, remaining);
+      const added = slice.map((file, i) => {
+        const idx = prev.length + i;
+        const defaultLabel = inspoType === "wig" ? idx === 0 ? "Current Wig State" : idx === 1 ? "Desired Style" : idx === 2 ? "Lace / Hairline" : "Extra Reference" : idx === 0 ? "Nail Reference" : "Extra Reference";
+        return {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          url: URL.createObjectURL(file),
+          label: defaultLabel,
+          isGallery: false,
+          title: file.name
+        };
+      });
+      if (valid.length > remaining) {
+        showToast(`Added ${added.length} photo(s) (6 max allowed).`, "info");
+      } else {
+        showToast(`Added ${added.length} photo${added.length > 1 ? "s" : ""}!`, "success");
+      }
+      return [...prev, ...added];
+    });
+    if (nailInspoInputRef.current) nailInspoInputRef.current.value = "";
+  };
+  const handleRemoveInspoPhoto = id => {
+    setNailInspoPhotos(prev => {
+      const target = prev.find(p => p.id === id);
+      if (target && !target.isGallery && target.url && target.url.startsWith("blob:")) {
+        try {
+          URL.revokeObjectURL(target.url);
+        } catch (e) {}
+      }
+      return prev.filter(p => p.id !== id);
+    });
+  };
+  const handleUpdateInspoPhotoLabel = (id, label) => {
+    setNailInspoPhotos(prev => prev.map(p => p.id === id ? {
+      ...p,
+      label
+    } : p));
+  };
+  const handleClearNailInspo = () => {
+    nailInspoPhotos.forEach(p => {
+      if (!p.isGallery && p.url && p.url.startsWith("blob:")) {
+        try {
+          URL.revokeObjectURL(p.url);
+        } catch (e) {}
+      }
+    });
+    setNailInspoPhotos([]);
+    if (nailInspoInputRef.current) nailInspoInputRef.current.value = "";
+  };
+  const handleUseGalleryLook = item => {
+    if (!item) return;
+    const catLower = (item.category || "").toLowerCase();
+    const isWig = catLower.includes("wig") || catLower.includes("hair") || catLower.includes("revamp");
+    setInspoType(isWig ? "wig" : "nails");
+    setNailInspoPhotos(prev => {
+      // Avoid adding duplicate gallery photo
+      if (prev.some(p => p.url === item.image)) return prev;
+      const capped = prev.length >= 6 ? prev.slice(0, 5) : prev;
+      return [{
+        id: `gallery-${Date.now()}`,
+        file: null,
+        url: item.image,
+        label: isWig ? "Desired Style" : "Nail Reference",
+        isGallery: true,
+        title: `${item.title} (${item.category})`
+      }, ...capped];
+    });
+    const titleLower = (item.title || "").toLowerCase();
+    let detectedShape = nailInspoForm.shape;
+    if (!isWig) {
+      if (titleLower.includes("stiletto")) detectedShape = "Stiletto";else if (titleLower.includes("coffin")) detectedShape = "Coffin";else if (titleLower.includes("square")) detectedShape = "Square";else if (titleLower.includes("almond")) detectedShape = "Almond";
+    }
+    setNailInspoForm(prev => ({
+      ...prev,
+      shape: detectedShape,
+      notes: `Inspired by "${item.title}" (${item.category}) from your gallery. Custom changes I'd like: `
+    }));
+    setLightboxIndex(null);
+    showToast(`Added "${item.title}" to your custom order! Add more photos if you like.`, "success");
+    setTimeout(() => {
+      const target = nailInspoSectionRef.current || document.getElementById("nail-inspo");
+      if (target) target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 120);
+  };
+  const buildNailInspoCaption = () => {
+    const isWig = inspoType === "wig";
+    const uploadedFilesCount = nailInspoPhotos.filter(p => Boolean(p.file)).length;
+    const photoSummary = nailInspoPhotos.length > 0 ? nailInspoPhotos.map((p, i) => `${i + 1}. ${p.label}${p.isGallery ? ` — Gallery: ${p.title}` : ""}`).join("\n") : null;
+    const lines = [isWig ? "CUSTOM WIG ORDER REQUEST — THE DAMIAN LABEL" : "CUSTOM NAIL ORDER REQUEST — THE DAMIAN LABEL", nailInspoForm.name ? `Name: ${nailInspoForm.name}` : null, nailInspoForm.phone ? `Phone: ${nailInspoForm.phone}` : null, isWig ? `Service Needed: ${nailInspoForm.wigService}` : `Preferred Shape: ${nailInspoForm.shape}`, isWig ? nailInspoForm.wigLength ? `Wig Length / Lace: ${nailInspoForm.wigLength}` : null : `Preferred Length: ${nailInspoForm.length}`, nailInspoForm.preferredDate ? `Preferred Date: ${formatReadableDate(nailInspoForm.preferredDate)}` : null, nailInspoForm.notes ? `Customization / Notes: ${nailInspoForm.notes}` : null, photoSummary ? `\nPhotos (${nailInspoPhotos.length}):\n${photoSummary}` : null, uploadedFilesCount > 0 ? `\n(${uploadedFilesCount} photo${uploadedFilesCount > 1 ? "s" : ""} attached / ready to send for quote & booking.)` : "\nPlease confirm pricing and availability for this customized look."].filter(Boolean);
+    return lines.join("\n");
+  };
+  const uploadedInspoFiles = nailInspoPhotos.map(p => p.file).filter(Boolean);
+  const canShareInspoFile = (() => {
+    try {
+      return Boolean(uploadedInspoFiles.length > 0 && typeof navigator !== "undefined" && navigator.share && navigator.canShare && navigator.canShare({
+        files: uploadedInspoFiles
+      }));
+    } catch (e) {
+      return false;
+    }
+  })();
+  const handleShareNailInspoPhoto = async () => {
+    if (!uploadedInspoFiles.length) {
+      showToast("Upload at least one photo first.", "warning");
+      return;
+    }
+    const caption = buildNailInspoCaption();
+    try {
+      await navigator.share({
+        title: inspoType === "wig" ? "Custom Wig Order — The Damian Label" : "Custom Nail Order — The Damian Label",
+        text: caption,
+        files: uploadedInspoFiles
+      });
+      showToast("Shared! Choose WhatsApp to send your photos straight to the studio.", "success");
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        window.open(`https://wa.me/2348100024096?text=${encodeURIComponent(caption)}`, "_blank");
+      }
+    }
+  };
+  const handleSendNailInspoWhatsApp = () => {
+    const caption = buildNailInspoCaption();
+    const url = `https://wa.me/2348100024096?text=${encodeURIComponent(caption)}`;
+    window.open(url, "_blank");
+    if (uploadedInspoFiles.length > 0) {
+      showToast(`WhatsApp opened — tap the attach icon to send your ${uploadedInspoFiles.length} uploaded photo${uploadedInspoFiles.length > 1 ? "s" : ""}.`, "info");
+    }
   };
   const showToast = (message, type = "info") => {
     const id = Date.now() + Math.random();
@@ -883,12 +1290,12 @@ function App() {
     if (isPlayingMusic) {
       audio.pause();
       setIsPlayingMusic(false);
-      showToast("Music paused ⏸️", "info");
+      showToast("Music paused", "info");
     } else {
       audio.volume = musicVolume;
       audio.play().then(() => {
         setIsPlayingMusic(true);
-        showToast("Playing Studio Slay Music! 🎵✨", "success");
+        showToast("Playing Studio Slay Music!", "success");
       }).catch(e => {
         console.warn("Audio play blocked:", e);
       });
@@ -918,12 +1325,12 @@ function App() {
           setIsPlayingMusic(true);
         }).catch(() => {});
       }
-      showToast(`Loaded song: ${title}! 🎶✨`, "success");
+      showToast(`Loaded song: ${title}!`, "success");
     }
   };
   const handleResetToDefaultMusic = () => {
     setMusicTrack("studio-music.mp3");
-    setMusicTrackTitle("Jorja Smith - The One (Instrumental) ✨");
+    setMusicTrackTitle("Jorja Smith - The One (Instrumental)");
     try {
       localStorage.removeItem("tdl_music_track");
       localStorage.removeItem("tdl_music_title");
@@ -935,7 +1342,7 @@ function App() {
         setIsPlayingMusic(true);
       }).catch(() => {});
     }
-    showToast("Reset to Jorja Smith - The One (Instrumental)! 💖", "success");
+    showToast("Reset to Jorja Smith - The One (Instrumental)!", "success");
   };
 
   // ==========================================
@@ -1004,44 +1411,10 @@ function App() {
       once: true,
       passive: true
     });
-
-    // 3. Interactive Sparkle Cursor Trail
-    let lastSparkleTime = 0;
-    const spawnSparkle = (x, y) => {
-      const now = Date.now();
-      if (now - lastSparkleTime < 50) return;
-      lastSparkleTime = now;
-      const icons = ["✨", "💖", "💅", "🌸", "⭐", "💋", "👑"];
-      const icon = icons[Math.floor(Math.random() * icons.length)];
-      const el = document.createElement("span");
-      el.className = "sparkle-particle";
-      el.innerText = icon;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.style.fontSize = `${Math.floor(Math.random() * 10 + 14)}px`;
-      document.body.appendChild(el);
-      setTimeout(() => {
-        el.remove();
-      }, 850);
-    };
-    const handleMouseMove = e => spawnSparkle(e.clientX, e.clientY);
-    const handleTouchMove = e => {
-      if (e.touches && e.touches[0]) {
-        spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    };
-    window.addEventListener("mousemove", handleMouseMove, {
-      passive: true
-    });
-    window.addEventListener("touchmove", handleTouchMove, {
-      passive: true
-    });
     return () => {
       window.removeEventListener("click", handleFirstGesture);
       window.removeEventListener("touchstart", handleFirstGesture);
       window.removeEventListener("scroll", handleFirstGesture);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("touchmove", handleTouchMove);
     };
   }, []);
 
@@ -1091,7 +1464,7 @@ function App() {
   const handleSpinWheel = () => {
     if (isSpinning) return;
     if (spinCount >= 2) {
-      showToast("You've used your 2 spins for today! Come back tomorrow or book your slay now! 💖", "warning");
+      showToast("You've used your 2 spins for today. Come back tomorrow or book an appointment.", "warning");
       return;
     }
     const nextCount = spinCount + 1;
@@ -1125,7 +1498,7 @@ function App() {
     if (prizeIndex === 7 || WHEEL_PRIZES[prizeIndex]?.id === "jackpot15") {
       const isUltraLuckyJackpot = Math.random() < 0.02; // 2% chance on top of low base weight
       if (!isUltraLuckyJackpot) {
-        // Teasingly land on the neighboring suspense slice "Almost! 💅" (index 4)
+        // Teasingly land on the neighboring suspense slice "Almost!" (index 4)
         prizeIndex = 4;
       }
     }
@@ -1153,11 +1526,11 @@ function App() {
       if (prize.isDiscount) {
         playCuteGirlySound();
         triggerConfetti();
-        showToast(`🎉 JACKPOT WINNER: ${prize.label}! ${prize.desc} ✨`, "success");
+        showToast(`JACKPOT WINNER: ${prize.label}! ${prize.desc}`, "success");
       } else {
         playCuteBubblePop();
         if (nextCount >= 2) {
-          showToast(`${prize.label} — 2 of 2 spins used! Come back tomorrow or book your slay! 💅`, "info");
+          showToast(`${prize.label} — 2 of 2 spins used today. Come back tomorrow or book an appointment.`, "info");
         } else {
           showToast(`${prize.label} — ${prize.desc} (1 spin remaining!)`, "info");
         }
@@ -1171,7 +1544,7 @@ function App() {
       setPromoInput(code);
       if (PROMO_CODES[code]) {
         setAppliedPromo(PROMO_CODES[code]);
-        showToast(`Applied ${wonWheelPrize.label} to your checkout! 💖`, "success");
+        showToast(`Applied ${wonWheelPrize.label} to your checkout!`, "success");
       }
     }
     setIsSpinWheelOpen(false);
@@ -1190,7 +1563,7 @@ function App() {
         playCuteGirlySound();
         if (isOwnerAuthenticated) {
           setIsAdminOpen(true);
-          showToast("Owner Portal Opened 👑", "info");
+          showToast("Owner Portal Opened", "info");
         } else {
           setOwnerPinInput("");
           setOwnerPinError("");
@@ -1216,9 +1589,9 @@ function App() {
       setOwnerPinInput("");
       setOwnerPinError("");
       playCuteGirlySound();
-      showToast("Access Granted! Welcome to Salon Manager 👑", "success");
+      showToast("Access Granted! Welcome to Salon Manager", "success");
     } else {
-      setOwnerPinError("Incorrect Security PIN. Access Denied 🔒");
+      setOwnerPinError("Incorrect Security PIN. Access Denied");
       playCuteBubblePop();
     }
   };
@@ -1228,7 +1601,7 @@ function App() {
     } catch (err) {}
     setIsOwnerAuthenticated(false);
     setIsAdminOpen(false);
-    showToast("Owner session locked safely 🔒", "info");
+    showToast("Owner session locked safely", "info");
   };
   const handleChangeOwnerPin = () => {
     if (!newPinInput || newPinInput.trim().length < 4) {
@@ -1241,22 +1614,41 @@ function App() {
       localStorage.setItem("tdl_owner_pin", pin);
     } catch (e) {}
     setNewPinInput("");
-    showToast("Master Owner PIN updated successfully! 🔒", "success");
+    showToast("Master Owner PIN updated successfully!", "success");
   };
 
-  // URL Hash / Query String for Owner Portal access
+  // URL Hash / Query String & Keyboard Shortcut (Ctrl+Shift+O / Cmd+Shift+O) for private Owner Portal access
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window === "undefined") return;
+    const openOwnerPortal = () => {
+      if (sessionStorage.getItem("tdl_owner_session") === "authed") {
+        setIsAdminOpen(true);
+      } else {
+        setOwnerPinInput("");
+        setOwnerPinError("");
+        setIsOwnerPinModalOpen(true);
+      }
+    };
+    const checkUrlTrigger = () => {
       const hash = window.location.hash.toLowerCase();
       const search = window.location.search.toLowerCase();
-      if (hash === "#owner" || hash === "#admin" || search.includes("owner=true") || search.includes("admin=true")) {
-        if (sessionStorage.getItem("tdl_owner_session") === "authed") {
-          setIsAdminOpen(true);
-        } else {
-          setIsOwnerPinModalOpen(true);
-        }
+      if (hash === "#owner" || hash === "#admin" || search.includes("owner") || search.includes("admin")) {
+        openOwnerPortal();
       }
-    }
+    };
+    const handleKeyDown = e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
+        e.preventDefault();
+        openOwnerPortal();
+      }
+    };
+    checkUrlTrigger();
+    window.addEventListener("hashchange", checkUrlTrigger);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("hashchange", checkUrlTrigger);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
   useEffect(() => {
     const stored = localStorage.getItem("tdl_appointments");
@@ -1282,7 +1674,7 @@ function App() {
   const updateAvailability = newAvail => {
     setAvailability(newAvail);
     localStorage.setItem("tdl_availability", JSON.stringify(newAvail));
-    showToast("Studio availability updated! 📅", "success");
+    showToast("Studio availability updated!", "success");
   };
   const toggleWorkingDay = dayIndex => {
     const exists = availability.workingDays.includes(dayIndex);
@@ -1332,7 +1724,7 @@ function App() {
     });
     persistBookings(updated);
     playNotificationChime();
-    showToast(`Payment verified for #${bookingId}! Schedule confirmed! 💖`, "success");
+    showToast(`Payment verified for #${bookingId}! Schedule confirmed!`, "success");
     if (confirmedBooking && confirmedBooking.id === bookingId) {
       setConfirmedBooking(prev => ({
         ...prev,
@@ -1383,7 +1775,7 @@ function App() {
   };
   const totals = useMemo(() => {
     const servicePrice = selectedService ? selectedService.price : 0;
-    const addonsPrice = selectedAddons.reduce((sum, a) => sum + a.price, 0);
+    const addonsPrice = selectedAddons.reduce((sum, a) => sum + a.price * (a.qty || 1), 0);
     const subtotal = servicePrice + addonsPrice;
     let discount = 0;
     if (appliedPromo) {
@@ -1415,24 +1807,42 @@ function App() {
     bookingSectionRef.current?.scrollIntoView({
       behavior: "smooth"
     });
-    showToast(`Selected "${service.name}" ✨`, "success");
+    showToast(`Selected "${service.name}"`, "success");
   };
   const handleToggleAddon = addon => {
     if (selectedAddons.some(a => a.id === addon.id)) {
       setSelectedAddons(selectedAddons.filter(a => a.id !== addon.id));
     } else {
-      setSelectedAddons([...selectedAddons, addon]);
+      setSelectedAddons([...selectedAddons, {
+        ...addon,
+        qty: 1
+      }]);
     }
+  };
+  const handleSetAddonQty = (addon, nextQty) => {
+    const qty = Math.max(0, Math.min(10, Number(nextQty) || 0));
+    setSelectedAddons(prev => {
+      if (qty === 0) return prev.filter(a => a.id !== addon.id);
+      const exists = prev.some(a => a.id === addon.id);
+      if (exists) return prev.map(a => a.id === addon.id ? {
+        ...a,
+        qty
+      } : a);
+      return [...prev, {
+        ...addon,
+        qty
+      }];
+    });
   };
   const handleApplyPromo = () => {
     const code = promoInput.trim().toUpperCase();
     if (!code) {
-      showToast("Enter a promo code, babe!", "info");
+      showToast("Please enter a promo code.", "info");
       return;
     }
     if (PROMO_CODES[code]) {
       setAppliedPromo(PROMO_CODES[code]);
-      showToast(`Promo Applied! ${PROMO_CODES[code].name} 🎉`, "success");
+      showToast(`Promo Applied! ${PROMO_CODES[code].name}`, "success");
     } else {
       showToast("Invalid promo code. Spin the Lucky Wheel to win one!", "warning");
     }
@@ -1441,7 +1851,7 @@ function App() {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedAccount(true);
-      showToast(`Copied ${text} to clipboard! 📋`, "success");
+      showToast(`Copied ${text} to clipboard!`, "success");
       setTimeout(() => setCopiedAccount(false), 2500);
     }
   };
@@ -1491,7 +1901,10 @@ function App() {
       deliveryMode: clientInfo.deliveryMode,
       serviceName: selectedService.name,
       servicePrice: selectedService.price,
-      addons: selectedAddons.map(a => a.name),
+      addons: selectedAddons.map(a => {
+        const qty = a.qty || 1;
+        return `${a.name} × ${qty} (${formatNaira(a.price * qty)})`;
+      }),
       addonsTotal: totals.addonsPrice,
       discountTotal: totals.discount,
       finalTotal: totals.finalTotal,
@@ -1594,7 +2007,7 @@ function App() {
 
     // 4. Dispatch Email
     tryDispatchEmailReceipt(completedBooking);
-    showToast(`Order #${completedBooking.id} submitted! Awaiting studio credit alert verification ⏳`, "info");
+    showToast(`Order #${completedBooking.id} submitted! Awaiting studio credit alert verification`, "info");
 
     // Reset Form
     setClientInfo({
@@ -1634,35 +2047,7 @@ function App() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast("Downloaded .ICS Calendar file! 🗓️", "success");
-  };
-  const handleQuizAnswer = (qKey, val) => {
-    const updated = {
-      ...quizState,
-      [qKey]: val
-    };
-    setQuizState(updated);
-    if (updated.wigCondition && updated.styleGoal && updated.nailGoal) {
-      if (updated.wigCondition === "balding") {
-        setQuizResult({
-          serviceId: "ventilation-closure",
-          title: "Hair Ventilation & Lace Reconstruction",
-          description: "Don't throw that expensive wig away! Our ventilation technique restores your balding closure/frontal to brand-new density."
-        });
-      } else if (updated.styleGoal === "glueless") {
-        setQuizResult({
-          serviceId: "wigging-glueless",
-          title: "Glueless Ready-to-Wear Customization",
-          description: "Zero mess, zero glue! Bleached knots, snatched hairline, and an adjustable band for effortless 2-second installs."
-        });
-      } else {
-        setQuizResult({
-          serviceId: "combo-tdl-glowup",
-          title: "👑 The TDL Ultimate Glow-Up Bundle",
-          description: "Our signature package: Deluxe Wig Revamping with bouncy pin curls plus a sculpted acrylic full set!"
-        });
-      }
-    }
+    showToast("Downloaded .ICS Calendar file!", "success");
   };
   const displayedServices = useMemo(() => {
     if (activeCategory === "all") return SERVICES;
@@ -1718,7 +2103,7 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "sticky top-0 z-50 w-full bg-white shadow-md transition-all"
   }, /*#__PURE__*/React.createElement("aside", {
-    className: "gradient-babe text-white py-1.5 text-[11px] sm:text-xs font-bold tracking-wide shadow-xs overflow-hidden"
+    className: "bg-zinc-950 text-stone-200 py-2 text-[11px] font-medium tracking-wider overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ticker-wrapper"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1728,33 +2113,29 @@ function App() {
     className: "ticker-segment"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "\u2728 THE DAMIAN LABEL \u2014 Ago Palace Way, Lagos, Nigeria"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
+  }, "THE DAMIAN LABEL \u2014 Ago Palace Way, Lagos"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "Luxury Wig Revamping & Wigging \uD83D\uDC51"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
+  }, "Wig Revamping & Custom Wigging"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "Frontal Ventilation & Glueless Wigs \uD83D\uDC85"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
+  }, "Lace Customization & Glueless Units"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "Acrylic Nails & Nail Art \uD83D\uDC85"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
+  }, "Acrylic, Gel-X & Nail Art"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "\uD83C\uDFA1 Spin the Lucky Wheel to win secret studio discounts! \u2728"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
+  }, "Open Mon \u2013 Sat, 9:00 AM \u2013 6:30 PM"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
     className: "ticker-item"
-  }, "\uD83D\uDCDE Call / WhatsApp: 0810-002-4096"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-item"
-  }, "Book your slay today \u2014 Studio open Mon\u2013Sat \uD83C\uDF38"), /*#__PURE__*/React.createElement("span", {
-    className: "ticker-sep"
-  }, "\uD83D\uDC96")))))), /*#__PURE__*/React.createElement("header", {
+  }, "Call / WhatsApp: +234 810 002 4096"), /*#__PURE__*/React.createElement("span", {
+    className: "ticker-sep text-rose-400"
+  }, "\xB7")))))), /*#__PURE__*/React.createElement("header", {
     className: "glass-nav relative z-30 w-full"
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4"
@@ -1767,7 +2148,7 @@ function App() {
     className: "flex items-center gap-2 flex-shrink-0 group cursor-pointer",
     title: "The Damian Label \u2014 Ago Palace Way, Lagos"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-9 h-9 sm:w-10 sm:h-10 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-md group-hover:rotate-6 transition-transform flex-shrink-0"
+    className: "w-9 h-9 sm:w-10 sm:h-10 rounded-xl gradient-babe flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-sm flex-shrink-0"
   }, "TDL"), /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-1.5"
   }, /*#__PURE__*/React.createElement("span", {
@@ -1782,16 +2163,19 @@ function App() {
   }, "Services & Pricing"), /*#__PURE__*/React.createElement("a", {
     href: "#transformations",
     className: "hover:text-rose-600 transition"
-  }, "Before & After \u2728"), /*#__PURE__*/React.createElement("a", {
+  }, "Before & After"), /*#__PURE__*/React.createElement("a", {
     href: "#booking",
     className: "hover:text-rose-600 transition"
   }, "Book Online"), /*#__PURE__*/React.createElement("a", {
+    href: "#nail-inspo",
+    className: "hover:text-rose-600 transition"
+  }, "Nail Inspo"), /*#__PURE__*/React.createElement("a", {
     href: "#flier-section",
     className: "hover:text-rose-600 transition"
   }, "Our Flier"), /*#__PURE__*/React.createElement("a", {
-    href: "#quiz",
+    href: "#faq",
     className: "hover:text-rose-600 transition"
-  }, "Style Quiz"), /*#__PURE__*/React.createElement("a", {
+  }, "FAQ & Care"), /*#__PURE__*/React.createElement("a", {
     href: "#reviews",
     className: "hover:text-rose-600 transition"
   }, "Reviews")), /*#__PURE__*/React.createElement("div", {
@@ -1816,30 +2200,24 @@ function App() {
     href: "https://wa.me/2348100024096",
     target: "_blank",
     className: "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#25D366] hover:bg-[#20ba5a] hover:scale-110 active:scale-95 text-white shadow-xs transition flex items-center justify-center flex-shrink-0",
-    title: "Chat on WhatsApp (0810-002-4096)"
+    title: "Chat on WhatsApp (+234 810 002 4096)"
   }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
     className: "w-4 h-4 fill-current"
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
-    onClick: () => {
-      playCuteGirlySound();
-      showToast("Playing cute girly fairy chime! 💖✨", "success");
-    },
-    className: "relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 hover:scale-110 active:scale-95 transition border border-pink-300 flex items-center justify-center text-xs sm:text-sm flex-shrink-0 cursor-pointer shadow-xs animate-bounce",
-    title: "Play Cute Girly Chime \u2728"
-  }, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
     onClick: toggleMusicPlay,
     style: {
-      background: isPlayingMusic ? 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)' : '#ffffff',
-      border: isPlayingMusic ? '1.5px solid #be123c' : '1px solid #fecdd3',
-      boxShadow: isPlayingMusic ? '0 0 12px rgba(225, 29, 72, 0.45)' : 'none',
-      color: isPlayingMusic ? '#ffffff' : '#e11d48'
+      background: isPlayingMusic ? '#18181b' : '#ffffff',
+      border: isPlayingMusic ? '1px solid #18181b' : '1px solid #e4e4e7',
+      color: isPlayingMusic ? '#ffffff' : '#52525b'
     },
-    className: "relative w-8 h-8 sm:w-9 sm:h-9 rounded-full transition flex items-center justify-center text-xs sm:text-sm flex-shrink-0 cursor-pointer shadow-xs hover:scale-110 active:scale-95",
-    title: isPlayingMusic ? "Studio Music Playing (Click to Pause ⏸️)" : "Play Studio Music 🎵"
-  }, /*#__PURE__*/React.createElement("span", null, isPlayingMusic ? "🎵" : "🔈"), isPlayingMusic && /*#__PURE__*/React.createElement("span", {
-    className: "absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full animate-ping"
+    className: "w-8 h-8 sm:w-9 sm:h-9 rounded-full transition flex items-center justify-center flex-shrink-0 cursor-pointer hover:border-rose-300 hover:text-rose-600",
+    title: isPlayingMusic ? "Ambient Music On (Click to Mute)" : "Play Ambient Music",
+    "aria-label": isPlayingMusic ? "Mute ambient music" : "Play ambient music"
+  }, isPlayingMusic ? /*#__PURE__*/React.createElement(VolumeOnIcon, {
+    className: "w-4 h-4"
+  }) : /*#__PURE__*/React.createElement(VolumeOffIcon, {
+    className: "w-4 h-4"
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
@@ -1856,14 +2234,12 @@ function App() {
       border: '1.5px solid rgba(255, 255, 255, 0.8)',
       whiteSpace: 'nowrap'
     },
-    className: "btn-book-slay-full inline-flex items-center justify-center gap-1.5 px-5 py-2 sm:py-2.5 rounded-full text-white text-xs sm:text-sm font-black whitespace-nowrap cursor-pointer shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all transform flex-shrink-0 ml-1"
+    className: "btn-book-slay-full inline-flex items-center justify-center px-5 py-2 sm:py-2.5 rounded-full text-white text-xs sm:text-sm whitespace-nowrap cursor-pointer flex-shrink-0 ml-1"
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      color: '#ffffff',
-      fontWeight: 900,
-      textShadow: '0 1px 2px rgba(0, 0, 0, 0.35)'
+      color: '#ffffff'
     }
-  }, "Book Slay \u2728"))), /*#__PURE__*/React.createElement("div", {
+  }, "Book Now"))), /*#__PURE__*/React.createElement("div", {
     className: "flex md:hidden items-center"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1874,7 +2250,7 @@ function App() {
     className: "w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center text-xl shadow-xs transition active:scale-95 cursor-pointer flex-shrink-0",
     "aria-label": "Toggle mobile menu",
     title: "Open Studio Menu"
-  }, isMobileMenuOpen ? "✕" : "☰"))), isMobileMenuOpen && /*#__PURE__*/React.createElement("div", {
+  }, isMobileMenuOpen ? "✕" : ""))), isMobileMenuOpen && /*#__PURE__*/React.createElement("div", {
     className: "md:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1893,67 +2269,49 @@ function App() {
       border: '1.5px solid rgba(255, 255, 255, 0.8)'
     },
     className: "w-full py-3.5 rounded-full text-white font-black text-sm shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer"
-  }, /*#__PURE__*/React.createElement("span", null, "Book Appointment Slay \u2728")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "Book Appointment")), /*#__PURE__*/React.createElement("div", {
     className: "space-y-1 text-sm font-bold text-zinc-800"
   }, /*#__PURE__*/React.createElement("a", {
     href: "#services",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\uD83D\uDC87\u200D\u2640\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Services & Pricing")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Services & Pricing"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192")), /*#__PURE__*/React.createElement("a", {
     href: "#transformations",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\u2728"), /*#__PURE__*/React.createElement("span", null, "Before & After Studio")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Before & After Studio"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192")), /*#__PURE__*/React.createElement("a", {
     href: "#booking",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\uD83D\uDCC5"), /*#__PURE__*/React.createElement("span", null, "Book Online")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Book Online"), /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-400 text-xs"
+  }, "\u2192")), /*#__PURE__*/React.createElement("a", {
+    href: "#nail-inspo",
+    onClick: () => setIsMobileMenuOpen(false),
+    className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
+  }, /*#__PURE__*/React.createElement("span", null, "Send Nail Inspo"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192")), /*#__PURE__*/React.createElement("a", {
     href: "#flier-section",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\uD83D\uDCDC"), /*#__PURE__*/React.createElement("span", null, "Official Studio Flier")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Studio Showcase"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192")), /*#__PURE__*/React.createElement("a", {
-    href: "#quiz",
+    href: "#faq",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\uD83C\uDFAF"), /*#__PURE__*/React.createElement("span", null, "Interactive Style Quiz")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "FAQ & Aftercare"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192")), /*#__PURE__*/React.createElement("a", {
     href: "#reviews",
     onClick: () => setIsMobileMenuOpen(false),
     className: "flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base"
-  }, "\u2B50"), /*#__PURE__*/React.createElement("span", null, "Reviews & Lagos Babes")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Client Reviews"), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-400 text-xs"
   }, "\u2192"))), /*#__PURE__*/React.createElement("div", {
     className: "pt-3 border-t border-rose-100 grid grid-cols-2 gap-2 text-xs font-bold"
@@ -1976,229 +2334,357 @@ function App() {
   }, /*#__PURE__*/React.createElement(TikTokIcon, {
     className: "w-4 h-4 fill-current"
   }), /*#__PURE__*/React.createElement("span", null, "Follow on TikTok (@thedamianslabel)"))), /*#__PURE__*/React.createElement("div", {
-    className: "pt-3 border-t border-rose-100 flex items-center justify-between text-xs text-zinc-700"
+    className: "pt-3 border-t border-rose-100 flex items-center justify-end text-xs text-zinc-700"
   }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => {
-      playCuteGirlySound();
-      showToast("Playing fairy chime! 💖✨", "success");
-    },
-    className: "flex items-center gap-1.5 px-3 py-2 rounded-full bg-pink-100 text-pink-700 font-bold active:scale-95 transition"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", null, "Play Fairy Chime")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: toggleMusicPlay,
-    className: "flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 active:scale-95 transition"
-  }, /*#__PURE__*/React.createElement("span", null, isPlayingMusic ? "⏸️ Pause Music" : "🎵 Play Music")))))), /*#__PURE__*/React.createElement("section", {
-    className: "relative pt-10 pb-20 overflow-hidden reveal-on-scroll"
+    className: "flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-50 text-zinc-800 font-semibold border border-zinc-200 active:scale-95 transition"
+  }, isPlayingMusic ? /*#__PURE__*/React.createElement(VolumeOnIcon, {
+    className: "w-3.5 h-3.5 text-rose-600"
+  }) : /*#__PURE__*/React.createElement(VolumeOffIcon, {
+    className: "w-3.5 h-3.5 text-zinc-500"
+  }), /*#__PURE__*/React.createElement("span", null, isPlayingMusic ? "Mute Ambient Audio" : "Play Ambient Audio")))))), /*#__PURE__*/React.createElement("section", {
+    className: "relative pt-14 pb-24 lg:pt-20 lg:pb-28 min-h-[calc(100vh-110px)] flex items-center overflow-hidden reveal-on-scroll"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    className: "max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+    className: "grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "lg:col-span-7 text-center lg:text-left space-y-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rose-200 text-xs font-bold text-rose-600 shadow-sm"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCCD Ago Palace Way, Lagos, Nigeria"), /*#__PURE__*/React.createElement("span", {
-    className: "w-1.5 h-1.5 rounded-full bg-rose-500"
-  }), /*#__PURE__*/React.createElement("span", null, "0810-002-4096")), /*#__PURE__*/React.createElement("h1", {
-    className: "text-4xl sm:text-6xl lg:text-7xl font-black text-zinc-900 leading-[1.08] font-serif-lux"
+    className: "lg:col-span-7 text-center lg:text-left space-y-7"
+  }, /*#__PURE__*/React.createElement("h1", {
+    className: "text-4xl sm:text-6xl lg:text-[76px] font-black text-zinc-900 leading-[1.06] font-serif-lux tracking-tight"
   }, "Give Your Wigs & Nails The ", /*#__PURE__*/React.createElement("span", {
-    className: "gradient-pink-text"
-  }, "Luxury Slay"), " They Deserve."), /*#__PURE__*/React.createElement("p", {
+    className: "italic font-normal text-rose-700"
+  }, "Care"), " They Deserve."), /*#__PURE__*/React.createElement("p", {
     className: "text-base sm:text-lg text-zinc-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
-  }, "Welcome to ", /*#__PURE__*/React.createElement("strong", null, "THE DAMIAN LABEL"), ". We specialize in bringing tired wigs back to life with deep steam revamping, flawless glueless customization, strand-by-strand hair ventilation, and crisp acrylic nail sets for our Lagos babes."), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-bold"
+  }, "Welcome to ", /*#__PURE__*/React.createElement("strong", null, "The Damian Label"), " on Ago Palace Way, Lagos. We bring tired wigs back to life with deep steam revamping, glueless lace customization, hair ventilation, and clean sculpted acrylic and Gel-X nail sets."), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-medium"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-rose-100 text-rose-700"
-  }, "\u2728 Hair Revamping"), /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-purple-100 text-purple-700"
-  }, "\uD83D\uDC51 Wigging"), /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-amber-100 text-amber-800"
-  }, "\uD83E\uDEA1 Hair Ventilation"), /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-pink-100 text-pink-700"
-  }, "\uD83D\uDC85 Acrylics & Gel Nails"), /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700"
-  }, "\u2728 Glueless Wigs")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-bold"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: SALON_INFO.instagramUrl,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 text-pink-800 border border-pink-200 hover:scale-105 transition shadow-xs"
-  }, /*#__PURE__*/React.createElement(InstagramIcon, {
-    className: "w-3.5 h-3.5 fill-current text-pink-700"
-  }), /*#__PURE__*/React.createElement("span", null, "Instagram: ", /*#__PURE__*/React.createElement("span", {
-    className: "underline font-black"
-  }, "@the_damian_label"))), /*#__PURE__*/React.createElement("a", {
-    href: SALON_INFO.tiktokUrl,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 text-zinc-900 border border-zinc-300 hover:scale-105 transition shadow-xs"
-  }, /*#__PURE__*/React.createElement(TikTokIcon, {
-    className: "w-3.5 h-3.5 fill-current text-zinc-900"
-  }), /*#__PURE__*/React.createElement("span", null, "TikTok: ", /*#__PURE__*/React.createElement("span", {
-    className: "underline font-black"
-  }, "@thedamianslabel")))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4"
+    className: "px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700"
+  }, "Hair Revamping"), /*#__PURE__*/React.createElement("span", {
+    className: "px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700"
+  }, "Wigging"), /*#__PURE__*/React.createElement("span", {
+    className: "px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700"
+  }, "Hair Ventilation"), /*#__PURE__*/React.createElement("span", {
+    className: "px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700"
+  }, "Acrylics & Gel-X"), /*#__PURE__*/React.createElement("span", {
+    className: "px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700"
+  }, "Glueless Wigs")), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-4"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       playCuteGirlySound();
-      triggerConfetti();
       bookingSectionRef.current?.scrollIntoView({
         behavior: "smooth"
       });
     },
-    style: {
-      backgroundColor: '#e11d48',
-      background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
-      color: '#ffffff',
-      boxShadow: '0 6px 25px rgba(225, 29, 72, 0.5)',
-      border: '1.5px solid rgba(255, 255, 255, 0.7)'
-    },
-    className: "btn-book-slay-full w-full sm:w-auto px-8 py-4 rounded-full text-white text-base font-black shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1 flex items-center justify-center gap-2 cursor-pointer"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: '#ffffff',
-      fontWeight: 900
-    }
-  }, "Book Appointment Online \u2728")), /*#__PURE__*/React.createElement("a", {
-    href: "https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20want%20to%20book%20a%20wig%20revamp%20and%20nails%20appointment!",
+    className: "btn-book-slay-full w-full sm:w-auto px-8 py-4 rounded-full text-white text-sm sm:text-base cursor-pointer"
+  }, /*#__PURE__*/React.createElement("span", null, "Book Appointment")), /*#__PURE__*/React.createElement("a", {
+    href: "https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20would%20like%20to%20book%20an%20appointment.",
     target: "_blank",
-    className: "w-full sm:w-auto px-8 py-4 rounded-full bg-white text-emerald-600 border border-emerald-300 text-base font-bold shadow-sm hover:bg-emerald-50 transition flex items-center justify-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCAC Chat on WhatsApp"))), /*#__PURE__*/React.createElement("div", {
+    rel: "noopener noreferrer",
+    className: "w-full sm:w-auto px-8 py-4 rounded-full bg-white text-zinc-900 border border-stone-300 text-sm sm:text-base font-semibold hover:border-zinc-900 transition flex items-center justify-center gap-2"
+  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+    className: "w-4 h-4 text-[#25D366] fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, "Chat on WhatsApp"))), /*#__PURE__*/React.createElement("div", {
     className: "pt-6 border-t border-rose-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-600"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-amber-400 text-base"
+    className: "text-amber-500 text-sm tracking-tight"
   }, "\u2605\u2605\u2605\u2605\u2605"), /*#__PURE__*/React.createElement("span", {
-    className: "font-bold text-zinc-800"
+    className: "font-semibold text-zinc-800"
   }, "Top Rated in Ago Palace Way")), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDC8C"), /*#__PURE__*/React.createElement("span", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-1 h-1 rounded-full bg-rose-400"
+  }), /*#__PURE__*/React.createElement("span", {
     className: "font-semibold text-zinc-800"
   }, "Instant Email Receipts")), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCE6"), /*#__PURE__*/React.createElement("span", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-1 h-1 rounded-full bg-rose-400"
+  }), /*#__PURE__*/React.createElement("span", {
     className: "font-semibold text-zinc-800"
   }, "Drop-off & Dispatch Delivery")))), /*#__PURE__*/React.createElement("div", {
     className: "lg:col-span-5 relative"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "relative mx-auto max-w-md"
+    className: "relative mx-auto max-w-[500px] lg:max-w-[520px] rounded-[32px] bg-white/95 border border-rose-100 p-3 sm:p-3.5 shadow-[0_28px_70px_-18px_rgba(190,18,60,0.24)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute -top-3 -right-2 z-10 glass-panel px-3.5 py-1.5 rounded-full shadow-lg border border-pink-200 flex items-center gap-1.5 animate-float-girly text-xs font-black text-rose-600"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDC96"), /*#__PURE__*/React.createElement("span", null, "Luxury Studio Slay \u2728")), /*#__PURE__*/React.createElement("div", {
-    className: "absolute -top-3 -left-2 z-10 glass-panel px-3 py-1.5 rounded-full shadow-lg border border-pink-200 flex items-center gap-1.5 animate-bounce text-xs font-black text-pink-700"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDC85"), /*#__PURE__*/React.createElement("span", null, "Lagos Studio")), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[36px] overflow-hidden shadow-2xl border-4 border-white bg-white p-2"
+    className: "rounded-[22px] overflow-hidden bg-[#faf3f1]"
   }, /*#__PURE__*/React.createElement("img", {
-    src: "flier.jpg",
-    alt: "The Damian Label Official Flier",
-    className: "w-full h-auto rounded-[30px] object-cover"
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "absolute -bottom-3 left-2 sm:-left-3 glass-panel p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-xl flex items-center gap-2.5 sm:gap-3 border border-white max-w-[90%]"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl flex-shrink-0"
-  }, "\uD83D\uDCCD"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-xs font-bold text-zinc-900 truncate"
-  }, "Ago Palace Way, Lagos"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[11px] text-rose-500 font-semibold truncate"
-  }, "Call / WhatsApp: 0810-002-4096")))))))), /*#__PURE__*/React.createElement("section", {
+    src: "images/hero-inspo-collage.jpg?v=2",
+    alt: "The Damian Label \u2014 Cute Hair & Nail Inspiration Collage",
+    className: "w-full h-auto aspect-[3/4] object-cover block"
+  }))))))), /*#__PURE__*/React.createElement("section", {
     id: "services",
-    className: "py-20 bg-white border-t border-rose-100 reveal-on-scroll"
+    className: "min-h-[calc(100vh-80px)] flex flex-col justify-center py-8 sm:py-10 bg-gradient-to-b from-[#faf6f4] via-white to-[#faf6f4] border-t border-rose-100/80 reveal-on-scroll overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+    className: "max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-7"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "text-center max-w-2xl mx-auto mb-10"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-rose-500 uppercase tracking-widest block mb-1"
-  }, "Our Official Price List"), /*#__PURE__*/React.createElement("h2", {
-    className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
-  }, "Wig Revamping, Wigging & Nails"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-zinc-600 mt-2"
-  }, "Transparent pricing in Nigerian Naira (\u20A6). Book online or drop off your wigs at our Ago Palace Way studio.")), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-center gap-2 sm:gap-3 mb-12 flex-wrap"
-  }, [{
-    id: "all",
-    label: "All Services"
-  }, {
-    id: "revamp",
-    label: "✨ Hair Revamping & Styling"
-  }, {
-    id: "wigging",
-    label: "👑 Wigging & Glueless"
-  }, {
-    id: "ventilation",
-    label: "🪡 Hair Ventilation"
-  }, {
-    id: "nails",
-    label: "💅 Nails (Acrylics & Gel)"
-  }, {
-    id: "combos",
-    label: "💖 VIP Slay Bundles"
-  }].map(tab => /*#__PURE__*/React.createElement("button", {
-    key: tab.id,
-    onClick: () => {
-      playCuteBubblePop();
-      setActiveCategory(tab.id);
-    },
-    className: `px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-sm transition hover:scale-105 active:scale-95 ${activeCategory === tab.id ? 'gradient-babe text-white shadow-md' : 'bg-rose-50/70 text-zinc-700 hover:border-rose-300 border border-zinc-200'}`
-  }, tab.label))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-  }, displayedServices.map(service => /*#__PURE__*/React.createElement("div", {
-    key: service.id,
-    className: "service-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between border border-rose-100 hover:border-rose-300"
+    className: "flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-stone-200/80 pb-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] font-bold text-rose-600 uppercase tracking-[0.3em] mb-1"
+  }, "The Damian Label \xB7 Studio Archive"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux leading-[1.04]"
+  }, "Our Recent ", /*#__PURE__*/React.createElement("span", {
+    className: "italic font-normal text-rose-600"
+  }, "Work"))))), (() => {
+    const allIndexed = STUDIO_WORK_SLIDES.map((slide, idx) => ({
+      slide,
+      idx
+    }));
+    const hairBase = allIndexed.filter(e => e.slide.group === "hair");
+    const nailsBase = allIndexed.filter(e => e.slide.group === "nails");
+    // Strictly alternate black & brown/honey wigs so similar wigs are never side-by-side
+    const hairHalf = [hairBase[0],
+    // black glueless pin curls
+    hairBase[1],
+    // honey-brown pin curls
+    hairBase[5],
+    // deep wave side-part curls
+    hairBase[2],
+    // honey-highlighted bob
+    hairBase[3],
+    // black melt band
+    hairBase[1],
+    // honey-brown pin curls
+    hairBase[4],
+    // black revamp after
+    hairBase[2],
+    // honey-highlighted bob
+    hairBase[5],
+    // deep wave side-part curls
+    hairBase[1],
+    // honey-brown pin curls
+    hairBase[0],
+    // black glueless pin curls
+    hairBase[2] // honey-highlighted bob
+    ].filter(Boolean);
+    const nailsHalf = nailsBase;
+    const renderCard = (entry, keySuffix) => {
+      const isContain = entry.slide.fit === "contain";
+      return /*#__PURE__*/React.createElement("button", {
+        key: `${entry.slide.image}-${keySuffix}`,
+        type: "button",
+        onClick: () => setLightboxIndex(entry.idx),
+        className: "tdl-gallery-card group w-[195px] sm:w-[235px] lg:w-[255px] mx-2 sm:mx-2.5 text-left cursor-pointer focus:outline-none flex flex-col bg-white border border-stone-200/80"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: `relative w-full h-[195px] sm:h-[245px] lg:h-[265px] overflow-hidden ${isContain ? "bg-[#f6f1ef]" : "bg-stone-100"}`
+      }, /*#__PURE__*/React.createElement("img", {
+        src: entry.slide.image,
+        alt: entry.slide.title,
+        loading: "lazy",
+        className: `w-full h-full ${isContain ? "object-contain p-1.5" : "object-cover object-center"} block`
+      }), /*#__PURE__*/React.createElement("div", {
+        className: "absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-zinc-900 text-[9px] font-bold uppercase tracking-wider opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm"
+      }, "View")), /*#__PURE__*/React.createElement("div", {
+        className: "px-3.5 py-2.5 bg-white border-t border-stone-100 flex-1 flex flex-col justify-center min-h-[3.5rem]"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-[9px] font-bold uppercase tracking-[0.2em] text-rose-600 block"
+      }, entry.slide.category), /*#__PURE__*/React.createElement("h3", {
+        className: "text-xs sm:text-sm font-serif-lux font-semibold text-zinc-900 leading-snug mt-0.5 line-clamp-2"
+      }, entry.slide.title)));
+    };
+    return /*#__PURE__*/React.createElement("div", {
+      className: "space-y-9 sm:space-y-12 w-full"
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600"
+    }, "Hair & Wigs")), /*#__PURE__*/React.createElement("div", {
+      className: "tdl-reel-viewport w-full py-1.5"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#faf6f4] to-transparent z-10"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#faf6f4] to-transparent z-10"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "tdl-reel-track tdl-reel-left"
+    }, hairHalf.map((entry, i) => renderCard(entry, `r1a-${i}`)), hairHalf.map((entry, i) => renderCard(entry, `r1b-${i}`))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600"
+    }, "Nails & Nail Art")), /*#__PURE__*/React.createElement("div", {
+      className: "tdl-reel-viewport w-full py-1.5"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#faf6f4] to-transparent z-10"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#faf6f4] to-transparent z-10"
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "tdl-reel-track tdl-reel-right"
+    }, nailsHalf.map((entry, i) => renderCard(entry, `r2a-${i}`)), nailsHalf.map((entry, i) => renderCard(entry, `r2b-${i}`))))));
+  })()), /*#__PURE__*/React.createElement("section", {
+    id: "pricelist",
+    className: "py-20 bg-white border-t border-rose-100 reveal-on-scroll scroll-mt-24"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "relative h-56 overflow-hidden"
-  }, /*#__PURE__*/React.createElement("img", {
-    src: service.image,
-    alt: service.name,
-    className: "w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "absolute top-3 left-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: `inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${service.badgeType}`
-  }, service.badge)), /*#__PURE__*/React.createElement("div", {
-    className: "absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-zinc-700 flex items-center gap-1 shadow-sm"
-  }, /*#__PURE__*/React.createElement("span", null, "\u23F1\uFE0F ", service.duration))), /*#__PURE__*/React.createElement("div", {
-    className: "p-6 flex-1 flex flex-col justify-between"
+    className: "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex justify-between items-start mb-2"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-zinc-900 leading-snug"
-  }, service.name), /*#__PURE__*/React.createElement("div", {
-    className: "text-right flex-shrink-0 ml-2"
-  }, service.originalPrice && /*#__PURE__*/React.createElement("span", {
-    className: "text-xs text-zinc-400 line-through block"
-  }, formatNaira(service.originalPrice)), /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl font-black text-rose-600"
-  }, formatNaira(service.price)))), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-zinc-600 line-clamp-3 mb-4 leading-relaxed"
-  }, service.description)), /*#__PURE__*/React.createElement("div", {
-    className: "pt-4 border-t border-rose-100 flex items-center justify-between"
+    className: "text-center max-w-xl mx-auto mb-10"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-semibold text-rose-500 uppercase tracking-wider"
-  }, "Deposit: ", formatNaira(SALON_INFO.depositAmount)), /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      playCuteBubblePop();
-      handleSelectService(service);
-    },
-    className: "px-5 py-2.5 rounded-full gradient-babe text-white text-xs font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 flex items-center gap-1.5 cursor-pointer"
-  }, /*#__PURE__*/React.createElement("span", null, "Book This"), /*#__PURE__*/React.createElement("span", null, "\u2728"))))))))), /*#__PURE__*/React.createElement("section", {
+    className: "text-[11px] font-bold text-rose-500 uppercase tracking-[0.22em] block mb-2"
+  }, "Transparent Pricing"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-3xl sm:text-4xl font-black text-zinc-900 font-serif-lux"
+  }, "The Damian Label Pricelist"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-zinc-500 mt-2"
+  }, "Enhance your natural beauty \u2014 all prices in Nigerian Naira (\u20A6).")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[28px] border border-stone-200 bg-[#fcfaf9] shadow-lg p-6 sm:p-10 space-y-9"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl sm:text-2xl font-serif-lux font-semibold text-[#8c6b54] mb-4 pb-2 border-b border-stone-200"
+  }, "Hairstyling"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 text-sm"
+  }, [{
+    name: "Revamping & Styling",
+    price: "₦12,000"
+  }, {
+    name: "Stretching",
+    price: "from ₦6,000"
+  }, {
+    name: "Tiwa wig",
+    price: "₦15,000"
+  }, {
+    name: "Filling",
+    price: "from ₦6,000"
+  }, {
+    name: "Wigging",
+    price: "₦10,000"
+  }, {
+    name: "Glueless",
+    price: "₦10,000"
+  }].map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.name,
+    className: "flex items-baseline gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-medium text-zinc-800 whitespace-nowrap"
+  }, item.name), /*#__PURE__*/React.createElement("span", {
+    className: "flex-1 border-b border-dotted border-stone-300"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-zinc-900 whitespace-nowrap font-mono text-[13px]"
+  }, item.price))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl sm:text-2xl font-serif-lux font-semibold text-[#8c6b54] mb-4 pb-2 border-b border-stone-200"
+  }, "Nails"), /*#__PURE__*/React.createElement("div", {
+    className: "overflow-x-auto"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "w-full text-sm text-left"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    className: "text-xs uppercase tracking-wider text-zinc-500 border-b border-stone-200"
+  }, /*#__PURE__*/React.createElement("th", {
+    className: "py-2.5 pr-4 font-bold"
+  }, "Length"), /*#__PURE__*/React.createElement("th", {
+    className: "py-2.5 px-4 font-bold text-center"
+  }, "Acrylic"), /*#__PURE__*/React.createElement("th", {
+    className: "py-2.5 pl-4 font-bold text-right"
+  }, "Gel-X"))), /*#__PURE__*/React.createElement("tbody", {
+    className: "divide-y divide-stone-100"
+  }, [{
+    length: "Short",
+    acrylic: "₦8,000",
+    gelx: "₦6,000"
+  }, {
+    length: "Medium",
+    acrylic: "₦11,000",
+    gelx: "₦8,000"
+  }, {
+    length: "Long",
+    acrylic: "₦13,000",
+    gelx: "₦11,000"
+  }, {
+    length: "X-long",
+    acrylic: "₦16,000",
+    gelx: "₦12,000"
+  }].map(row => /*#__PURE__*/React.createElement("tr", {
+    key: row.length
+  }, /*#__PURE__*/React.createElement("td", {
+    className: "py-3 pr-4 font-medium text-zinc-800"
+  }, row.length), /*#__PURE__*/React.createElement("td", {
+    className: "py-3 px-4 text-center font-bold text-zinc-900 font-mono text-[13px]"
+  }, row.acrylic), /*#__PURE__*/React.createElement("td", {
+    className: "py-3 pl-4 text-right font-bold text-zinc-900 font-mono text-[13px]"
+  }, row.gelx))))))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-8"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-lg sm:text-xl font-serif-lux font-semibold text-[#8c6b54] mb-3 pb-2 border-b border-stone-200"
+  }, "Design per finger"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5 text-sm"
+  }, [{
+    name: "Chrome",
+    price: "₦250"
+  }, {
+    name: "Charm",
+    price: "₦250"
+  }, {
+    name: "3D flower",
+    price: "₦250"
+  }, {
+    name: "Blooming gel",
+    price: "₦250"
+  }, {
+    name: "French-tip",
+    price: "₦200"
+  }].map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.name,
+    className: "flex items-baseline gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-medium text-zinc-800"
+  }, item.name), /*#__PURE__*/React.createElement("span", {
+    className: "flex-1 border-b border-dotted border-stone-300"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-zinc-900 font-mono text-[13px]"
+  }, item.price))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-lg sm:text-xl font-serif-lux font-semibold text-[#8c6b54] mb-3 pb-2 border-b border-stone-200"
+  }, "Toe"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5 text-sm"
+  }, [{
+    name: "Big toe",
+    price: "₦4,000"
+  }, {
+    name: "Painting",
+    price: "₦3,000"
+  }, {
+    name: "Acrylic",
+    price: "₦10,000"
+  }].map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.name,
+    className: "flex items-baseline gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-medium text-zinc-800"
+  }, item.name), /*#__PURE__*/React.createElement("span", {
+    className: "flex-1 border-b border-dotted border-stone-300"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-zinc-900 font-mono text-[13px]"
+  }, item.price)))))), /*#__PURE__*/React.createElement("div", {
+    className: "pt-5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-zinc-600 leading-relaxed max-w-lg"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-zinc-900"
+  }, "N/B:"), " Prices may vary depending on the length, volume and style you want on the hair. Same applies for nails."), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2.5 flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "images/tdl-pricelist.jpg",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "px-4 py-2.5 rounded-full bg-white hover:bg-stone-100 text-zinc-800 border border-stone-300 text-xs font-semibold transition whitespace-nowrap"
+  }, "View Flyer"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => bookingSectionRef.current?.scrollIntoView({
+      behavior: "smooth"
+    }),
+    className: "px-5 py-2.5 rounded-full gradient-babe text-white text-xs font-bold shadow-md hover:shadow-lg transition cursor-pointer whitespace-nowrap"
+  }, "Book Appointment"))))))), /*#__PURE__*/React.createElement("section", {
     id: "transformations",
     className: "py-20 bg-gradient-to-b from-white via-rose-50/40 to-white border-t border-rose-100 reveal-on-scroll"
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-center max-w-2xl mx-auto mb-8 sm:mb-10"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-3 shadow-xs"
-  }, /*#__PURE__*/React.createElement("span", null, "\u2728 Real Lagos Transformations")), /*#__PURE__*/React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2"
+  }, "Real Studio Results"), /*#__PURE__*/React.createElement("h2", {
     className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
-  }, "Interactive Slay Studio ", /*#__PURE__*/React.createElement("span", {
-    className: "gradient-pink-text"
-  }, "Before & After")), /*#__PURE__*/React.createElement("p", {
+  }, "Before & ", /*#__PURE__*/React.createElement("span", {
+    className: "italic font-normal text-rose-700"
+  }, "After")), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-600 mt-2"
   }, "Swipe or tap to reveal the difference professional steam revamping, needle ventilation, and acrylic nail sculpting makes!")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col gap-2.5 sm:gap-3 max-w-xl mx-auto mb-8 sm:mb-10"
@@ -2221,22 +2707,22 @@ function App() {
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex items-center gap-3 sm:gap-4 min-w-0"
     }, /*#__PURE__*/React.createElement("div", {
-      className: `w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-lg sm:text-xl flex-shrink-0 transition-transform ${isSelected ? "bg-rose-600 text-white shadow-md scale-105" : "bg-rose-50 text-rose-600 group-hover:scale-105"}`
-    }, idx === 0 ? "💆‍♀️" : idx === 1 ? "🪡" : "💅"), /*#__PURE__*/React.createElement("div", {
+      className: `w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-xs font-black font-serif-lux tracking-wider flex-shrink-0 transition-transform ${isSelected ? "bg-rose-600 text-white shadow-md scale-105" : "bg-rose-50 text-rose-700 group-hover:scale-105"}`
+    }, `0${idx + 1}`), /*#__PURE__*/React.createElement("div", {
       className: "min-w-0"
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("h4", {
       className: "text-xs sm:text-sm font-black text-zinc-900 truncate"
     }, item.title), isSelected && /*#__PURE__*/React.createElement("span", {
-      className: "w-2 h-2 rounded-full bg-rose-600 animate-pulse flex-shrink-0"
+      className: "w-2 h-2 rounded-full bg-rose-600 flex-shrink-0"
     })), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] sm:text-xs text-rose-600 font-bold mt-0.5 truncate"
     }, item.tag))), /*#__PURE__*/React.createElement("div", {
       className: "flex items-center flex-shrink-0 ml-3"
     }, /*#__PURE__*/React.createElement("span", {
       className: `px-3 py-1 rounded-full text-[11px] font-black transition-all ${isSelected ? "bg-rose-600 text-white shadow-xs" : "bg-zinc-100 text-zinc-500 group-hover:bg-rose-100 group-hover:text-rose-700"}`
-    }, isSelected ? "✨ Viewing" : "Select")));
+    }, isSelected ? " Viewing" : "Select")));
   })), (() => {
     const activeTrans = TRANSFORMATIONS.find(t => t.id === transformationTab) || TRANSFORMATIONS[0];
     const isAfter = transformationSlide === "after";
@@ -2251,14 +2737,14 @@ function App() {
         setTransformationSlide("before");
       },
       className: `flex-1 py-2.5 px-4 rounded-full text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${!isAfter ? "bg-rose-600 text-white shadow-md scale-102" : "text-zinc-600 hover:text-zinc-900"}`
-    }, /*#__PURE__*/React.createElement("span", null, "\u26A0\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Before Slay")), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "Before")), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => {
         playCuteBubblePop();
         setTransformationSlide("after");
       },
       className: `flex-1 py-2.5 px-4 rounded-full text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${isAfter ? "bg-emerald-600 text-white shadow-md scale-102" : "text-zinc-600 hover:text-zinc-900"}`
-    }, /*#__PURE__*/React.createElement("span", null, "\u2728"), /*#__PURE__*/React.createElement("span", null, "After Slay"))), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", null, "After"))), /*#__PURE__*/React.createElement("div", {
       className: "relative h-[420px] sm:h-[540px] md:h-[620px] lg:h-[660px] w-full rounded-[28px] sm:rounded-[36px] overflow-hidden select-none shadow-2xl bg-zinc-950 cursor-pointer group border border-rose-100/60",
       onClick: () => {
         playCuteBubblePop();
@@ -2287,18 +2773,18 @@ function App() {
     }, /*#__PURE__*/React.createElement("img", {
       src: activeTrans.beforeImage,
       alt: `${activeTrans.title} - Before`,
-      className: `absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-all duration-500 ease-out ${!isAfter ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`
+      className: `absolute inset-0 w-full h-full ${activeTrans.beforeImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${!isAfter ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`
     }), /*#__PURE__*/React.createElement("img", {
       src: activeTrans.afterImage,
       alt: `${activeTrans.title} - After Slay`,
-      className: `absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-all duration-500 ease-out ${isAfter ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`
+      className: `absolute inset-0 w-full h-full ${activeTrans.afterImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${isAfter ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`
     }), /*#__PURE__*/React.createElement("div", {
       className: "absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"
     }), !isAfter && /*#__PURE__*/React.createElement("div", {
       className: "absolute top-4 left-4 sm:top-6 sm:left-6 z-10 px-4 py-2 rounded-full bg-rose-600/95 backdrop-blur-md text-white text-xs sm:text-sm font-black shadow-2xl flex items-center gap-2 animate-fadeIn border border-white/20"
-    }, /*#__PURE__*/React.createElement("span", null, "\u26A0\uFE0F"), /*#__PURE__*/React.createElement("span", null, "BEFORE SLAY")), isAfter && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", null, "BEFORE")), isAfter && /*#__PURE__*/React.createElement("div", {
       className: "absolute top-4 right-4 sm:top-6 sm:right-6 z-10 px-4 py-2 rounded-full bg-emerald-600/95 backdrop-blur-md text-white text-xs sm:text-sm font-black shadow-2xl flex items-center gap-2 animate-fadeIn border border-white/20"
-    }, /*#__PURE__*/React.createElement("span", null, "\u2728"), /*#__PURE__*/React.createElement("span", null, "AFTER TDL SLAY")), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "AFTER")), /*#__PURE__*/React.createElement("button", {
       type: "button",
       "aria-label": "View Before Slay",
       onClick: e => {
@@ -2328,132 +2814,393 @@ function App() {
       className: `w-2.5 h-2.5 rounded-full transition-all ${isAfter ? "bg-emerald-400 scale-125" : "bg-white/40"}`
     }), /*#__PURE__*/React.createElement("span", {
       className: "text-white/60 text-[10px] sm:text-xs ml-1 font-medium"
-    }, "\xB7 Swipe or Tap to flip"))), /*#__PURE__*/React.createElement("div", {
-      className: "mt-6 p-5 sm:p-7 rounded-[28px] bg-white/95 backdrop-blur-md border border-rose-100 shadow-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "space-y-2 text-left"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2 flex-wrap"
-    }, /*#__PURE__*/React.createElement("h3", {
-      className: "text-lg sm:text-2xl font-black text-zinc-900"
-    }, activeTrans.title), /*#__PURE__*/React.createElement("span", {
-      className: "px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs"
-    }, activeTrans.tag)), /*#__PURE__*/React.createElement("p", {
-      className: "text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed"
-    }, !isAfter ? /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", {
-      className: "text-rose-600"
-    }, "\u26A0\uFE0F Natural Problem:"), " ", activeTrans.beforeDesc) : /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", {
-      className: "text-emerald-600"
-    }, "\u2728 TDL Result:"), " ", activeTrans.afterDesc))), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-rose-100"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex sm:flex-col items-center sm:items-end justify-between sm:justify-center"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-[10px] text-zinc-400 uppercase font-bold tracking-wider"
-    }, "Starting at"), /*#__PURE__*/React.createElement("span", {
-      className: "text-2xl sm:text-3xl font-black text-rose-600"
-    }, formatNaira(activeTrans.price))), /*#__PURE__*/React.createElement("button", {
-      type: "button",
-      onClick: () => {
-        playCuteGirlySound();
-        triggerConfetti();
-        const matching = SERVICES.find(s => s.id === activeTrans.serviceId) || SERVICES[0];
-        handleSelectService(matching);
-        bookingSectionRef.current?.scrollIntoView({
-          behavior: "smooth"
-        });
-        showToast(`Selected: ${activeTrans.title}! ✨`, "success");
-      },
-      style: {
-        backgroundColor: '#e11d48',
-        background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
-        color: '#ffffff'
-      },
-      className: "w-full sm:w-auto px-7 py-3.5 rounded-full text-white text-xs sm:text-sm font-black shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
-    }, /*#__PURE__*/React.createElement("span", null, "Book This Transformation"), /*#__PURE__*/React.createElement("span", null, "\u2728")))));
+    }, "\xB7 Swipe or Tap to flip"))));
   })())), /*#__PURE__*/React.createElement("section", {
-    id: "quiz",
-    className: "py-16 bg-gradient-to-b from-rose-50/70 to-pink-50/40 border-y border-rose-100 reveal-on-scroll"
+    id: "faq",
+    className: "py-20 bg-gradient-to-b from-[#faf6f4] via-white to-[#faf6f4] border-y border-stone-200/80 reveal-on-scroll scroll-mt-24"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-4xl mx-auto px-4 sm:px-6"
+    className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "glass-panel p-8 sm:p-12 rounded-[36px] shadow-xl border border-white"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-center max-w-xl mx-auto mb-8"
+    className: "text-center max-w-2xl mx-auto mb-12"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-black text-rose-500 uppercase tracking-widest block mb-1"
-  }, "Find Your Slay Match"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl sm:text-4xl font-black text-zinc-900 font-serif-lux"
-  }, "Wig & Nails Diagnostic Quiz"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-zinc-600 mt-2"
-  }, "Tell us what your wig needs and our Lagos team will recommend the exact service.")), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-6"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
-    className: "block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2"
-  }, "1. What is the current condition of your wig?"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5"
-  }, [{
-    id: "tangled",
-    label: "Tangled, stiff or needs deep wash & shine"
+    className: "text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2"
+  }, "Good to Know"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
+  }, "FAQ & ", /*#__PURE__*/React.createElement("span", {
+    className: "italic font-normal text-rose-600"
+  }, "Aftercare"), " Guide"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-zinc-600 mt-3 leading-relaxed"
+  }, "Everything you need to know before booking your session, plus simple care tips to keep your wigs and nails looking fresh.")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-7 space-y-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between pb-2 border-b border-stone-200 mb-1"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-xs font-bold uppercase tracking-[0.2em] text-zinc-900"
+  }, "Frequently Asked Questions")), (() => {
+    const faqs = [{
+      q: "How long does a wig revamp or customization take?",
+      a: "Standard turnaround for revamping, deep steam wash, and styling is 72HOURS. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
+    }, {
+      q: "Can I send my wig via a dispatch rider in Lagos?",
+      a: "Yes. You can drop off at our Ago Palace Way studio or send your wig via Gokada, Kwik, Chowdeck, or any trusted rider. Just message us on WhatsApp with the rider's contact details when dispatching."
+    }, {
+      q: "How do I lock in my appointment slot?",
+      a: "Select your service and preferred date in our booking section, pay the ₦5,000 booking deposit (or full payment), and send proof on WhatsApp if transferring directly. Your slot is officially confirmed once credit is verified."
+    }, {
+      q: "Do prices change based on length, volume, or nail art?",
+      a: "Base rates are listed on our pricelist. Extra-long hair, very thick bundles, custom coloring, or intricate 3D charms/chrome nail art may adjust the final quote — upload photos in the Custom Order section for an exact quote first."
+    }, {
+      q: "How long do sculpted acrylics and gel sets last?",
+      a: "With proper care, our non-lifting acrylic and Gel-X sets typically last 3–4 weeks. We recommend avoiding harsh chemicals without gloves and applying cuticle oil daily to keep your nails healthy and glossy."
+    }, {
+      q: "What are your studio opening hours?",
+      a: "We are open Monday to Saturday from 9:00 AM to 6:30 PM at Ago Palace Way, Lagos. We are closed on Sundays."
+    }];
+    return faqs.map((item, idx) => {
+      const isOpen = openFaqIndex === idx;
+      return /*#__PURE__*/React.createElement("div", {
+        key: item.q,
+        className: `rounded-2xl border transition-all overflow-hidden ${isOpen ? "bg-white border-rose-200 shadow-sm" : "bg-white/80 border-stone-200 hover:border-rose-200"}`
+      }, /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        onClick: () => setOpenFaqIndex(isOpen ? null : idx),
+        className: "w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "text-sm font-bold text-zinc-900 leading-snug"
+      }, item.q), /*#__PURE__*/React.createElement("span", {
+        className: `w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition ${isOpen ? "bg-rose-600 text-white" : "bg-stone-100 text-zinc-600"}`
+      }, isOpen ? "−" : "+")), isOpen && /*#__PURE__*/React.createElement("div", {
+        className: "px-5 pb-5 pt-0 text-xs sm:text-[13px] text-zinc-600 leading-relaxed border-t border-stone-100 mt-0 pt-3"
+      }, item.a));
+    });
+  })()), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[28px] bg-white border border-stone-200 shadow-sm p-6 sm:p-7 space-y-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-3 flex-wrap"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] font-bold uppercase tracking-[0.22em] text-rose-600"
+  }, "Keep It Fresh"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-xl sm:text-2xl font-serif-lux font-semibold text-zinc-900"
+  }, "Aftercare Guide")), /*#__PURE__*/React.createElement("div", {
+    className: "inline-flex p-1 rounded-full bg-stone-100 border border-stone-200"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setAftercareTab("wigs"),
+    className: `px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${aftercareTab === "wigs" ? "bg-zinc-900 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"}`
+  }, "Wigs"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setAftercareTab("nails"),
+    className: `px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${aftercareTab === "nails" ? "bg-rose-600 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"}`
+  }, "Nails"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3.5"
+  }, (aftercareTab === "wigs" ? [{
+    n: "01",
+    title: "Sleep in satin or silk",
+    desc: "Wrap curls in a silk bonnet or scarf at night to prevent friction, frizz, and tangling."
   }, {
-    id: "balding",
-    label: "Balding closure/frontal (needs hair re-ventilating)"
+    n: "02",
+    title: "Detangle from the ends up",
+    desc: "Use a wide-tooth comb starting at the tips, gently working upward to reduce shedding."
   }, {
-    id: "new",
-    label: "Fresh bundles needing machine wigging / glueless"
-  }].map(opt => /*#__PURE__*/React.createElement("button", {
-    key: opt.id,
-    onClick: () => handleQuizAnswer("wigCondition", opt.id),
-    className: `p-3 text-xs font-semibold rounded-2xl border transition text-left ${quizState.wigCondition === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'}`
-  }, opt.label)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
-    className: "block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2"
-  }, "2. What is your desired wig finish?"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5"
-  }, [{
-    id: "curls",
-    label: "Bouncy Hollywood Pin Curls"
+    n: "03",
+    title: "Keep pin curls clipped when resting",
+    desc: "Store your wig on a mannequin stand or in a satin bag so barrel curls hold their bounce longer."
   }, {
-    id: "straight",
-    label: "Mirror Glass Bone Straight Silk Press"
+    n: "04",
+    title: "Go light on oils & heat",
+    desc: "Apply just a drop of lightweight serum and always use heat protectant before pressing."
+  }] : [{
+    n: "01",
+    title: "Apply cuticle oil daily",
+    desc: "Massage a drop of nourishing oil around each nail bed to keep cuticles soft and polish glossy."
   }, {
-    id: "glueless",
-    label: "Glueless Ready-to-Wear (Wear & Go)"
-  }].map(opt => /*#__PURE__*/React.createElement("button", {
-    key: opt.id,
-    onClick: () => handleQuizAnswer("styleGoal", opt.id),
-    className: `p-3 text-xs font-semibold rounded-2xl border transition text-left ${quizState.styleGoal === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'}`
-  }, opt.label)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
-    className: "block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2"
-  }, "3. Do you want your nails done too?"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5"
-  }, [{
-    id: "yes-acrylic",
-    label: "Yes, XXL Acrylics with 3D Charms & Crystals"
+    n: "02",
+    title: "Protect with gloves",
+    desc: "Wear gloves when washing dishes, cleaning, or using harsh detergents to prevent lifting."
   }, {
-    id: "yes-gel",
-    label: "Yes, Clean BIAB Gel Overlay / French Tips"
+    n: "03",
+    title: "Never use nails as tools",
+    desc: "Avoid prying open cans or peeling stickers — use the pads of your fingers to prevent snaps."
   }, {
-    id: "hair-only",
-    label: "Just the Wig Revamp for now"
-  }].map(opt => /*#__PURE__*/React.createElement("button", {
-    key: opt.id,
-    onClick: () => handleQuizAnswer("nailGoal", opt.id),
-    className: `p-3 text-xs font-semibold rounded-2xl border transition text-left ${quizState.nailGoal === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'}`
-  }, opt.label))))), quizResult && /*#__PURE__*/React.createElement("div", {
-    className: "p-6 rounded-3xl bg-gradient-to-r from-rose-50 to-pink-50 border-2 border-rose-300 mt-6 animate-fade-in"
+    n: "04",
+    title: "Book timely fills or soak-offs",
+    desc: "Return every 2–4 weeks for a neat infill or safe professional removal instead of peeling sets off."
+  }]).map(tip => /*#__PURE__*/React.createElement("div", {
+    key: tip.n,
+    className: "flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#faf7f6] border border-stone-100"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1 rounded-full bg-rose-500 text-white font-bold text-xs uppercase tracking-wider"
-  }, "Your TDL Recommended Slay"), /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-zinc-900 mt-2"
-  }, quizResult.title), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-zinc-600 mt-1 mb-4"
-  }, quizResult.description), /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      const match = SERVICES.find(s => s.id === quizResult.serviceId) || SERVICES[0];
-      handleSelectService(match);
+    className: "text-[11px] font-black font-mono text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1 flex-shrink-0"
+  }, tip.n), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs sm:text-sm font-bold text-zinc-900"
+  }, tip.title), /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed"
+  }, tip.desc))))), /*#__PURE__*/React.createElement("div", {
+    className: "pt-4 border-t border-stone-100 flex items-center justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-zinc-500"
+  }, "Still have a question?"), /*#__PURE__*/React.createElement("a", {
+    href: SALON_INFO.whatsappUrl,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-xs font-bold transition"
+  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+    className: "w-3.5 h-3.5 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, "Ask on WhatsApp")))))))), /*#__PURE__*/React.createElement("section", {
+    id: "nail-inspo",
+    ref: nailInspoSectionRef,
+    className: "py-20 bg-white border-t border-rose-100 reveal-on-scroll scroll-mt-24"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-center max-w-2xl mx-auto mb-8"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold text-rose-600 uppercase tracking-[0.2em] block mb-2"
+  }, "Custom Order & Reference"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
+  }, "Send Your Inspiration"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-zinc-600 mt-3 leading-relaxed"
+  }, "Upload one or multiple photos \u2014 for wigs, share the ", /*#__PURE__*/React.createElement("strong", null, "current state of your wig"), " plus the ", /*#__PURE__*/React.createElement("strong", null, "style you want"), ". For nails, drop your reference set and customization notes.")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-center gap-2 p-1.5 bg-stone-100 border border-stone-200 rounded-full max-w-xs mx-auto mb-8"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setInspoType("nails"),
+    className: `flex-1 py-2 px-4 rounded-full text-xs font-bold transition cursor-pointer ${inspoType === "nails" ? "bg-zinc-900 text-white shadow-sm" : "text-zinc-600 hover:text-zinc-900"}`
+  }, "Nails"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setInspoType("wig"),
+    className: `flex-1 py-2 px-4 rounded-full text-xs font-bold transition cursor-pointer ${inspoType === "wig" ? "bg-rose-600 text-white shadow-sm" : "text-zinc-600 hover:text-zinc-900"}`
+  }, "Wig / Hair")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[28px] border border-stone-200 bg-[#faf7f6] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white border-b lg:border-b-0 lg:border-r border-stone-200 space-y-4"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    ref: nailInspoInputRef,
+    accept: "image/*",
+    multiple: true,
+    onChange: e => handleAddInspoFiles(e.target.files),
+    className: "hidden"
+  }), nailInspoPhotos.length > 0 ? /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between text-xs"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-zinc-900"
+  }, nailInspoPhotos.length, " / 6 photo", nailInspoPhotos.length > 1 ? "s" : "", " added"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleClearNailInspo,
+    className: "text-rose-600 hover:text-rose-700 font-semibold underline cursor-pointer"
+  }, "Clear all")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-3"
+  }, nailInspoPhotos.map(photo => /*#__PURE__*/React.createElement("div", {
+    key: photo.id,
+    className: "rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative aspect-[4/5] bg-stone-100 overflow-hidden"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: photo.url,
+    alt: photo.label,
+    className: "w-full h-full object-cover block"
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-label": "Remove photo",
+    onClick: () => handleRemoveInspoPhoto(photo.id),
+    className: "absolute top-2 right-2 w-6 h-6 rounded-full bg-zinc-950/75 hover:bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center cursor-pointer transition"
+  }, "\u2715"), photo.isGallery && /*#__PURE__*/React.createElement("span", {
+    className: "absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-zinc-950/75 text-white text-[9px] font-bold uppercase tracking-wider"
+  }, "Gallery")), /*#__PURE__*/React.createElement("div", {
+    className: "p-2 bg-white border-t border-stone-100"
+  }, /*#__PURE__*/React.createElement("select", {
+    value: photo.label,
+    onChange: e => handleUpdateInspoPhotoLabel(photo.id, e.target.value),
+    className: "w-full text-[11px] font-semibold text-zinc-700 bg-stone-50 border border-stone-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-rose-400"
+  }, inspoType === "wig" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("option", {
+    value: "Current Wig State"
+  }, "Current Wig State"), /*#__PURE__*/React.createElement("option", {
+    value: "Desired Style"
+  }, "Desired Style"), /*#__PURE__*/React.createElement("option", {
+    value: "Lace / Hairline"
+  }, "Lace / Hairline"), /*#__PURE__*/React.createElement("option", {
+    value: "Extra Reference"
+  }, "Extra Reference")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("option", {
+    value: "Nail Reference"
+  }, "Nail Reference"), /*#__PURE__*/React.createElement("option", {
+    value: "Current Nails"
+  }, "Current Nails"), /*#__PURE__*/React.createElement("option", {
+    value: "Color / Charm Inspo"
+  }, "Color / Charm Inspo"), /*#__PURE__*/React.createElement("option", {
+    value: "Extra Reference"
+  }, "Extra Reference")))))), nailInspoPhotos.length < 6 && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => nailInspoInputRef.current?.click(),
+    className: "aspect-[4/5] rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 hover:border-rose-400 hover:bg-rose-50/40 flex flex-col items-center justify-center gap-1.5 text-zinc-600 transition cursor-pointer p-3 text-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-2xl font-light leading-none"
+  }, "+"), /*#__PURE__*/React.createElement("span", {
+    className: "text-[11px] font-bold"
+  }, "Add Another"), /*#__PURE__*/React.createElement("span", {
+    className: "text-[9px] text-zinc-400"
+  }, inspoType === "wig" ? "State / Style" : "Extra angle")))) : /*#__PURE__*/React.createElement("div", {
+    role: "button",
+    tabIndex: 0,
+    onClick: () => nailInspoInputRef.current?.click(),
+    onKeyDown: e => {
+      if (e.key === "Enter" || e.key === " ") nailInspoInputRef.current?.click();
     },
-    className: "px-6 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-md hover:shadow-lg transition"
-  }, "Book This Service Now \u2728"))))), /*#__PURE__*/React.createElement("section", {
+    onDragOver: e => {
+      e.preventDefault();
+      setIsDraggingInspo(true);
+    },
+    onDragLeave: () => setIsDraggingInspo(false),
+    onDrop: e => {
+      e.preventDefault();
+      setIsDraggingInspo(false);
+      handleAddInspoFiles(e.dataTransfer && e.dataTransfer.files);
+    },
+    className: `flex-1 min-h-[290px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center text-center p-6 transition cursor-pointer ${isDraggingInspo ? "border-rose-500 bg-rose-50" : "border-stone-300 bg-stone-50/70 hover:border-rose-400 hover:bg-rose-50/30"}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-2xl bg-white border border-stone-200 text-zinc-600 flex items-center justify-center mb-4 shadow-xs"
+  }, /*#__PURE__*/React.createElement(UploadPhotoIcon, {
+    className: "w-7 h-7"
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-bold text-zinc-900"
+  }, inspoType === "wig" ? "Upload photos of your wig & desired style" : "Upload photos of the nails you want"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-zinc-500 mt-1.5 max-w-xs"
+  }, inspoType === "wig" ? "Select up to 6 photos — e.g. current wig state, lace hairline, and the style you want." : "Select up to 6 photos from your gallery, or drag and drop images here."), /*#__PURE__*/React.createElement("span", {
+    className: "mt-5 px-5 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold"
+  }, "Choose Photos"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-zinc-400 mt-3 uppercase tracking-wider"
+  }, "JPG, PNG, WEBP or HEIC \xB7 Up to 6 photos"))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-7 p-6 sm:p-8 space-y-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, "Your Name"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: nailInspoForm.name,
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      name: e.target.value
+    }),
+    placeholder: "e.g. Amaka",
+    className: "w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, "Phone / WhatsApp"), /*#__PURE__*/React.createElement("input", {
+    type: "tel",
+    value: nailInspoForm.phone,
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      phone: e.target.value
+    }),
+    placeholder: "0803 000 0000",
+    className: "w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+  }))), inspoType === "wig" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2"
+  }, "Service Needed"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, ["Revamping & Styling", "Stretching", "Tiwa Wig", "Filling", "Wigging", "Glueless"].map(svc => /*#__PURE__*/React.createElement("button", {
+    key: svc,
+    type: "button",
+    onClick: () => setNailInspoForm({
+      ...nailInspoForm,
+      wigService: svc
+    }),
+    className: `px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${nailInspoForm.wigService === svc ? "bg-rose-600 text-white border-rose-600" : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"}`
+  }, svc)))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, "Hair Length / Lace Type"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: nailInspoForm.wigLength,
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      wigLength: e.target.value
+    }),
+    placeholder: "e.g. 22 inch, HD frontal / closure",
+    className: "w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-400"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, "Preferred Date (Optional)"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    value: nailInspoForm.preferredDate,
+    min: new Date().toISOString().slice(0, 10),
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      preferredDate: e.target.value
+    }),
+    className: "w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-rose-400"
+  })))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2"
+  }, "Preferred Shape"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, ["Almond", "Coffin", "Square", "Stiletto", "Round / Oval"].map(shape => /*#__PURE__*/React.createElement("button", {
+    key: shape,
+    type: "button",
+    onClick: () => setNailInspoForm({
+      ...nailInspoForm,
+      shape
+    }),
+    className: `px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${nailInspoForm.shape === shape ? "bg-zinc-900 text-white border-zinc-900" : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"}`
+  }, shape)))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-4 items-end"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2"
+  }, "Preferred Length"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, ["Short", "Medium", "Long", "XXL"].map(len => /*#__PURE__*/React.createElement("button", {
+    key: len,
+    type: "button",
+    onClick: () => setNailInspoForm({
+      ...nailInspoForm,
+      length: len
+    }),
+    className: `px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${nailInspoForm.length === len ? "bg-rose-600 text-white border-rose-600" : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"}`
+  }, len)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, "Preferred Date (Optional)"), /*#__PURE__*/React.createElement("input", {
+    type: "date",
+    value: nailInspoForm.preferredDate,
+    min: new Date().toISOString().slice(0, 10),
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      preferredDate: e.target.value
+    }),
+    className: "w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-rose-400"
+  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5"
+  }, inspoType === "wig" ? "Wig Condition & Style Notes" : "Color & Design Notes"), /*#__PURE__*/React.createElement("textarea", {
+    rows: 3,
+    value: nailInspoForm.notes,
+    onChange: e => setNailInspoForm({
+      ...nailInspoForm,
+      notes: e.target.value
+    }),
+    placeholder: inspoType === "wig" ? "Describe the current state (tangled, shedding, bald patches) and the exact finish you want (pin curls, bone straight, glueless)..." : "Share colors, French tip style, chrome finish, stones, 3D charms, or any adjustments you want...",
+    className: "w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 resize-none"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "pt-2 space-y-2.5"
+  }, canShareInspoFile && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleShareNailInspoPhoto,
+    className: "w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+    className: "w-4 h-4 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, "Share ", uploadedInspoFiles.length > 1 ? `${uploadedInspoFiles.length} Photos` : "Photo", " Directly to WhatsApp")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleSendNailInspoWhatsApp,
+    className: `w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer ${canShareInspoFile ? "bg-white hover:bg-zinc-50 text-zinc-900 border border-stone-300" : "bg-[#25D366] hover:bg-[#1fb959] text-white shadow-md"}`
+  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+    className: "w-4 h-4 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, canShareInspoFile ? "Open WhatsApp Chat (+234 810 002 4096)" : inspoType === "wig" ? "Send Custom Wig Order on WhatsApp" : "Send Custom Nail Order on WhatsApp")), /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-zinc-500 leading-relaxed text-center"
+  }, uploadedInspoFiles.length > 0 ? canShareInspoFile ? `On mobile, tap Share ${uploadedInspoFiles.length > 1 ? "Photos" : "Photo"} Directly to send all images straight into WhatsApp with your details.` : `WhatsApp will open with your details pre-filled — tap the attach icon in WhatsApp to drop in your ${uploadedInspoFiles.length} photo${uploadedInspoFiles.length > 1 ? "s" : ""}.` : "Upload up to 6 photos above, tag each one (e.g. Current Wig State / Desired Style), and send to our WhatsApp (+234 810 002 4096).")))))), /*#__PURE__*/React.createElement("section", {
     id: "booking",
     ref: bookingSectionRef,
     className: "py-20 relative"
@@ -2462,8 +3209,8 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-center max-w-2xl mx-auto mb-12"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-black text-rose-500 uppercase tracking-widest block mb-1"
-  }, "Book Your Slay Session"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2"
+  }, "Appointments"), /*#__PURE__*/React.createElement("h2", {
     className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
   }, "Reserve Your Appointment"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-600 mt-2"
@@ -2496,57 +3243,83 @@ function App() {
   }, step === 1 && /*#__PURE__*/React.createElement("div", {
     className: "space-y-6"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex justify-between items-center pb-4 border-b border-rose-100"
+    className: "flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-rose-100"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "text-xl font-bold text-zinc-900"
-  }, "Step 1: Choose Service & Extra Customizations"), /*#__PURE__*/React.createElement("p", {
+  }, "Step 1: Choose Service & Nail Designs"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-500"
-  }, "Pick from wig revamp, wigging, ventilation, or nails.")), /*#__PURE__*/React.createElement("a", {
-    href: "#services",
+  }, "Select directly from our official pricelist \u2014 Hairstyling, Acrylic, Gel-X, or Toe.")), /*#__PURE__*/React.createElement("a", {
+    href: "#pricelist",
     className: "text-xs text-rose-600 font-bold hover:underline"
-  }, "Change Service Menu \u2191")), selectedService && /*#__PURE__*/React.createElement("div", {
-    className: "p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3"
-  }, /*#__PURE__*/React.createElement("img", {
-    src: selectedService.image,
-    className: "w-12 h-12 rounded-xl object-cover"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-[10px] text-rose-500 font-bold uppercase tracking-wider"
-  }, selectedService.category), /*#__PURE__*/React.createElement("h4", {
-    className: "text-sm font-bold text-zinc-900"
-  }, selectedService.name), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs text-zinc-500"
-  }, "\u23F1\uFE0F ", selectedService.duration))), /*#__PURE__*/React.createElement("span", {
-    className: "text-xl font-black text-rose-600"
-  }, formatNaira(selectedService.price))), /*#__PURE__*/React.createElement("div", {
+  }, "View Full Pricelist \u2191")), /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
+  }, ["Hairstyling", "Acrylic Nails", "Gel-X Nails", "Toe"].map(cat => /*#__PURE__*/React.createElement("div", {
+    key: cat
   }, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xs font-bold text-zinc-700 uppercase tracking-wider"
-  }, "Optional Slay Add-ons"), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-2"
-  }, ADDONS.map(addon => {
-    const isChecked = selectedAddons.some(a => a.id === addon.id);
-    return /*#__PURE__*/React.createElement("label", {
-      key: addon.id,
-      className: `flex items-center justify-between p-3 rounded-2xl border transition cursor-pointer ${isChecked ? 'border-rose-400 bg-rose-50/80 shadow-sm' : 'border-zinc-200 bg-white hover:border-rose-200'}`
+    className: "text-[11px] font-bold text-zinc-500 uppercase tracking-[0.18em] mb-2"
+  }, cat), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2"
+  }, SERVICES.filter(s => s.category === cat).map(svc => {
+    const isSelected = selectedService && selectedService.id === svc.id;
+    return /*#__PURE__*/React.createElement("button", {
+      key: svc.id,
+      type: "button",
+      onClick: () => setSelectedService(svc),
+      className: `flex items-center justify-between gap-3 p-3 rounded-2xl border text-left transition cursor-pointer ${isSelected ? "border-rose-500 bg-rose-50 ring-2 ring-rose-200 shadow-xs" : "border-zinc-200 bg-white hover:border-rose-300"}`
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-3"
-    }, /*#__PURE__*/React.createElement("input", {
-      type: "checkbox",
-      checked: isChecked,
-      onChange: () => handleToggleAddon(addon),
-      className: "w-4 h-4 text-rose-500 rounded border-zinc-300 focus:ring-rose-400"
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "text-sm font-medium text-zinc-800"
-    }, addon.name)), /*#__PURE__*/React.createElement("span", {
-      className: "text-sm font-bold text-rose-600"
-    }, "+", formatNaira(addon.price)));
+      className: "min-w-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-xs sm:text-sm font-bold text-zinc-900 truncate"
+    }, svc.name), /*#__PURE__*/React.createElement("p", {
+      className: "text-[11px] text-zinc-500"
+    }, svc.duration)), /*#__PURE__*/React.createElement("span", {
+      className: `text-sm font-black font-mono whitespace-nowrap ${isSelected ? "text-rose-600" : "text-zinc-900"}`
+    }, formatNaira(svc.price)));
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 pt-2 border-t border-rose-100"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-bold text-zinc-700 uppercase tracking-wider"
+  }, "Design Per Finger (Optional)"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-zinc-500 mt-0.5"
+  }, "Use + / \u2212 to choose how many fingers (up to 10) for each design \u2014 your total updates automatically.")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+  }, ADDONS.map(addon => {
+    const existing = selectedAddons.find(a => a.id === addon.id);
+    const qty = existing ? existing.qty || 1 : 0;
+    const isSelected = qty > 0;
+    return /*#__PURE__*/React.createElement("div", {
+      key: addon.id,
+      className: `flex items-center justify-between gap-2 p-3 rounded-2xl border transition ${isSelected ? "border-rose-400 bg-rose-50/80 shadow-sm" : "border-zinc-200 bg-white hover:border-rose-200"}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "min-w-0"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-xs sm:text-sm font-semibold text-zinc-800 truncate"
+    }, addon.name.replace(" (per finger)", "")), /*#__PURE__*/React.createElement("p", {
+      className: "text-[11px] text-zinc-500 font-mono"
+    }, formatNaira(addon.price), " / finger", isSelected && /*#__PURE__*/React.createElement("span", {
+      className: "ml-1.5 text-rose-600 font-bold"
+    }, "= +", formatNaira(addon.price * qty)))), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-1.5 flex-shrink-0"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      "aria-label": `Decrease fingers for ${addon.name}`,
+      disabled: qty === 0,
+      onClick: () => handleSetAddonQty(addon, qty - 1),
+      className: "w-7 h-7 rounded-full border border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 font-bold text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-default transition"
+    }, "\u2212"), /*#__PURE__*/React.createElement("span", {
+      className: `w-6 text-center text-xs font-black font-mono ${isSelected ? "text-rose-600" : "text-zinc-400"}`
+    }, qty), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      "aria-label": `Increase fingers for ${addon.name}`,
+      disabled: qty >= 10,
+      onClick: () => handleSetAddonQty(addon, qty + 1),
+      className: "w-7 h-7 rounded-full bg-zinc-900 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-default transition"
+    }, "+")));
   }))), /*#__PURE__*/React.createElement("div", {
     className: "pt-6 border-t border-rose-100 flex justify-end"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setStep(2),
-    className: "px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md hover:shadow-lg transition"
+    className: "px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md hover:shadow-lg transition cursor-pointer"
   }, "Next: Pick Date & Time \u2192"))), step === 2 && /*#__PURE__*/React.createElement("div", {
     className: "space-y-6"
   }, /*#__PURE__*/React.createElement("div", {
@@ -2665,7 +3438,7 @@ function App() {
       ...clientInfo,
       phone: e.target.value
     }),
-    placeholder: "e.g. 0810-002-4096",
+    placeholder: "e.g. +234 810 002 4096",
     className: "w-full px-4 py-3 rounded-2xl border border-zinc-200 text-sm bg-white"
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-xs font-bold text-zinc-700 uppercase mb-1"
@@ -2676,7 +3449,7 @@ function App() {
       ...clientInfo,
       instagram: e.target.value
     }),
-    placeholder: "@yourhandle (so we can tag your slay!)",
+    placeholder: "@yourhandle (optional)",
     className: "w-full px-4 py-3 rounded-2xl border border-zinc-200 text-sm bg-white"
   }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "block text-xs font-bold text-zinc-700 uppercase mb-1"
@@ -2745,8 +3518,6 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83D\uDCB3"), /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Pay Online (Paystack)")), /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"
@@ -2760,8 +3531,6 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83C\uDFE6"), /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Direct Bank Transfer")), /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800"
@@ -2814,7 +3583,7 @@ function App() {
     type: "submit",
     disabled: isProcessingPayment,
     className: `px-10 py-4 rounded-full text-white text-base font-black shadow-xl hover:shadow-2xl transition flex items-center gap-2 ${paymentMethod === "paystack" ? 'bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800' : 'gradient-babe'}`
-  }, isProcessingPayment ? /*#__PURE__*/React.createElement("span", null, "Connecting Paystack...") : paymentMethod === "paystack" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, "Pay ", formatNaira(totals.amountToPayNow), " Online via Paystack"), /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD12")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, "Complete & Confirm Bank Transfer (", formatNaira(totals.amountToPayNow), ")"), /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFE6"))))))), /*#__PURE__*/React.createElement("div", {
+  }, isProcessingPayment ? /*#__PURE__*/React.createElement("span", null, "Connecting Paystack...") : paymentMethod === "paystack" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, "Pay ", formatNaira(totals.amountToPayNow), " Online via Paystack")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, "Complete & Confirm Bank Transfer (", formatNaira(totals.amountToPayNow), ")"))))))), /*#__PURE__*/React.createElement("div", {
     className: "lg:col-span-4 sticky top-28"
   }, /*#__PURE__*/React.createElement("div", {
     className: "glass-panel p-6 rounded-[32px] shadow-lg border border-white"
@@ -2835,20 +3604,23 @@ function App() {
     className: "text-sm font-bold text-zinc-900 truncate"
   }, selectedService.name), /*#__PURE__*/React.createElement("span", {
     className: "text-xs text-zinc-500"
-  }, "\u23F1\uFE0F ", selectedService.duration)), /*#__PURE__*/React.createElement("span", {
+  }, selectedService.duration)), /*#__PURE__*/React.createElement("span", {
     className: "text-sm font-bold text-zinc-900"
   }, formatNaira(selectedService.price))), selectedAddons.length > 0 && /*#__PURE__*/React.createElement("div", {
     className: "space-y-1.5 mb-4 pt-3 border-t border-rose-50"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-bold text-zinc-400 uppercase tracking-wider block"
-  }, "Add-ons:"), selectedAddons.map(a => /*#__PURE__*/React.createElement("div", {
-    key: a.id,
-    className: "flex justify-between text-xs text-zinc-600"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "truncate mr-2"
-  }, "+ ", a.name), /*#__PURE__*/React.createElement("span", {
-    className: "font-semibold text-zinc-800"
-  }, "+", formatNaira(a.price))))), selectedDate && selectedTime && /*#__PURE__*/React.createElement("div", {
+  }, "Nail Designs:"), selectedAddons.map(a => {
+    const qty = a.qty || 1;
+    return /*#__PURE__*/React.createElement("div", {
+      key: a.id,
+      className: "flex justify-between text-xs text-zinc-600"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "truncate mr-2"
+    }, "+ ", a.name.replace(" (per finger)", ""), " \xD7 ", qty, " ", qty === 1 ? "finger" : "fingers"), /*#__PURE__*/React.createElement("span", {
+      className: "font-semibold text-zinc-800 font-mono whitespace-nowrap"
+    }, "+", formatNaira(a.price * qty)));
+  })), selectedDate && selectedTime && /*#__PURE__*/React.createElement("div", {
     className: "py-2.5 px-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center justify-between text-xs mb-4"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-500 font-medium"
@@ -2905,46 +3677,46 @@ function App() {
     className: "p-6 rounded-3xl bg-rose-50/70 border border-rose-200 space-y-3"
   }, /*#__PURE__*/React.createElement("h3", {
     className: "text-xl font-bold text-zinc-900 font-serif-lux"
-  }, "\uD83D\uDCCD Studio Details:"), /*#__PURE__*/React.createElement("p", {
+  }, "Studio Details:"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-700"
   }, /*#__PURE__*/React.createElement("strong", null, "Location:"), " Ago Palace Way, Lagos, Nigeria"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-700"
   }, /*#__PURE__*/React.createElement("strong", null, "Call / WhatsApp:"), " ", /*#__PURE__*/React.createElement("a", {
-    href: "tel:08100024096",
+    href: "tel:+2348100024096",
     className: "text-rose-600 font-bold underline"
-  }, "0810-002-4096")), /*#__PURE__*/React.createElement("p", {
+  }, "+234 810 002 4096")), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-700"
   }, /*#__PURE__*/React.createElement("strong", null, "Opening Hours:"), " Monday \u2013 Saturday: 9:00 AM \u2013 6:30 PM (Sundays Closed)")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 gap-4 text-xs"
   }, /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl mb-1 block"
-  }, "\u2728"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block"
+  }, "01"), /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900"
   }, "Hair Revamping"), /*#__PURE__*/React.createElement("p", {
     className: "text-zinc-500"
   }, "Restores shine, silkiness, and bounce to dry or tangled wigs.")), /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl mb-1 block"
-  }, "\uD83E\uDEA1"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block"
+  }, "02"), /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900"
   }, "Hair Ventilation"), /*#__PURE__*/React.createElement("p", {
     className: "text-zinc-500"
   }, "Reconstructs balding closures and frontals strand-by-strand.")), /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl mb-1 block"
-  }, "\uD83D\uDC51"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block"
+  }, "03"), /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900"
   }, "Glueless Wigs"), /*#__PURE__*/React.createElement("p", {
     className: "text-zinc-500"
   }, "Bleached knots, plucked natural hairline, and elastic bands.")), /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl mb-1 block"
-  }, "\uD83D\uDC85"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block"
+  }, "04"), /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900"
   }, "Nails (Acrylics & Gel)"), /*#__PURE__*/React.createElement("p", {
     className: "text-zinc-500"
@@ -2956,7 +3728,7 @@ function App() {
     className: "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs shadow-md transition"
   }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
     className: "w-4 h-4 fill-current"
-  }), /*#__PURE__*/React.createElement("span", null, "WhatsApp (0810-002-4096)")), /*#__PURE__*/React.createElement("a", {
+  }), /*#__PURE__*/React.createElement("span", null, "WhatsApp (+234 810 002 4096)")), /*#__PURE__*/React.createElement("a", {
     href: SALON_INFO.instagramUrl,
     target: "_blank",
     rel: "noopener noreferrer",
@@ -2978,13 +3750,13 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-center max-w-2xl mx-auto mb-14"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-black text-rose-500 uppercase tracking-widest block mb-1"
-  }, "Client Love Notes"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2"
+  }, "Testimonials"), /*#__PURE__*/React.createElement("h2", {
     className: "text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux"
-  }, "What Lagos Babes Are Saying")), /*#__PURE__*/React.createElement("div", {
+  }, "Client Reviews")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-3 gap-8"
   }, [{
-    text: "Damian revived my 4-year-old bone straight wig that I almost threw away! The silk press and silicon treatment brought back mirror shine. Best revamp studio on Ago Palace Way!",
+    text: "TDL revived my 4-year-old bone straight wig that I almost threw away! The silk press and silicon treatment brought back mirror shine. Best revamp studio on Ago Palace Way!",
     name: "Amaka Eze",
     badge: "Deluxe Revamp • Ago Palace",
     init: "A"
@@ -2994,7 +3766,7 @@ function App() {
     badge: "Glueless Wig + Acrylics",
     init: "G"
   }, {
-    text: "My frontal was completely balding in the center. Amara ventilated fresh human hair and you can't even tell it was ever damaged. Saved me buying a new ₦150,000 frontal!",
+    text: "My frontal was completely balding in the center. TDL ventilated fresh human hair and you can't even tell it was ever damaged. Saved me buying a new ₦150,000 frontal!",
     name: "Blessing Okon",
     badge: "Hair Ventilation Specialist",
     init: "B"
@@ -3018,16 +3790,16 @@ function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-4xl mx-auto px-4"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider inline-block"
-  }, "TDL VIP Babes Club"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-[11px] font-bold text-rose-300 uppercase tracking-[0.25em] block mb-2"
+  }, "Stay Updated"), /*#__PURE__*/React.createElement("h2", {
     className: "text-3xl sm:text-5xl font-black font-serif-lux"
-  }, "Join The Damian Label VIP Club"), /*#__PURE__*/React.createElement("p", {
+  }, "Join The Damian Label List"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-zinc-300 max-w-lg mx-auto"
-  }, "Get exclusive promo drops, birthday revamp discounts, priority booking during festive periods, and secret VIP perks sent directly to your inbox."), /*#__PURE__*/React.createElement("form", {
+  }, "Hear first about seasonal offers, priority festive bookings, and studio updates."), /*#__PURE__*/React.createElement("form", {
     onSubmit: e => {
       e.preventDefault();
       if (newsletterEmail) {
-        showToast("Welcome to TDL VIP Club! Check your inbox for exclusive perks 💖", "success");
+        showToast("Welcome to TDL VIP Club! Check your inbox for exclusive perks", "success");
         setNewsletterEmail("");
       }
     },
@@ -3037,75 +3809,118 @@ function App() {
     required: true,
     value: newsletterEmail,
     onChange: e => setNewsletterEmail(e.target.value),
-    placeholder: "Enter your email address, babe...",
+    placeholder: "Enter your email address",
     className: "flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-zinc-400 focus:outline-none focus:border-rose-400 text-sm"
   }), /*#__PURE__*/React.createElement("button", {
     type: "submit",
     className: "px-7 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-lg hover:shadow-xl transition"
-  }, "Join \u2728")))), /*#__PURE__*/React.createElement("footer", {
-    className: "bg-zinc-950 text-zinc-400 py-12 border-t border-zinc-900 text-xs"
+  }, "Join")))), /*#__PURE__*/React.createElement("footer", {
+    className: "bg-zinc-950 text-zinc-400 pt-10 pb-6 border-t border-zinc-900"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
+    className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3"
+    className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-7"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-10 h-10 rounded-xl gradient-babe flex items-center justify-center text-white font-black text-sm"
-  }, "TDL"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm font-black text-white font-serif-lux"
-  }, "THE DAMIAN LABEL"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[11px] text-zinc-500"
-  }, "Ago Palace Way, Lagos, Nigeria \u2022 Phone: 0810-002-4096"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center justify-center gap-6"
-  }, /*#__PURE__*/React.createElement("a", {
+    className: "sm:col-span-2 lg:col-span-4 flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg flex-shrink-0"
+  }, "TDL"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col items-center justify-center text-center gap-1"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap"
+  }, "THE DAMIAN LABEL"), /*#__PURE__*/React.createElement("span", {
+    className: "text-[10px] uppercase tracking-[0.14em] text-zinc-400 leading-none whitespace-nowrap"
+  }, "Lagos Hair & Nail Atelier")))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-2 space-y-3"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-bold text-white uppercase tracking-[0.2em]"
+  }, "Explore"), /*#__PURE__*/React.createElement("ul", {
+    className: "space-y-2 text-xs"
+  }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: "#services",
     className: "hover:text-white transition"
-  }, "Services & Pricing"), /*#__PURE__*/React.createElement("a", {
+  }, "Services & Pricing")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "#transformations",
+    className: "hover:text-white transition"
+  }, "Before & After")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "#faq",
+    className: "hover:text-white transition"
+  }, "FAQ & Care")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "#nail-inspo",
+    className: "hover:text-white transition"
+  }, "Send Nail Inspo")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: "#booking",
     className: "hover:text-white transition"
-  }, "Book Appointment"), /*#__PURE__*/React.createElement("a", {
-    href: "https://wa.me/2348100024096",
+  }, "Book Online")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "#reviews",
+    className: "hover:text-white transition"
+  }, "Client Reviews")))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-3 space-y-3"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-bold text-white uppercase tracking-[0.2em]"
+  }, "Visit the Studio"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5 text-xs leading-relaxed"
+  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-200 font-medium block"
+  }, "Ago Palace Way"), /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-500"
+  }, "Lagos, Nigeria")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-1"
+  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-200 font-medium"
+  }, "Mon \u2013 Sat:"), " 9:00 AM \u2013 6:30 PM"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-200 font-medium"
+  }, "Sunday:"), " Closed")), /*#__PURE__*/React.createElement("p", {
+    className: "text-zinc-500 text-[11px]"
+  }, "Walk-in drop-off & Lagos dispatch delivery available."))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-3 space-y-3"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-[11px] font-bold text-white uppercase tracking-[0.2em]"
+  }, "Contact"), /*#__PURE__*/React.createElement("ul", {
+    className: "space-y-2 text-xs"
+  }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "tel:+2348100024096",
+    className: "hover:text-white transition"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-500"
+  }, "Phone:"), " ", /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-200 font-medium"
+  }, SALON_INFO.phoneFormatted))), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: SALON_INFO.whatsappUrl,
     target: "_blank",
-    className: "hover:text-emerald-400 font-bold transition flex items-center gap-1.5"
+    rel: "noopener noreferrer",
+    className: "hover:text-emerald-400 transition inline-flex items-center gap-2"
   }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
-    className: "w-4 h-4 text-emerald-400 fill-current"
-  }), " ", /*#__PURE__*/React.createElement("span", null, "WhatsApp: 0810-002-4096")), /*#__PURE__*/React.createElement("a", {
+    className: "w-3.5 h-3.5 text-emerald-400 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, "WhatsApp Chat"))), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: SALON_INFO.instagramUrl,
     target: "_blank",
     rel: "noopener noreferrer",
-    className: "hover:text-pink-400 font-bold transition flex items-center gap-1.5"
+    className: "hover:text-pink-400 transition inline-flex items-center gap-2"
   }, /*#__PURE__*/React.createElement(InstagramIcon, {
-    className: "w-4 h-4 text-pink-400 fill-current"
-  }), " ", /*#__PURE__*/React.createElement("span", null, "Instagram (@the_damian_label)")), /*#__PURE__*/React.createElement("a", {
+    className: "w-3.5 h-3.5 text-pink-400 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, SALON_INFO.instagram))), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: SALON_INFO.tiktokUrl,
     target: "_blank",
     rel: "noopener noreferrer",
-    className: "hover:text-white font-bold transition flex items-center gap-1.5"
+    className: "hover:text-white transition inline-flex items-center gap-2"
   }, /*#__PURE__*/React.createElement(TikTokIcon, {
-    className: "w-4 h-4 text-zinc-300 fill-current"
-  }), " ", /*#__PURE__*/React.createElement("span", null, "TikTok (@thedamianslabel)")), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => {
-      if (isOwnerAuthenticated) {
-        setIsAdminOpen(true);
-      } else {
-        setOwnerPinInput("");
-        setOwnerPinError("");
-        setIsOwnerPinModalOpen(true);
-      }
-    },
-    className: "text-zinc-600 hover:text-zinc-400 text-xs transition flex items-center gap-1 cursor-pointer",
-    title: "Staff & Owner Portal"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD12"), " Staff Access")), /*#__PURE__*/React.createElement("p", {
-    className: "text-zinc-600"
-  }, "\xA9 ", new Date().getFullYear(), " The Damian Label. All rights reserved."))), isConfirmationOpen && confirmedBooking && /*#__PURE__*/React.createElement("div", {
+    className: "w-3.5 h-3.5 text-zinc-300 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, SALON_INFO.tiktok)))))), /*#__PURE__*/React.createElement("div", {
+    className: "h-px w-full bg-gradient-to-r from-transparent via-zinc-700/70 to-transparent"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500"
+  }, /*#__PURE__*/React.createElement("p", null, "\xA9 ", new Date().getFullYear(), " The Damian Label. All rights reserved."), /*#__PURE__*/React.createElement("p", null, "Ago Palace Way, Lagos, Nigeria")))), isConfirmationOpen && confirmedBooking && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop"
   }, /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-[36px] max-w-lg w-full p-8 shadow-2xl relative text-center"
   }, confirmedBooking.status === "Pending Verification" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-3xl shadow-lg mb-4 animate-pulse"
-  }, "\u23F3"), /*#__PURE__*/React.createElement("span", {
+    className: "w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black tracking-widest uppercase shadow-sm mb-4"
+  }, "WAIT"), /*#__PURE__*/React.createElement("span", {
     className: "inline-block px-3.5 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-xs font-bold mb-2"
-  }, "\u26A0\uFE0F Payment Submitted \u2014 Pending Studio Credit Alert Verification"), /*#__PURE__*/React.createElement("h3", {
+  }, "Payment Submitted \u2014 Pending Studio Credit Alert Verification"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-zinc-900 font-serif-lux mb-1"
   }, "Slot Held! Verifying Credit Alert"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600 mb-4"
@@ -3114,10 +3929,10 @@ function App() {
   }, "#", confirmedBooking.id)), /*#__PURE__*/React.createElement("div", {
     className: "p-3 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 mb-4 text-left leading-relaxed"
   }, /*#__PURE__*/React.createElement("strong", null, "Notice:"), " Your appointment slot is provisionally held. ", /*#__PURE__*/React.createElement("strong", null, "The Damian Label"), " verifies all incoming bank credit alerts before officially confirming and locking the calendar schedule. Please share your debit alert or Paystack receipt on WhatsApp for instant confirmation.")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-16 mx-auto rounded-full gradient-babe flex items-center justify-center text-3xl shadow-xl mb-4 animate-bounce"
-  }, "\u2728"), /*#__PURE__*/React.createElement("span", {
+    className: "w-16 h-16 mx-auto rounded-full gradient-babe text-white flex items-center justify-center text-2xl font-bold shadow-lg mb-4"
+  }, "\u2713"), /*#__PURE__*/React.createElement("span", {
     className: "inline-block px-3.5 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold mb-2"
-  }, "\u2705 Payment Verified & Schedule Locked!"), /*#__PURE__*/React.createElement("h3", {
+  }, "Payment Verified & Schedule Locked!"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl font-black text-zinc-900 font-serif-lux mb-1"
   }, "Your Booking is Confirmed!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600 mb-4"
@@ -3141,7 +3956,7 @@ function App() {
     className: "pt-2 border-t border-rose-200 flex justify-between font-bold"
   }, /*#__PURE__*/React.createElement("span", null, "Verification Status:"), /*#__PURE__*/React.createElement("span", {
     className: `px-2 py-0.5 rounded-full text-[11px] ${confirmedBooking.status === "Pending Verification" ? "text-amber-800 bg-amber-100 border border-amber-300" : "text-emerald-700 bg-emerald-100"}`
-  }, confirmedBooking.status === "Pending Verification" ? "⏳ Awaiting Studio Credit Alert" : "✅ Verified & Locked ✓")), /*#__PURE__*/React.createElement("div", {
+  }, confirmedBooking.status === "Pending Verification" ? "Awaiting Studio Credit Alert" : "Verified & Locked ✓")), /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between"
   }, /*#__PURE__*/React.createElement("span", null, "Amount Paid:"), /*#__PURE__*/React.createElement("b", {
     className: "text-emerald-600 text-sm"
@@ -3154,14 +3969,17 @@ function App() {
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => handleOpenPrintReceipt(confirmedBooking),
     className: "py-2.5 px-3 rounded-xl border text-xs font-bold bg-white text-zinc-800 hover:border-rose-300 flex items-center justify-center gap-1 shadow-xs"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDA8\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Print Receipt")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Print Receipt")), /*#__PURE__*/React.createElement("button", {
     onClick: () => handleAddToGoogleCalendar(confirmedBooking),
     className: "py-2.5 px-3 rounded-xl border text-xs font-bold bg-white text-zinc-800 hover:border-rose-300 flex items-center justify-center gap-1"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC5"), /*#__PURE__*/React.createElement("span", null, "Google Calendar"))), /*#__PURE__*/React.createElement("a", {
-    href: `https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20have%20submitted%20payment%20for%20Booking%20%23${confirmedBooking.id}%20(${encodeURIComponent(confirmedBooking.serviceName)}).%20Amount:%20${encodeURIComponent(formatNaira(confirmedBooking.amountPaidOnline))}.%20Please%20find%20my%20credit%20alert%20/%20debit%20proof%20attached%20to%20confirm%20my%20schedule!`,
+  }, /*#__PURE__*/React.createElement("span", null, "Google Calendar"))), /*#__PURE__*/React.createElement("a", {
+    href: buildOwnerBookingWhatsAppUrl(confirmedBooking),
     target: "_blank",
-    className: "w-full mb-2 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCAC"), /*#__PURE__*/React.createElement("span", null, "Send Payment Proof / Alert on WhatsApp (0810-002-4096)")), /*#__PURE__*/React.createElement("button", {
+    rel: "noopener noreferrer",
+    className: "w-full mb-2 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2"
+  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+    className: "w-4 h-4 fill-current"
+  }), /*#__PURE__*/React.createElement("span", null, "Send Booking & Proof on WhatsApp (+234 810 002 4096)")), /*#__PURE__*/React.createElement("button", {
     onClick: () => setIsConfirmationOpen(false),
     className: "w-full py-2.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-xs"
   }, "Back to Website"))), isPaystackSimModalOpen && pendingPaymentBooking && /*#__PURE__*/React.createElement("div", {
@@ -3204,7 +4022,7 @@ function App() {
     className: "w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCB3"), /*#__PURE__*/React.createElement("span", null, "Pay with Nigerian Debit Card (Verve / Mastercard / Visa)")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Pay with Nigerian Debit Card (Verve / Mastercard / Visa)")), /*#__PURE__*/React.createElement("span", {
     className: "text-emerald-600"
   }, "\u2192")), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -3215,7 +4033,7 @@ function App() {
     className: "w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFE6"), /*#__PURE__*/React.createElement("span", null, "Pay with Instant Bank Transfer (Virtual Account)")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Pay with Instant Bank Transfer (Virtual Account)")), /*#__PURE__*/React.createElement("span", {
     className: "text-emerald-600"
   }, "\u2192")), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -3226,11 +4044,11 @@ function App() {
     className: "w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCF1"), /*#__PURE__*/React.createElement("span", null, "Pay with USSD (*737#, *919#, etc.)")), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "Pay with USSD (*737#, *919#, etc.)")), /*#__PURE__*/React.createElement("span", {
     className: "text-emerald-600"
   }, "\u2192"))), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-400 text-center"
-  }, "\uD83D\uDCA1 ", /*#__PURE__*/React.createElement("em", null, "Studio Owner: To route real customer funds directly to your Nigerian bank, paste your Paystack Public Key in the Owner Portal!")))), isAdminOpen && /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("em", null, "Studio Owner: To route real customer funds directly to your Nigerian bank, paste your Paystack Public Key in the Owner Portal!")))), isAdminOpen && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop"
   }, /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-[36px] max-w-4xl w-full p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto"
@@ -3238,7 +4056,7 @@ function App() {
     className: "flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "text-xl font-bold font-serif-lux flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDC51 The Damian Label \u2014 Owner Portal"), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", null, "The Damian Label \u2014 Owner Portal"), /*#__PURE__*/React.createElement("span", {
     className: "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold"
   }, "Authenticated")), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-500"
@@ -3249,7 +4067,7 @@ function App() {
     onClick: handleOwnerLogout,
     className: "px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1 transition cursor-pointer border border-rose-200",
     title: "Lock session and log out"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD12"), /*#__PURE__*/React.createElement("span", null, "Lock & Log Out")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Lock & Log Out")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setIsAdminOpen(false),
     className: "w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-black text-sm flex items-center justify-center cursor-pointer"
@@ -3285,29 +4103,29 @@ function App() {
     type: "button",
     onClick: () => setAdminTab("bookings"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "bookings" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCCB"), /*#__PURE__*/React.createElement("span", null, "Orders & Payment Verification"), adminBookings.filter(b => b.status === "Pending Verification").length > 0 && /*#__PURE__*/React.createElement("span", {
-    className: "bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black animate-pulse"
+  }, /*#__PURE__*/React.createElement("span", null, "Orders & Payment Verification"), adminBookings.filter(b => b.status === "Pending Verification").length > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black"
   }, adminBookings.filter(b => b.status === "Pending Verification").length, " PENDING")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setAdminTab("availability"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "availability" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC5"), /*#__PURE__*/React.createElement("span", null, "Working Days & Availability")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Working Days & Availability")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setAdminTab("payments"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "payments" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCB3"), /*#__PURE__*/React.createElement("span", null, "Bank & Paystack Keys")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Bank & Paystack Keys")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setAdminTab("alerts"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "alerts" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD14"), /*#__PURE__*/React.createElement("span", null, "Sound & Alerts")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Sound & Alerts")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setAdminTab("analytics"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "analytics" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCCA"), /*#__PURE__*/React.createElement("span", null, "Sales Analytics")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Sales Analytics")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setAdminTab("security"),
     className: `px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${adminTab === "security" ? "bg-rose-600 text-white shadow-sm" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"}`
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDD12"), /*#__PURE__*/React.createElement("span", null, "Security & PIN"))), adminTab === "analytics" && (() => {
+  }, /*#__PURE__*/React.createElement("span", null, "Security & PIN"))), adminTab === "analytics" && (() => {
     // ── Helpers ──────────────────────────────────────────────
     const toDateStr = iso => (iso || "").slice(0, 10); // "YYYY-MM-DD"
     const getWeekBounds = dateStr => {
@@ -3408,13 +4226,13 @@ function App() {
       className: "flex gap-2"
     }, [{
       id: "daily",
-      label: "📅 Daily"
+      label: "Daily"
     }, {
       id: "weekly",
-      label: "📆 Weekly"
+      label: "Weekly"
     }, {
       id: "monthly",
-      label: "🗓️ Monthly"
+      label: "Monthly"
     }].map(v => /*#__PURE__*/React.createElement("button", {
       key: v.id,
       type: "button",
@@ -3443,8 +4261,8 @@ function App() {
       className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("h4", {
       className: "font-black text-zinc-900 text-sm"
-    }, "\uD83D\uDCC5 ", fmtDate(analyticsDate)), analyticsDate === new Date().toISOString().slice(0, 10) && /*#__PURE__*/React.createElement("span", {
-      className: "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black animate-pulse"
+    }, fmtDate(analyticsDate)), analyticsDate === new Date().toISOString().slice(0, 10) && /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black"
     }, "TODAY")), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-2 sm:grid-cols-4 gap-3"
     }, /*#__PURE__*/React.createElement("div", {
@@ -3473,9 +4291,7 @@ function App() {
       className: "text-xl font-black text-purple-700 mt-1"
     }, fmt(dailyProjected)))), dailyBookings.length === 0 ? /*#__PURE__*/React.createElement("div", {
       className: "text-center py-12 text-zinc-400"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "text-4xl mb-3"
-    }, "\uD83D\uDCED"), /*#__PURE__*/React.createElement("p", {
+    }, /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-sm"
     }, "No orders on ", fmtDate(analyticsDate)), /*#__PURE__*/React.createElement("p", {
       className: "text-xs mt-1"
@@ -3495,8 +4311,8 @@ function App() {
     }, "#", b.id), /*#__PURE__*/React.createElement("span", {
       className: "font-bold text-zinc-900 text-sm truncate"
     }, b.clientName), /*#__PURE__*/React.createElement("span", {
-      className: `px-2 py-0.5 rounded-full text-[10px] font-black ${b.status === "Confirmed" ? "bg-emerald-100 text-emerald-800" : b.status === "Pending Verification" ? "bg-amber-200 text-amber-900 animate-pulse" : "bg-rose-100 text-rose-800"}`
-    }, b.status === "Confirmed" ? "✅ Confirmed" : b.status === "Pending Verification" ? "⏳ Pending" : "❌ Declined")), /*#__PURE__*/React.createElement("p", {
+      className: `px-2 py-0.5 rounded-full text-[10px] font-black ${b.status === "Confirmed" ? "bg-emerald-100 text-emerald-800" : b.status === "Pending Verification" ? "bg-amber-200 text-amber-900" : "bg-rose-100 text-rose-800"}`
+    }, b.status === "Confirmed" ? "Confirmed" : b.status === "Pending Verification" ? "Pending" : "Declined")), /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-zinc-600 mt-0.5 truncate"
     }, b.serviceName), /*#__PURE__*/React.createElement("p", {
       className: "text-xs text-zinc-400"
@@ -3512,7 +4328,7 @@ function App() {
       className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("h4", {
       className: "font-black text-zinc-900 text-sm"
-    }, "\uD83D\uDCC6 Week of ", fmtDate(weekDays[0]), " \u2014 ", fmtDate(weekDays[6]))), /*#__PURE__*/React.createElement("div", {
+    }, "Week of ", fmtDate(weekDays[0]), " \u2014 ", fmtDate(weekDays[6]))), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-3 gap-3"
     }, /*#__PURE__*/React.createElement("div", {
       className: "p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center"
@@ -3575,7 +4391,7 @@ function App() {
       className: "p-3 text-center font-bold text-zinc-600"
     }, "Orders"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-center font-bold text-zinc-600"
-    }, "\u2705 Confirmed"), /*#__PURE__*/React.createElement("th", {
+    }, "Confirmed"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-right font-bold text-zinc-600"
     }, "Cash In"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-right font-bold text-zinc-600"
@@ -3625,8 +4441,8 @@ function App() {
       className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("h4", {
       className: "font-black text-zinc-900 text-sm"
-    }, "\uD83D\uDDD3\uFE0F ", monthNames[selMonth - 1], " ", selYear), selYear === new Date().getFullYear() && selMonth === new Date().getMonth() + 1 && /*#__PURE__*/React.createElement("span", {
-      className: "px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black animate-pulse"
+    }, monthNames[selMonth - 1], " ", selYear), selYear === new Date().getFullYear() && selMonth === new Date().getMonth() + 1 && /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black"
     }, "THIS MONTH")), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-2 sm:grid-cols-4 gap-3"
     }, /*#__PURE__*/React.createElement("div", {
@@ -3697,7 +4513,7 @@ function App() {
       className: "p-3 text-center font-bold text-zinc-600"
     }, "Orders"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-center font-bold text-zinc-600"
-    }, "\u2705 Done"), /*#__PURE__*/React.createElement("th", {
+    }, "Done"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-right font-bold text-zinc-600"
     }, "Cash In"), /*#__PURE__*/React.createElement("th", {
       className: "p-3 text-right font-bold text-zinc-600"
@@ -3741,9 +4557,7 @@ function App() {
       className: "p-3 text-right font-black text-zinc-500"
     }, fmt(monthlyData.reduce((s, d) => s + d.projected, 0))))))) : /*#__PURE__*/React.createElement("div", {
       className: "text-center py-10 text-zinc-400"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "text-4xl mb-3"
-    }, "\uD83D\uDCED"), /*#__PURE__*/React.createElement("p", {
+    }, /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-sm"
     }, "No orders in ", monthNames[selMonth - 1], " ", selYear))));
   })(), adminTab === "bookings" && /*#__PURE__*/React.createElement("div", {
@@ -3757,10 +4571,10 @@ function App() {
     label: `All Orders (${adminBookings.length})`
   }, {
     id: "pending",
-    label: `⚠️ Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})`
+    label: `Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})`
   }, {
     id: "confirmed",
-    label: `✅ Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})`
+    label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})`
   }].map(f => /*#__PURE__*/React.createElement("button", {
     key: f.id,
     type: "button",
@@ -3770,16 +4584,16 @@ function App() {
     className: "flex items-center gap-3 flex-wrap"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-400"
-  }, "\uD83D\uDCA1 ", /*#__PURE__*/React.createElement("em", null, "Tap \"I Have Seen The Money\" once funds hit your account to confirm the client schedule!")), adminBookings.length > 0 && /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("em", null, "Tap \"I Have Seen The Money\" once funds hit your account to confirm the client schedule!")), adminBookings.length > 0 && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
-      if (window.confirm(`⚠️ Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
+      if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
         persistBookings([]);
-        showToast("All orders cleared. Fresh start! 🗑️", "info");
+        showToast("All orders cleared. Fresh start!", "info");
       }
     },
     className: "px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1 ml-auto"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDD1\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Clear All Orders")))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "Clear All Orders")))), /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
   }, adminBookings.filter(b => {
     if (adminBookingsFilter === "pending") return b.status === "Pending Verification";
@@ -3802,25 +4616,25 @@ function App() {
       className: "font-bold text-zinc-900 text-sm"
     }, b.clientName), /*#__PURE__*/React.createElement("span", {
       className: "text-zinc-500"
-    }, "\uD83D\uDCDE ", b.clientPhone), b.clientInstagram && b.clientInstagram !== "None" && /*#__PURE__*/React.createElement("span", {
+    }, b.clientPhone), b.clientInstagram && b.clientInstagram !== "None" && /*#__PURE__*/React.createElement("span", {
       className: "text-pink-600 font-semibold bg-pink-50 px-2 py-0.5 rounded-full text-[10px]"
     }, b.clientInstagram)), /*#__PURE__*/React.createElement("div", {
       className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("span", {
-      className: `px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${isPending ? "bg-amber-200 text-amber-900 border border-amber-300 animate-pulse" : isConfirmed ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-rose-100 text-rose-800"}`
-    }, isPending ? "⏳ Pending Studio Credit Alert" : isConfirmed ? "✅ Confirmed & Locked ✓" : "❌ Declined"))), /*#__PURE__*/React.createElement("div", {
+      className: `px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${isPending ? "bg-amber-200 text-amber-900 border border-amber-300" : isConfirmed ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-rose-100 text-rose-800"}`
+    }, isPending ? "Pending Studio Credit Alert" : isConfirmed ? "Confirmed & Locked ✓" : "Declined"))), /*#__PURE__*/React.createElement("div", {
       className: "grid grid-cols-1 md:grid-cols-2 gap-3 py-3 text-xs"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
       className: "font-bold text-zinc-900"
     }, b.serviceName), b.addons && b.addons.length > 0 && /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] text-zinc-500"
-    }, "Addons: ", b.addons.join(", ")), /*#__PURE__*/React.createElement("p", {
+    }, "Addons: ", b.addons.join(",")), /*#__PURE__*/React.createElement("p", {
       className: "text-zinc-600 mt-1"
-    }, "\uD83D\uDCC5 ", /*#__PURE__*/React.createElement("strong", null, b.date), " @ ", /*#__PURE__*/React.createElement("strong", {
+    }, /*#__PURE__*/React.createElement("strong", null, b.date), "@", /*#__PURE__*/React.createElement("strong", {
       className: "text-rose-600"
     }, b.time)), /*#__PURE__*/React.createElement("p", {
       className: "text-[11px] text-zinc-500"
-    }, "\uD83D\uDCE6 Mode: ", b.deliveryMode)), /*#__PURE__*/React.createElement("div", {
+    }, "Mode: ", b.deliveryMode)), /*#__PURE__*/React.createElement("div", {
       className: "space-y-1 sm:text-right"
     }, /*#__PURE__*/React.createElement("div", {
       className: "flex sm:justify-end gap-2 text-zinc-600"
@@ -3836,26 +4650,26 @@ function App() {
       className: "mt-2 pt-3 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-3"
     }, /*#__PURE__*/React.createElement("div", {
       className: "text-xs text-amber-900"
-    }, /*#__PURE__*/React.createElement("strong", null, "\u26A0\uFE0F Action Required:"), " Verify that ", /*#__PURE__*/React.createElement("strong", null, formatNaira(b.amountPaidOnline || b.depositPaid || 0)), " was credited into your account."), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("strong", null, "Action Required:"), " Verify that ", /*#__PURE__*/React.createElement("strong", null, formatNaira(b.amountPaidOnline || b.depositPaid || 0)), " was credited into your account."), /*#__PURE__*/React.createElement("div", {
       className: "flex flex-wrap items-center gap-2"
     }, /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => handleVerifyPayment(b.id),
       className: "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5"
-    }, /*#__PURE__*/React.createElement("span", null, "\u2705"), /*#__PURE__*/React.createElement("span", null, "I Have Seen The Money (Confirm Schedule)")), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "I Have Seen The Money (Confirm Schedule)")), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => handleOpenPrintReceipt(b),
       className: "px-3 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 font-bold text-xs border border-zinc-300 shadow-xs flex items-center gap-1 transition"
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDA8\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Print Receipt")), /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement("span", null, "Print Receipt")), /*#__PURE__*/React.createElement("a", {
       href: `https://wa.me/234${b.clientPhone.replace(/^0|\D/g, '')}?text=Hello%20${encodeURIComponent(b.clientName)},%20this%20is%20The%20Damian%20Label%20regarding%20your%20appointment%20%23${b.id}.%20Please%20send%20us%20your%20debit%20or%20transfer%20receipt%20so%20we%20can%20lock%20your%20schedule.`,
       target: "_blank",
       rel: "noopener noreferrer",
       className: "px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 flex items-center gap-1 transition"
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCAC"), /*#__PURE__*/React.createElement("span", null, "Chat Client")), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "Chat Client")), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => handleDeclineBooking(b.id),
       className: "px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-300 flex items-center gap-1 transition"
-    }, /*#__PURE__*/React.createElement("span", null, "\u274C"), /*#__PURE__*/React.createElement("span", null, "Decline")))), isConfirmed && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", null, "Decline")))), isConfirmed && /*#__PURE__*/React.createElement("div", {
       className: "mt-2 pt-3 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs"
     }, /*#__PURE__*/React.createElement("span", {
       className: "text-emerald-800 font-semibold flex items-center gap-1"
@@ -3870,14 +4684,14 @@ function App() {
       type: "button",
       onClick: () => handleOpenPrintReceipt(b),
       className: "px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 font-bold text-xs border border-zinc-300 shadow-xs flex items-center gap-1 transition"
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDA8\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Print Official Receipt")), /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement("span", null, "Print Official Receipt")), /*#__PURE__*/React.createElement("a", {
       href: `https://wa.me/234${b.clientPhone.replace(/^0|\D/g, '')}?text=Hello%20${encodeURIComponent(b.clientName)}!%20Your%20payment%20for%20appointment%20%23${b.id}%20at%20The%20Damian%20Label%20has%20been%20verified%20and%20your%20schedule%20is%20officially%20CONFIRMED%20for%20${b.date}%20at%20${b.time}.%20See%20you%20soon%20at%20Ago%20Palace%20Way!`,
       target: "_blank",
       rel: "noopener noreferrer",
       className: "px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 transition"
-    }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCAC"), /*#__PURE__*/React.createElement("span", null, "WhatsApp Receipt")))), isDeclined && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("span", null, "WhatsApp Receipt")))), isDeclined && /*#__PURE__*/React.createElement("div", {
       className: "mt-2 pt-2 border-t border-zinc-200 flex items-center justify-between text-xs text-rose-700"
-    }, /*#__PURE__*/React.createElement("span", null, "\u274C Declined / Payment Not Seen"), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("span", null, "Declined / Payment Not Seen"), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => handleVerifyPayment(b.id),
       className: "font-bold underline text-xs"
@@ -3888,9 +4702,7 @@ function App() {
     className: "p-4 rounded-2xl bg-rose-50/80 border border-rose-200"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2 mb-1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83D\uDD12"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Private Studio Working Days & Blackout Dates")), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600 leading-relaxed"
@@ -3907,7 +4719,7 @@ function App() {
       acceptingOrders: !availability.acceptingOrders
     }),
     className: `px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${availability.acceptingOrders !== false ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`
-  }, availability.acceptingOrders !== false ? "🟢 Taking Online Bookings" : "🔴 Bookings Paused")), /*#__PURE__*/React.createElement("div", {
+  }, availability.acceptingOrders !== false ? "Taking Online Bookings" : "Bookings Paused")), /*#__PURE__*/React.createElement("div", {
     className: "p-5 rounded-2xl bg-white border border-zinc-200 space-y-3"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h5", {
     className: "font-bold text-zinc-900 text-xs uppercase tracking-wider"
@@ -3973,7 +4785,7 @@ function App() {
     type: "button",
     onClick: handleAddBlockedDate,
     className: "px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition shadow-xs flex items-center justify-center gap-1"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDEAB"), /*#__PURE__*/React.createElement("span", null, "Block This Date"))), availability.blockedDates && availability.blockedDates.length > 0 ? /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "Block This Date"))), availability.blockedDates && availability.blockedDates.length > 0 ? /*#__PURE__*/React.createElement("div", {
     className: "space-y-2 pt-2 border-t border-zinc-100"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[11px] font-bold text-zinc-600 uppercase"
@@ -3982,7 +4794,7 @@ function App() {
   }, availability.blockedDates.map(dateStr => /*#__PURE__*/React.createElement("div", {
     key: dateStr,
     className: "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDEAB ", formatReadableDate(dateStr), " (", dateStr, ")"), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, formatReadableDate(dateStr), " (", dateStr, ")"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => handleRemoveBlockedDate(dateStr),
     className: "w-5 h-5 rounded-full bg-rose-200 hover:bg-rose-300 text-rose-900 flex items-center justify-center text-xs ml-1",
@@ -4008,9 +4820,7 @@ function App() {
     className: "p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83D\uDCB3"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Paystack & Studio Bank Account Configuration")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
@@ -4063,9 +4873,7 @@ function App() {
     className: "p-5 rounded-2xl bg-white border border-zinc-200 space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83D\uDD14"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Notifications & Audio Alerts")), /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
@@ -4084,7 +4892,7 @@ function App() {
       localStorage.setItem("tdl_owner_notifications", JSON.stringify(updated));
     },
     className: `px-4 py-2 rounded-xl text-xs font-bold transition ${ownerNotificationSettings.soundAlerts ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-700"}`
-  }, ownerNotificationSettings.soundAlerts ? "Enabled 🔔" : "Muted 🔕")), /*#__PURE__*/React.createElement("div", {
+  }, ownerNotificationSettings.soundAlerts ? "Enabled" : "Muted ")), /*#__PURE__*/React.createElement("div", {
     className: "p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs flex items-center justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
     className: "font-bold text-zinc-900"
@@ -4100,13 +4908,141 @@ function App() {
       }
     },
     className: "px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800"
-  }, "Enable Desktop Push"))), adminTab === "security" && /*#__PURE__*/React.createElement("div", {
-    className: "p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-4"
+  }, "Enable Desktop Push")), /*#__PURE__*/React.createElement("div", {
+    className: "p-4 rounded-xl bg-rose-50/50 border border-rose-200 text-xs space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "font-bold text-zinc-900"
+  }, "Booking Notifications (Email & WhatsApp)"), /*#__PURE__*/React.createElement("p", {
+    className: "text-zinc-600 mt-0.5"
+  }, "Receive an automatic email alert every time a client books (using EmailJS). Clients also get a one-tap WhatsApp summary sent to ", /*#__PURE__*/React.createElement("strong", null, SALON_INFO.phone), ".")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleSaveEmailSettings({
+      ...emailSettings,
+      enabled: !emailSettings.enabled
+    }),
+    className: `px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${emailSettings.enabled ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-700"}`
+  }, emailSettings.enabled ? "Email On" : "Email Off")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block font-bold text-zinc-700 mb-1"
+  }, "Your Owner Email (receives booking alerts)"), /*#__PURE__*/React.createElement("input", {
+    type: "email",
+    value: emailSettings.ownerEmail || "",
+    onChange: e => handleSaveEmailSettings({
+      ...emailSettings,
+      ownerEmail: e.target.value
+    }),
+    placeholder: "you@gmail.com",
+    className: "w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block font-bold text-zinc-700 mb-1"
+  }, "EmailJS Service ID"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: emailSettings.serviceId || "",
+    onChange: e => handleSaveEmailSettings({
+      ...emailSettings,
+      serviceId: e.target.value
+    }),
+    placeholder: "service_xxxxxxx",
+    className: "w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block font-bold text-zinc-700 mb-1"
+  }, "Client Receipt Template ID"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: emailSettings.templateId || "",
+    onChange: e => handleSaveEmailSettings({
+      ...emailSettings,
+      templateId: e.target.value
+    }),
+    placeholder: "template_xxxxxxx",
+    className: "w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block font-bold text-zinc-700 mb-1"
+  }, "Owner Alert Template ID (optional)"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: emailSettings.ownerTemplateId || "",
+    onChange: e => handleSaveEmailSettings({
+      ...emailSettings,
+      ownerTemplateId: e.target.value
+    }),
+    placeholder: "Uses client template if blank",
+    className: "w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "sm:col-span-2"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "block font-bold text-zinc-700 mb-1"
+  }, "EmailJS Public Key"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: emailSettings.publicKey || "",
+    onChange: e => handleSaveEmailSettings({
+      ...emailSettings,
+      publicKey: e.target.value
+    }),
+    placeholder: "Your EmailJS public key",
+    className: "w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 pt-1"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-zinc-500"
+  }, "Free setup at ", /*#__PURE__*/React.createElement("a", {
+    href: "https://www.emailjs.com",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "text-rose-600 font-semibold underline"
+  }, "emailjs.com"), ". Template variables: ", /*#__PURE__*/React.createElement("code", null, "to_email"), ", ", /*#__PURE__*/React.createElement("code", null, "client_name"), ", ", /*#__PURE__*/React.createElement("code", null, "client_phone"), ", ", /*#__PURE__*/React.createElement("code", null, "service_name"), ", ", /*#__PURE__*/React.createElement("code", null, "booking_date"), ", ", /*#__PURE__*/React.createElement("code", null, "booking_time"), ", ", /*#__PURE__*/React.createElement("code", null, "amount_paid"), ", ", /*#__PURE__*/React.createElement("code", null, "balance_due"), "."), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    disabled: isSendingTestEmail,
+    onClick: handleSendTestEmailAlert,
+    className: "px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer disabled:opacity-50"
+  }, isSendingTestEmail ? "Sending..." : "Send Test Email"))), /*#__PURE__*/React.createElement("div", {
+    className: "p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs space-y-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "font-bold text-zinc-900"
+  }, "Ambient Background Music"), /*#__PURE__*/React.createElement("p", {
+    className: "text-zinc-500 truncate max-w-xs"
+  }, musicTrackTitle)), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: toggleMusicPlay,
+    className: `px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isPlayingMusic ? "bg-zinc-900 text-white" : "bg-zinc-200 text-zinc-700"}`
+  }, isPlayingMusic ? "Mute" : "Play")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-3 pt-2 border-t border-zinc-200"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl"
-  }, "\uD83D\uDD12"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-zinc-600 font-semibold"
+  }, "Volume (", Math.round(musicVolume * 100), "%)"), /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: "0",
+    max: "0.5",
+    step: "0.01",
+    value: musicVolume,
+    onChange: e => handleMusicVolumeChange(parseFloat(e.target.value)),
+    className: "w-28 accent-rose-600 h-1 bg-zinc-200 rounded-lg cursor-pointer"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    ref: musicFileInputRef,
+    onChange: handleCustomMusicUpload,
+    accept: "audio/*",
+    className: "hidden"
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => musicFileInputRef.current?.click(),
+    className: "px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-800 font-semibold border border-zinc-300 cursor-pointer"
+  }, "Upload Track"), musicTrack !== "studio-music.mp3" && musicTrack !== "studio-music.wav" && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleResetToDefaultMusic,
+    className: "text-zinc-500 hover:text-zinc-800 underline cursor-pointer"
+  }, "Reset"))))), adminTab === "security" && /*#__PURE__*/React.createElement("div", {
+    className: "p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
     className: "font-bold text-zinc-900 text-sm"
   }, "Owner Master Security PIN"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-500"
@@ -4114,7 +5050,7 @@ function App() {
     className: "p-4 bg-white rounded-xl border border-zinc-200 space-y-3 max-w-md"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600 leading-relaxed"
-  }, "Clients see ", /*#__PURE__*/React.createElement("strong", null, "zero visible owner portal buttons"), " on the website. To access this dashboard, triple-tap the ", /*#__PURE__*/React.createElement("strong", null, "TDL"), " logo at top-left or use the subtle footer link, then enter your 4-digit Master PIN."), /*#__PURE__*/React.createElement("div", {
+  }, "Clients see ", /*#__PURE__*/React.createElement("strong", null, "zero visible owner portal buttons"), " anywhere on the website. To open this dashboard, visit ", /*#__PURE__*/React.createElement("strong", null, "#owner"), " (or ", /*#__PURE__*/React.createElement("strong", null, "?admin"), "), press ", /*#__PURE__*/React.createElement("strong", null, "Ctrl + Shift + O"), " (", /*#__PURE__*/React.createElement("strong", null, "Cmd + Shift + O"), " on Mac), or triple-tap the ", /*#__PURE__*/React.createElement("strong", null, "TDL"), " logo at top-left \u2014 then enter your Master PIN."), /*#__PURE__*/React.createElement("div", {
     className: "pt-2"
   }, /*#__PURE__*/React.createElement("label", {
     className: "block text-xs font-bold text-zinc-700 mb-1"
@@ -4131,7 +5067,7 @@ function App() {
     type: "button",
     onClick: handleChangeOwnerPin,
     className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition"
-  }, "Update PIN \uD83D\uDD12")), /*#__PURE__*/React.createElement("p", {
+  }, "Update PIN")), /*#__PURE__*/React.createElement("p", {
     className: "text-[10px] text-zinc-400 mt-1"
   }, "Default PIN stored in your browser's local storage. Change it after first login.")))))), isOwnerPinModalOpen && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
@@ -4146,8 +5082,8 @@ function App() {
     },
     className: "absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-black text-sm flex items-center justify-center cursor-pointer"
   }, "\u2715"), /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-2xl shadow-lg mb-3"
-  }, "\uD83D\uDC51"), /*#__PURE__*/React.createElement("h3", {
+    className: "w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-sm font-black tracking-wider shadow-lg mb-3"
+  }, "TDL"), /*#__PURE__*/React.createElement("h3", {
     className: "text-xl font-black text-zinc-900 font-serif-lux mb-1"
   }, "Owner Security Check"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-500 mb-5"
@@ -4174,9 +5110,9 @@ function App() {
       background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)'
     },
     className: "w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl active:scale-95 transition cursor-pointer"
-  }, "Unlock Salon Manager \uD83D\uDD13"), /*#__PURE__*/React.createElement("p", {
+  }, "Unlock Salon Manager"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-400"
-  }, "\uD83D\uDD12 Confidential Studio Portal \u2022 Master PIN Protected")))), receiptToPrint && /*#__PURE__*/React.createElement("div", {
+  }, "Confidential Studio Portal \u2022 Master PIN Protected")))), receiptToPrint && /*#__PURE__*/React.createElement("div", {
     className: "fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop overflow-y-auto"
   }, /*#__PURE__*/React.createElement("div", {
     id: "printable-receipt-modal",
@@ -4191,7 +5127,7 @@ function App() {
     type: "button",
     onClick: handleTriggerBrowserPrint,
     className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center gap-1.5 transition"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDDA8\uFE0F"), /*#__PURE__*/React.createElement("span", null, "Print Now / Save PDF")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "Print Now / Save PDF")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setReceiptToPrint(null),
     className: "w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center font-bold text-xs hover:bg-zinc-200"
@@ -4209,9 +5145,9 @@ function App() {
     className: "text-xs text-zinc-600 font-medium"
   }, "Luxury Wig Revamping, Wigging, Ventilation & Nails"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-500"
-  }, "\uD83D\uDCCD Ago Palace Way, Lagos, Nigeria \u2022 \uD83D\uDCDE 0810-002-4096"), /*#__PURE__*/React.createElement("p", {
+  }, "Ago Palace Way, Lagos, Nigeria \u2022 +234 810 002 4096"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-500"
-  }, "\uD83D\uDCF8 IG: @the_damian_label \u2022 \uD83C\uDFB5 TikTok: @thedamianslabel")), /*#__PURE__*/React.createElement("div", {
+  }, "IG: @the_damian_label \u2022 TikTok: @thedamianslabel")), /*#__PURE__*/React.createElement("div", {
     className: "text-right"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] font-bold uppercase tracking-widest text-zinc-400 block"
@@ -4227,7 +5163,7 @@ function App() {
     className: "inline-block px-5 py-2 rounded-xl watermark-stamp-verified font-black text-xs uppercase tracking-widest bg-emerald-50"
   }, "\u2713 OFFICIAL RECEIPT \u2014 PAYMENT VERIFIED & SCHEDULE CONFIRMED") : /*#__PURE__*/React.createElement("div", {
     className: "inline-block px-5 py-2 rounded-xl watermark-stamp-pending font-black text-xs uppercase tracking-widest bg-amber-50"
-  }, "\u23F3 PROVISIONAL RECEIPT \u2014 AWAITING STUDIO BANK CREDIT CHECK")), /*#__PURE__*/React.createElement("div", {
+  }, "PROVISIONAL RECEIPT \u2014 AWAITING STUDIO BANK CREDIT CHECK")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-2 gap-4 bg-zinc-50 p-4 rounded-2xl border border-zinc-200 text-xs"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
     className: "text-[10px] uppercase font-bold text-zinc-400 block mb-1"
@@ -4319,155 +5255,120 @@ function App() {
     className: "text-zinc-600"
   }, "Studio Phone / WhatsApp:"), /*#__PURE__*/React.createElement("strong", {
     className: "text-emerald-700"
-  }, "0810-002-4096"))), /*#__PURE__*/React.createElement("div", {
+  }, "+234 810 002 4096"))), /*#__PURE__*/React.createElement("div", {
     className: "text-[10px] text-zinc-400 text-center border-t border-zinc-200 pt-3"
-  }, /*#__PURE__*/React.createElement("p", null, "Thank you for choosing ", /*#__PURE__*/React.createElement("strong", null, "The Damian Label"), "! Ago Palace Way, Lagos, Nigeria."), /*#__PURE__*/React.createElement("p", null, "Follow us on Instagram ", /*#__PURE__*/React.createElement("strong", null, "@the_damian_label"), " & TikTok ", /*#__PURE__*/React.createElement("strong", null, "@thedamianslabel"), " to get your slay featured!"))))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "Thank you for choosing ", /*#__PURE__*/React.createElement("strong", null, "The Damian Label"), "! Ago Palace Way, Lagos, Nigeria."), /*#__PURE__*/React.createElement("p", null, "Follow us on Instagram ", /*#__PURE__*/React.createElement("strong", null, "@the_damian_label"), " & TikTok ", /*#__PURE__*/React.createElement("strong", null, "@thedamianslabel"), " to see our latest work."))))), /*#__PURE__*/React.createElement("div", {
     className: "fixed top-6 right-6 z-50 space-y-2"
   }, toasts.map(t => /*#__PURE__*/React.createElement("div", {
     key: t.id,
     className: "px-4 py-2 rounded-xl bg-white shadow-xl border border-rose-200 text-xs font-bold text-zinc-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, t.type === "success" ? "💖" : t.type === "warning" ? "⚠️" : "✨"), /*#__PURE__*/React.createElement("span", null, t.message)))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: 'rgba(255, 255, 255, 0.96)',
-      backdropFilter: 'blur(16px)',
-      border: '1.5px solid rgba(251, 113, 133, 0.45)',
-      boxShadow: '0 12px 35px rgba(225, 29, 72, 0.22), 0 2px 10px rgba(0, 0, 0, 0.05)'
-    },
-    className: `fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-5" : "bottom-5"} left-3.5 sm:left-6 z-40 transition-all duration-300 rounded-3xl ${isMusicMinimized ? 'p-2 sm:p-2.5' : 'p-3 sm:p-3.5 max-w-[320px] sm:max-w-sm w-[calc(100vw-28px)] sm:w-auto'}`
-  }, isMusicMinimized ? /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: toggleMusicPlay,
-    style: {
-      background: '#e11d48'
-    },
-    className: "w-9 h-9 rounded-full text-white flex items-center justify-center text-xs shadow-md hover:scale-110 active:scale-95 transition cursor-pointer"
-  }, isPlayingMusic ? "⏸️" : "▶️"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => setIsMusicMinimized(false),
-    className: "text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2 py-1 cursor-pointer"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFB5"), /*#__PURE__*/React.createElement("span", {
-    className: "hidden sm:inline"
-  }, "TDL Music"), /*#__PURE__*/React.createElement("span", null, "\u2795"))) : /*#__PURE__*/React.createElement("div", {
-    className: "space-y-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between gap-2.5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2.5 overflow-hidden"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: toggleMusicPlay,
-    style: {
-      background: isPlayingMusic ? 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)' : 'linear-gradient(135deg, #18181b 0%, #27272a 100%)',
-      boxShadow: '0 4px 15px rgba(225, 29, 72, 0.35)'
-    },
-    className: "w-9 h-9 sm:w-10 sm:h-10 rounded-full text-white flex items-center justify-center text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex-shrink-0"
-  }, isPlayingMusic ? "⏸️" : "▶️"), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-end gap-1 h-5 px-1 flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: `w-1 bg-rose-500 rounded-full ${isPlayingMusic ? 'eq-bar-1' : 'h-1.5'}`
-  }), /*#__PURE__*/React.createElement("span", {
-    className: `w-1 bg-pink-500 rounded-full ${isPlayingMusic ? 'eq-bar-2' : 'h-2.5'}`
-  }), /*#__PURE__*/React.createElement("span", {
-    className: `w-1 bg-rose-600 rounded-full ${isPlayingMusic ? 'eq-bar-3' : 'h-1'}`
-  }), /*#__PURE__*/React.createElement("span", {
-    className: `w-1 bg-amber-400 rounded-full ${isPlayingMusic ? 'eq-bar-4' : 'h-2'}`
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "overflow-hidden min-w-0"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[10px] font-black uppercase tracking-wider text-rose-500 flex items-center gap-1"
-  }, /*#__PURE__*/React.createElement("span", null, isPlayingMusic ? "Now Playing" : "Paused"), /*#__PURE__*/React.createElement("span", null, "\u2728")), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs font-black text-zinc-900 truncate"
-  }, musicTrackTitle))), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => setIsMusicMinimized(true),
-    className: "text-zinc-400 hover:text-zinc-700 text-xs px-1.5 py-0.5 rounded cursor-pointer",
-    title: "Minimize player"
-  }, "\u2715")), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between gap-2 pt-1 border-t border-rose-100 text-xs"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] text-zinc-500"
-  }, musicVolume === 0 ? "🔇" : "🔊"), /*#__PURE__*/React.createElement("input", {
-    type: "range",
-    min: "0",
-    max: "1",
-    step: "0.05",
-    value: musicVolume,
-    onChange: e => handleMusicVolumeChange(parseFloat(e.target.value)),
-    className: "w-14 sm:w-18 accent-rose-500 h-1 bg-rose-100 rounded-lg cursor-pointer",
-    title: "Music Volume"
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("input", {
-    type: "file",
-    ref: musicFileInputRef,
-    onChange: handleCustomMusicUpload,
-    accept: "audio/*",
-    className: "hidden"
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: () => musicFileInputRef.current?.click(),
-    className: "px-2 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold border border-rose-200 transition cursor-pointer flex items-center gap-1",
-    title: "Play any MP3/WAV from your phone or computer"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCC1"), /*#__PURE__*/React.createElement("span", null, "Put My Song")), musicTrack !== "studio-music.mp3" && musicTrack !== "studio-music.wav" && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleResetToDefaultMusic,
-    className: "text-[10px] text-zinc-400 hover:text-zinc-600 underline cursor-pointer",
-    title: "Reset to default TDL sound"
-  }, "Reset"))))), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, t.type === "success" ? "" : t.type === "warning" ? "" : ""), /*#__PURE__*/React.createElement("span", null, t.message)))), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       playCuteBubblePop();
       setIsSpinWheelOpen(true);
     },
     style: {
-      background: 'linear-gradient(135deg, #be123c 0%, #e11d48 50%, #f43f5e 100%)',
-      boxShadow: '0 8px 25px rgba(225, 29, 72, 0.45)',
+      background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
+      boxShadow: '0 8px 25px rgba(225, 29, 72, 0.35)',
       color: '#ffffff',
-      border: '1.5px solid rgba(255, 255, 255, 0.7)'
+      border: '1px solid rgba(255, 255, 255, 0.5)'
     },
-    className: `fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-6" : "bottom-6"} right-3.5 sm:right-6 z-40 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-black text-xs tracking-wide`
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base animate-bounce"
-  }, "\uD83C\uDFA1"), /*#__PURE__*/React.createElement("span", {
-    className: "hidden sm:inline"
-  }, spinCount >= 2 ? "Wheel Spun (2/2)" : spinCount === 1 ? "1 Spin Left" : "Spin for Discount"), /*#__PURE__*/React.createElement("span", null, "\u2728")), isSpinWheelOpen && /*#__PURE__*/React.createElement("div", {
-    className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
+    className: `fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-6" : "bottom-6"} right-3.5 sm:right-6 z-40 px-4 py-2.5 rounded-full flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-bold text-xs tracking-wide`
+  }, /*#__PURE__*/React.createElement("span", null, spinCount >= 2 ? "Wheel Used (2/2)" : spinCount === 1 ? "1 Spin Left" : "Spin for Discount")), lightboxIndex !== null && (() => {
+    const item = STUDIO_WORK_SLIDES[lightboxIndex];
+    const prev = e => {
+      e.stopPropagation();
+      setLightboxIndex(p => (p - 1 + STUDIO_WORK_SLIDES.length) % STUDIO_WORK_SLIDES.length);
+    };
+    const next = e => {
+      e.stopPropagation();
+      setLightboxIndex(p => (p + 1) % STUDIO_WORK_SLIDES.length);
+    };
+    const waText = encodeURIComponent(`Hello The Damian Label! I love the "${item.title}" (${item.category}) look from your gallery. Can I book this style?`);
+    return /*#__PURE__*/React.createElement("div", {
+      className: "fixed inset-0 z-[100] bg-zinc-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 overflow-y-auto",
+      onClick: () => setLightboxIndex(null)
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      "aria-label": "Close gallery viewer",
+      onClick: () => setLightboxIndex(null),
+      className: "fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-base font-bold cursor-pointer transition z-20"
+    }, "\u2715"), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      "aria-label": "Previous look",
+      onClick: prev,
+      className: "fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20"
+    }, "\u2039"), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      "aria-label": "Next look",
+      onClick: next,
+      className: "fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20"
+    }, "\u203A"), /*#__PURE__*/React.createElement("div", {
+      className: "max-w-4xl w-full my-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-zinc-900/60 border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl",
+      onClick: e => e.stopPropagation()
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "md:col-span-7 flex items-center justify-center"
+    }, /*#__PURE__*/React.createElement("img", {
+      src: item.image,
+      alt: item.title,
+      className: "max-h-[60vh] md:max-h-[76vh] w-auto rounded-2xl shadow-2xl object-contain"
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "md:col-span-5 text-white space-y-4 text-center md:text-left"
+    }, /*#__PURE__*/React.createElement("p", {
+      className: "text-[11px] font-mono tracking-[0.2em] text-zinc-400"
+    }, String(lightboxIndex + 1).padStart(2, "0"), " / ", String(STUDIO_WORK_SLIDES.length).padStart(2, "0")), /*#__PURE__*/React.createElement("p", {
+      className: "text-[11px] font-bold uppercase tracking-[0.25em] text-rose-300"
+    }, item.category), /*#__PURE__*/React.createElement("h3", {
+      className: "text-2xl sm:text-3xl font-serif-lux font-semibold leading-tight"
+    }, item.title), /*#__PURE__*/React.createElement("p", {
+      className: "text-sm text-zinc-300 leading-relaxed"
+    }, item.caption), /*#__PURE__*/React.createElement("div", {
+      className: "pt-3 flex flex-col sm:flex-row md:flex-col gap-2.5"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => handleUseGalleryLook(item),
+      className: "w-full py-3 px-6 rounded-full gradient-babe text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer"
+    }, "Book / Customize This Look"), /*#__PURE__*/React.createElement("a", {
+      href: `https://wa.me/2348100024096?text=${waText}`,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      className: "w-full py-3 px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition"
+    }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
+      className: "w-4 h-4 fill-current"
+    }), /*#__PURE__*/React.createElement("span", null, "Ask About This Style"))))));
+  })(), isSpinWheelOpen && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "glass-panel p-6 sm:p-8 rounded-[36px] max-w-md w-full border border-pink-200 shadow-2xl relative text-center"
+    className: "bg-white p-5 sm:p-8 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center my-auto max-h-[95vh] overflow-y-auto"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setIsSpinWheelOpen(false),
-    className: "absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-black text-sm flex items-center justify-center cursor-pointer"
+    className: "absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-sm flex items-center justify-center cursor-pointer transition"
   }, "\u2715"), /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-black uppercase tracking-widest text-rose-500 block mb-1"
-  }, "\u2728 Lagos Babe Lucky Wheel"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-[11px] font-bold uppercase tracking-[0.22em] text-rose-500 block mb-1"
+  }, "The Damian Label"), /*#__PURE__*/React.createElement("h3", {
     className: "text-2xl sm:text-3xl font-black text-zinc-900 font-serif-lux mb-1.5"
-  }, "Spin & Win Slay Perks! \uD83C\uDFA1"), /*#__PURE__*/React.createElement("div", {
-    className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700 mb-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFB0"), /*#__PURE__*/React.createElement("span", null, spinCount === 0 ? "2 Lucky Spins Available Today" : spinCount === 1 ? "1 Final Spin Remaining Today" : "2 of 2 Daily Spins Used")), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-zinc-600 mb-5"
-  }, "Spin our luxury wheel! Discounts are rare gems, but every babe wins love, tips & perks!"), /*#__PURE__*/React.createElement("div", {
-    className: "relative w-64 h-64 mx-auto mb-6 flex items-center justify-center"
+  }, "Spin & Win Studio Discounts"), /*#__PURE__*/React.createElement("div", {
+    className: "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 mb-3"
+  }, /*#__PURE__*/React.createElement("span", null, spinCount === 0 ? "2 Spins Available Today" : spinCount === 1 ? "1 Final Spin Remaining Today" : "2 of 2 Daily Spins Used")), /*#__PURE__*/React.createElement("div", {
+    className: "relative w-[min(82vw,370px)] h-[min(82vw,370px)] mx-auto mb-5 mt-3 flex items-center justify-center"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute -top-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-xl"
+    className: "absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-xl"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white shadow-md -mb-1 z-10 animate-pulse"
+    className: "w-4 h-4 rounded-full bg-zinc-900 border-2 border-white shadow-md -mb-1.5 z-10"
   }), /*#__PURE__*/React.createElement("div", {
-    className: "w-0 h-0 border-l-[11px] border-l-transparent border-r-[11px] border-r-transparent border-t-[22px] border-t-rose-600 filter drop-shadow"
+    className: "w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[24px] border-t-zinc-900"
   })), /*#__PURE__*/React.createElement("div", {
-    className: "w-64 h-64 rounded-full border-4 border-white shadow-2xl overflow-hidden relative",
+    className: "w-full h-full rounded-full border-[6px] border-zinc-900 shadow-2xl overflow-hidden relative ring-4 ring-rose-100",
     style: {
       transform: `rotate(${wheelRotation}deg)`,
       transition: isSpinning ? "transform 3.8s cubic-bezier(0.15, 0.9, 0.25, 1)" : "none",
-      boxShadow: "0 0 30px rgba(225, 29, 72, 0.35)"
+      boxShadow: "0 16px 45px rgba(24, 24, 27, 0.28)"
     }
   }, /*#__PURE__*/React.createElement("svg", {
     viewBox: "0 0 100 100",
-    className: "w-full h-full"
+    className: "w-full h-full block"
   }, WHEEL_PRIZES.map((prize, idx) => {
     const sector = 360 / WHEEL_PRIZES.length;
     const startAngle = idx * sector;
@@ -4479,39 +5380,93 @@ function App() {
     const path = `M 50 50 L ${x1} ${y1} A 50 50 0 0 1 ${x2} ${y2} Z`;
     const midAngle = startAngle + sector / 2;
     const isWinningSlice = wonWheelPrize && wonWheelPrize.id === prize.id;
+    const hasLine2 = Boolean(prize.line2 && prize.line2.trim());
     return /*#__PURE__*/React.createElement("g", {
       key: prize.id || idx
     }, /*#__PURE__*/React.createElement("path", {
       d: path,
       fill: prize.color,
       stroke: isWinningSlice ? "#fde047" : "#ffffff",
-      strokeWidth: isWinningSlice ? "2.5" : "1.2"
+      strokeWidth: isWinningSlice ? "1.8" : "0.8"
     }), /*#__PURE__*/React.createElement("g", {
       transform: `rotate(${midAngle}, 50, 50)`
-    }, /*#__PURE__*/React.createElement("text", {
+    }, hasLine2 ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("text", {
       x: "50",
-      y: "16.5",
+      y: "18.5",
       fill: "#ffffff",
-      fontSize: "3.1",
+      fontSize: prize.isDiscount ? "4.6" : "4.2",
       fontWeight: "900",
+      letterSpacing: "0.15",
       textAnchor: "middle",
-      dominantBaseline: "central"
+      dominantBaseline: "central",
+      style: {
+        paintOrder: "stroke",
+        stroke: "rgba(0,0,0,0.22)",
+        strokeWidth: "0.6px"
+      }
     }, prize.line1), /*#__PURE__*/React.createElement("text", {
       x: "50",
-      y: "22.5",
-      fill: "#ffffff",
-      fontSize: "2.7",
+      y: "24.5",
+      fill: prize.isDiscount ? "#fef08a" : "#ffffff",
+      fontSize: prize.id === "jackpot15" ? "3.5" : "4.0",
       fontWeight: "900",
+      letterSpacing: "0.2",
       textAnchor: "middle",
-      dominantBaseline: "central"
-    }, prize.line2)));
+      dominantBaseline: "central",
+      style: {
+        paintOrder: "stroke",
+        stroke: "rgba(0,0,0,0.22)",
+        strokeWidth: "0.55px"
+      }
+    }, prize.line2)) : /*#__PURE__*/React.createElement("text", {
+      x: "50",
+      y: "21",
+      fill: "#ffffff",
+      fontSize: "4.1",
+      fontWeight: "800",
+      letterSpacing: "0.1",
+      textAnchor: "middle",
+      dominantBaseline: "central",
+      style: {
+        paintOrder: "stroke",
+        stroke: "rgba(0,0,0,0.2)",
+        strokeWidth: "0.5px"
+      }
+    }, prize.line1)));
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "50",
+    cy: "50",
+    r: "49.2",
+    fill: "none",
+    stroke: "rgba(255,255,255,0.4)",
+    strokeWidth: "0.6"
   })), /*#__PURE__*/React.createElement("div", {
-    className: "absolute inset-0 m-auto w-12 h-12 rounded-full bg-white border-2 border-rose-300 shadow-lg flex items-center justify-center font-black text-rose-600 text-xs"
-  }, "TDL"))), wonWheelPrize ? wonWheelPrize.isDiscount ? /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center font-black text-zinc-900 text-xs sm:text-sm tracking-wider"
+  }, "TDL"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-3 gap-2 mb-5 max-w-md mx-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "py-2 px-2 rounded-xl bg-rose-50 border border-rose-200"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm font-black text-rose-700 leading-tight"
+  }, "\u20A61,000 OFF"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-zinc-500 mt-0.5"
+  }, "Discount")), /*#__PURE__*/React.createElement("div", {
+    className: "py-2 px-2 rounded-xl bg-fuchsia-50 border border-fuchsia-200"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm font-black text-fuchsia-700 leading-tight"
+  }, "\u20A62,000 OFF"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-zinc-500 mt-0.5"
+  }, "Rare Win")), /*#__PURE__*/React.createElement("div", {
+    className: "py-2 px-2 rounded-xl bg-zinc-900 border border-zinc-800"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm font-black text-amber-300 leading-tight"
+  }, "15% OFF"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-zinc-300 mt-0.5"
+  }, "Jackpot"))), wonWheelPrize ? wonWheelPrize.isDiscount ? /*#__PURE__*/React.createElement("div", {
     className: "space-y-3 bg-rose-50/90 p-4 rounded-2xl border border-rose-300"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-3xl animate-bounce block"
-  }, "\uD83C\uDF89"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] font-black uppercase tracking-[0.2em] text-rose-600 mb-1"
+  }, "Winner"), /*#__PURE__*/React.createElement("h4", {
     className: "text-lg font-black text-rose-600 font-serif-lux"
   }, "JACKPOT WINNER: ", wonWheelPrize.label, "!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-700 font-medium"
@@ -4528,13 +5483,13 @@ function App() {
       backgroundColor: '#e11d48'
     },
     className: "w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer"
-  }, "Claim & Apply Discount to Booking \uD83D\uDC96"), /*#__PURE__*/React.createElement("p", {
+  }, "Claim & Apply Discount to Booking"), /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-500 font-medium"
-  }, spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout 💅" : "You have 1 spin remaining! You can spin again or claim this code now 💖")) : /*#__PURE__*/React.createElement("div", {
+  }, spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout" : "You have 1 spin remaining! You can spin again or claim this code now ")) : /*#__PURE__*/React.createElement("div", {
     className: "space-y-3 bg-zinc-50 p-4 rounded-2xl border border-zinc-200"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-3xl block"
-  }, "\uD83D\uDC8B"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-1"
+  }, "Result"), /*#__PURE__*/React.createElement("h4", {
     className: "text-base font-black text-zinc-900 font-serif-lux"
   }, wonWheelPrize.label), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600"
@@ -4547,9 +5502,9 @@ function App() {
       handleSpinWheel();
     },
     className: "flex-1 py-2.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer"
-  }, "Spin Again (1 Spin Left) \uD83C\uDFA1") : /*#__PURE__*/React.createElement("div", {
+  }, "Spin Again (1 Spin Left)") : /*#__PURE__*/React.createElement("div", {
     className: "flex-1 py-2.5 px-3 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1"
-  }, /*#__PURE__*/React.createElement("span", null, "\u2728 2 of 2 Spins Used Today")), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("span", null, "2 of 2 Spins Used Today")), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       setIsSpinWheelOpen(false);
@@ -4561,17 +5516,17 @@ function App() {
       backgroundColor: '#e11d48'
     },
     className: "flex-1 py-2.5 rounded-full text-white font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition cursor-pointer"
-  }, "Book Appointment \uD83D\uDC85")), spinCount >= 2 && /*#__PURE__*/React.createElement("p", {
+  }, "Book Appointment")), spinCount >= 2 && /*#__PURE__*/React.createElement("p", {
     className: "text-[11px] text-zinc-500 italic mt-1"
-  }, "You've used your 2 spins for today, babe! You can come back tomorrow for 2 new spins, or book your luxury hair slay right now! \uD83D\uDC96")) : spinCount >= 2 ? /*#__PURE__*/React.createElement("div", {
+  }, "You've used both of your spins for today. Come back tomorrow for 2 more, or book your appointment directly.")) : spinCount >= 2 ? /*#__PURE__*/React.createElement("div", {
     className: "space-y-3 bg-amber-50/80 p-4 rounded-2xl border border-amber-200"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl block"
-  }, "\uD83D\uDC51"), /*#__PURE__*/React.createElement("h4", {
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700 mb-1"
+  }, "Limit Reached"), /*#__PURE__*/React.createElement("h4", {
     className: "text-sm font-black text-amber-900 font-serif-lux"
   }, "2 of 2 Daily Spins Used!"), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-zinc-600"
-  }, "You have used both of your 2 lucky spins for today, babe! You can come back tomorrow to spin again, or book your luxury hair appointment right now! \uD83D\uDC85\u2728"), /*#__PURE__*/React.createElement("button", {
+  }, "You've used both of your spins for today. Come back tomorrow to spin again, or book your appointment right now."), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       setIsSpinWheelOpen(false);
@@ -4583,7 +5538,7 @@ function App() {
       backgroundColor: '#e11d48'
     },
     className: "w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer"
-  }, "Book Your Appointment Now \uD83D\uDC85\u2728")) : /*#__PURE__*/React.createElement("button", {
+  }, "Book Your Appointment Now")) : /*#__PURE__*/React.createElement("button", {
     type: "button",
     disabled: isSpinning,
     onClick: handleSpinWheel,
@@ -4594,7 +5549,7 @@ function App() {
       boxShadow: '0 6px 20px rgba(225, 29, 72, 0.45)'
     },
     className: "w-full py-3.5 rounded-full text-white font-black text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition cursor-pointer disabled:opacity-50"
-  }, isSpinning ? "Spinning Lucky Wheel... 🎡" : spinCount === 1 ? "USE FINAL SPIN! (1 Left) 🎡✨" : "SPIN THE SLAY WHEEL! (2 Spins) 🎡✨"))), isSocialProofVisible && /*#__PURE__*/React.createElement("div", {
+  }, isSpinning ? "Spinning Lucky Wheel..." : spinCount === 1 ? "USE FINAL SPIN! (1 Left)" : "SPIN FOR DISCOUNT"))), isSocialProofVisible && /*#__PURE__*/React.createElement("div", {
     onClick: () => bookingSectionRef.current?.scrollIntoView({
       behavior: "smooth"
     }),
@@ -4606,10 +5561,6 @@ function App() {
     },
     className: "fixed bottom-5 left-1/2 transform -translate-x-1/2 z-30 hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full text-xs transition-all shadow-lg cursor-pointer hover:scale-105"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-2 h-2 rounded-full bg-emerald-500 animate-ping"
-  }), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm"
-  }, SOCIAL_PROOF_EVENTS[socialProofIndex].icon), /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-700 font-medium"
   }, /*#__PURE__*/React.createElement("strong", {
     className: "text-zinc-900 font-bold"
@@ -4654,7 +5605,7 @@ function App() {
       boxShadow: '0 4px 14px rgba(225, 29, 72, 0.4)'
     },
     className: "px-5 py-2 rounded-full text-white font-black text-xs shadow-md active:scale-95 cursor-pointer"
-  }, "Book Slay \u2728")));
+  }, "Book Now")));
 }
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = App;

@@ -7,8 +7,8 @@ const { useState, useEffect, useMemo, useRef } = React;
 const SALON_INFO = {
   name: "THE DAMIAN LABEL",
   shortName: "TDL",
-  tagline: "Luxury Wig Revamping, Wigging & Nails Studio 💅✨",
-  phone: "0810-002-4096",
+  tagline: "Luxury Wig Revamping, Wigging & Nails Studio",
+  phone: "+234 810 002 4096",
   phoneFormatted: "+234 810 002 4096",
   whatsappUrl: "https://wa.me/2348100024096",
   email: "bookings@thedamianlabel.com",
@@ -43,6 +43,30 @@ const WhatsAppIcon = ({ className = "w-4 h-4" }) => (
   </svg>
 );
 
+const VolumeOnIcon = ({ className = "w-4 h-4" }) => (
+  <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+  </svg>
+);
+
+const VolumeOffIcon = ({ className = "w-4 h-4" }) => (
+  <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+    <line x1="23" y1="9" x2="17" y2="15" />
+    <line x1="17" y1="9" x2="23" y2="15" />
+  </svg>
+);
+
+const UploadPhotoIcon = ({ className = "w-7 h-7" }) => (
+  <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="3" />
+    <circle cx="8.5" cy="8.5" r="1.5" />
+    <path d="M21 15l-5-5L5 21" />
+  </svg>
+);
+
 const DEFAULT_BANK_DETAILS = {
   bankName: "Moniepoint MFB",
   accountName: "THE DAMIAN LABEL",
@@ -58,170 +82,157 @@ const DEFAULT_AVAILABILITY = {
 };
 
 const SERVICES = [
-  // 1. HAIR REVAMPING
+  // 1. HAIRSTYLING (from Official Pricelist)
   {
-    id: "revamp-deluxe",
-    category: "revamp",
-    name: "Luxury Deluxe Wig Revamping & Treatment",
+    id: "hair-revamp-styling",
+    category: "Hairstyling",
+    name: "Revamping & Styling",
+    price: 12000,
+    duration: "48 hrs turnaround",
+    image: "images/tdl-revamp-after.jpg"
+  },
+  {
+    id: "hair-stretching",
+    category: "Hairstyling",
+    name: "Stretching (from ₦6,000)",
+    price: 6000,
+    duration: "24 – 48 hrs",
+    image: "images/tdl-honey-highlight-bob.jpg"
+  },
+  {
+    id: "hair-tiwa-wig",
+    category: "Hairstyling",
+    name: "Tiwa Wig",
     price: 15000,
     duration: "48 hrs turnaround",
-    badge: "Bestseller",
-    badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-    description: "Deep clarifying wash, intensive steam hydration spa, detangling, deep conditioning mask, silicone oil treatment, and silk press restoration.",
-    image: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80"
+    image: "images/tdl-brown-pin-curls.jpg"
   },
   {
-    id: "revamp-styling-curls",
-    category: "revamp",
-    name: "Wig Revamp + Bouncy Hollywood Pin Curls",
-    price: 18000,
-    duration: "48 hrs turnaround",
-    badge: "Most Requested",
-    badgeType: "bg-amber-100 text-amber-800 border border-amber-300",
-    description: "Full revamp treatment plus bouncy barrel pin curls set and held with silk clips. Long-lasting bounce and mirror shine.",
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+    id: "hair-filling",
+    category: "Hairstyling",
+    name: "Filling (from ₦6,000)",
+    price: 6000,
+    duration: "2 – 4 days",
+    image: "images/tdl-lace-after-v2.jpg"
   },
   {
-    id: "revamp-bone-straight",
-    category: "revamp",
-    name: "Wig Revamp + Bone Straight Silk Press",
-    price: 16000,
-    duration: "48 hrs turnaround",
-    badge: "Glass Finish",
-    badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-    description: "Restores stiff or tangled hair to featherweight, mirror-finish bone straight texture with heat protection and zero weigh-down.",
-    image: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    id: "hair-styling-only",
-    category: "revamp",
-    name: "Hair Styling (Curls, Crimps or Blunt Cut Bob)",
+    id: "hair-wigging",
+    category: "Hairstyling",
+    name: "Wigging",
     price: 10000,
-    duration: "Same day / 24 hrs",
-    badge: "Quick Slay",
-    badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-    description: "Professional wand curls, mermaid crimps, bob trimming, or Hollywood volume waves on your already clean wig.",
-    image: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=700&q=80"
+    duration: "2 – 4 days",
+    image: "images/tdl-melt-band-curls.jpg"
   },
-
-  // 2. WIGGING & GLUELESS CUSTOMIZATION
   {
-    id: "wigging-glueless",
-    category: "wigging",
-    name: "Glueless Wig Customization (Ready-to-Wear)",
-    price: 20000,
+    id: "hair-glueless",
+    category: "Hairstyling",
+    name: "Glueless",
+    price: 10000,
     duration: "48 hrs turnaround",
-    badge: "No Glue Needed",
-    badgeType: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-    description: "Bleached knots, custom plucked natural hairline, elastic band attachment, and styled straight or curled. Wear and go!",
-    image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    id: "wigging-construction",
-    category: "wigging",
-    name: "Custom Machine Wig Making (Wigging from Bundles)",
-    price: 18000,
-    duration: "3 - 4 days",
-    badge: "Flawless Fit",
-    badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-    description: "Precision machine construction using your bundles and closure/frontal. Customized to your exact head measurement with adjustable straps.",
-    image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80"
+    image: "images/tdl-black-glueless-curls.jpg"
   },
 
-  // 3. HAIR VENTILATION & LACE REPAIR
+  // 2. NAILS — ACRYLIC (from Official Pricelist)
   {
-    id: "ventilation-closure",
-    category: "ventilation",
-    name: "Hair Ventilation & Lace Repair (Closure / Frontal)",
-    price: 22000,
-    duration: "3 - 5 days",
-    badge: "Save Your Wig",
-    badgeType: "bg-amber-100 text-amber-800 border border-amber-300",
-    description: "Fix balding closures, bald spots, and torn lace. We ventilate fresh human hair strand-by-strand into your lace so your wig looks brand new.",
-    image: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80"
+    id: "nail-acrylic-short",
+    category: "Acrylic Nails",
+    name: "Acrylic — Short",
+    price: 8000,
+    duration: "60 mins",
+    image: "images/tdl-ruby-almond-nails.jpg"
   },
-
-  // 4. NAILS (ACRYLICS & GEL)
   {
-    id: "nail-acrylic-full",
-    category: "nails",
-    name: "Sculpted Acrylics Full Set (Square / Coffin / Stiletto)",
-    price: 18000,
+    id: "nail-acrylic-medium",
+    category: "Acrylic Nails",
+    name: "Acrylic — Medium",
+    price: 11000,
+    duration: "75 mins",
+    image: "images/tdl-gold-french-chrome-nails.jpg"
+  },
+  {
+    id: "nail-acrylic-long",
+    category: "Acrylic Nails",
+    name: "Acrylic — Long",
+    price: 13000,
     duration: "90 mins",
-    badge: "Hot Girl Claws",
-    badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-    description: "Crisp shaping, durable non-lifting acrylic application, high-gloss gel top coat, and nourishing cuticle oil.",
-    image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"
+    image: "images/tdl-pink-leopard-stiletto.jpg"
   },
   {
-    id: "nail-gel-overlay",
-    category: "nails",
-    name: "Gel Nails & BIAB Strength Overlay",
-    price: 12000,
-    duration: "60 mins",
-    badge: "Clean Girl",
-    badgeType: "bg-emerald-100 text-emerald-800 border border-emerald-300",
-    description: "Builder in a bottle strengthening layer over natural nails. Prevents breakage and includes long-lasting glossy gel polish.",
-    image: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    id: "nail-french-chrome",
-    category: "nails",
-    name: "Glazed French Chrome / 3D Floral Art Acrylics",
-    price: 22000,
+    id: "nail-acrylic-xlong",
+    category: "Acrylic Nails",
+    name: "Acrylic — X-long",
+    price: 16000,
     duration: "105 mins",
-    badge: "Trending Art",
-    badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-    description: "Showstopping 3D flower charms, glazed chrome powder, or animal print French tips exactly like our flier!",
-    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    id: "nail-pedi-deluxe",
-    category: "nails",
-    name: "Deluxe Pedicure & Foot Spa Treatment",
-    price: 14000,
-    duration: "60 mins",
-    badge: "Pamper Session",
-    badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-    description: "Exfoliating foot scrub, dead skin buffing, soothing foot massage, hot towel wrap, and neat gel polish on toes.",
-    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80"
+    image: "images/tdl-red-stiletto-nails.jpg"
   },
 
-  // 5. VIP SLAY COMBOS
+  // 3. NAILS — GEL-X (from Official Pricelist)
   {
-    id: "combo-tdl-glowup",
-    category: "combos",
-    name: "👑 The TDL Ultimate Glow-Up Bundle",
-    price: 32000,
-    originalPrice: 37000,
-    duration: "Wig + Nails Session",
-    badge: "Save ₦5,000",
-    badgeType: "bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300",
-    description: "Deluxe Wig Revamp with Bouncy Curls OR Silk Press + Sculpted Acrylic Full Set with nail art. Look like royalty!",
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+    id: "nail-gelx-short",
+    category: "Gel-X Nails",
+    name: "Gel-X — Short",
+    price: 6000,
+    duration: "45 mins",
+    image: "images/tdl-ruby-almond-nails.jpg"
   },
   {
-    id: "combo-glueless-nails",
-    category: "combos",
-    name: "✨ Glueless Wig Customization + Gel Nails Combo",
-    price: 28000,
-    originalPrice: 32000,
-    duration: "Wig + Nails Session",
-    badge: "Save ₦4,000",
-    badgeType: "bg-rose-100 text-rose-700 border border-rose-300",
-    description: "Ready-to-wear glueless customization (bleached knots, plucked hairline & band) + BIAB Gel Manicure.",
-    image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=80"
+    id: "nail-gelx-medium",
+    category: "Gel-X Nails",
+    name: "Gel-X — Medium",
+    price: 8000,
+    duration: "60 mins",
+    image: "images/tdl-pink-polkadot-french.jpg"
+  },
+  {
+    id: "nail-gelx-long",
+    category: "Gel-X Nails",
+    name: "Gel-X — Long",
+    price: 11000,
+    duration: "75 mins",
+    image: "images/tdl-silver-cateye-french.jpg"
+  },
+  {
+    id: "nail-gelx-xlong",
+    category: "Gel-X Nails",
+    name: "Gel-X — X-long",
+    price: 12000,
+    duration: "90 mins",
+    image: "images/tdl-red-white-swirl-stiletto.jpg"
+  },
+
+  // 4. TOE (from Official Pricelist)
+  {
+    id: "toe-big-toe",
+    category: "Toe",
+    name: "Toe — Big toe",
+    price: 4000,
+    duration: "30 mins",
+    image: "images/tdl-polkadot-nail-art.jpg"
+  },
+  {
+    id: "toe-painting",
+    category: "Toe",
+    name: "Toe — Painting",
+    price: 3000,
+    duration: "30 mins",
+    image: "images/tdl-ruby-almond-nails.jpg"
+  },
+  {
+    id: "toe-acrylic",
+    category: "Toe",
+    name: "Toe — Acrylic",
+    price: 10000,
+    duration: "60 mins",
+    image: "images/tdl-3d-floral-mix-nails.jpg"
   }
 ];
 
 const ADDONS = [
-  { id: "addon-3d-art", name: "3D Floral Art & Crystals (2 nails)", price: 3000, appliesTo: "nails" },
-  { id: "addon-chrome", name: "Glazed Donut / Chrome Finish", price: 2500, appliesTo: "nails" },
-  { id: "addon-french", name: "French Tips / Animal Print Tips", price: 2500, appliesTo: "nails" },
-  { id: "addon-extra-length", name: "XXL Extra Length Acrylics", price: 3000, appliesTo: "nails" },
-  { id: "addon-dye-black", name: "Jet Black Wig Coloring / Dyeing", price: 8000, appliesTo: "revamp" },
-  { id: "addon-bleach-knots", name: "Lace Knots Bleaching & Tinting", price: 5000, appliesTo: "wigging" },
-  { id: "addon-express", name: "Express 24-Hour Revamp Rush Fee", price: 6000, appliesTo: "revamp" }
+  { id: "design-chrome", name: "Chrome (per finger)", price: 250, appliesTo: "nails" },
+  { id: "design-charm", name: "Charm (per finger)", price: 250, appliesTo: "nails" },
+  { id: "design-3d-flower", name: "3D flower (per finger)", price: 250, appliesTo: "nails" },
+  { id: "design-blooming-gel", name: "Blooming gel (per finger)", price: 250, appliesTo: "nails" },
+  { id: "design-french-tip", name: "French-tip (per finger)", price: 200, appliesTo: "nails" }
 ];
 
 
@@ -241,58 +252,177 @@ const PROMO_CODES = {
 // Discounts are rare (~10% total chance), so winning feels truly special!
 // The 15% Jackpot is ultra-rare (~0.05% odds with gatekeeper) - very hard to get!
 const WHEEL_PRIZES = [
-  { id: "close1", label: "So Close! 💋", line1: "SO CLOSE", line2: "💋", desc: "Aw, so close! No discount this time, but you're already 100% gorgeous babe!", color: "#ec4899", text: "#ffffff", isDiscount: false, weight: 40 },
-  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF 💖", desc: "You won ₦1,000 OFF any revamp or nail service!", code: "SLAY1K", color: "#e11d48", text: "#ffffff", isDiscount: true, weight: 10 },
-  { id: "tryagain", label: "Try Tomorrow ✨", line1: "TRY AGAIN", line2: "✨", desc: "Luck is saving up for you! Spin again on your next visit!", color: "#8b5cf6", text: "#ffffff", isDiscount: false, weight: 35 },
-  { id: "tip", label: "Hair Tip 🌸", line1: "HAIR TIP", line2: "🌸", desc: "Slay Tip: Sleep with a satin bonnet to keep your steam revamp glossy & bouncy for weeks!", color: "#10b981", text: "#ffffff", isDiscount: false, weight: 20 },
-  { id: "almost", label: "Almost! 💅", line1: "ALMOST!", line2: "💅", desc: "Just missed the jackpot slice! Our stylists are waiting to pamper your hair!", color: "#f43f5e", text: "#ffffff", isDiscount: false, weight: 35 },
-  { id: "slay2k", label: "₦2,000 OFF 💖", line1: "₦2,000", line2: "OFF ✨", desc: "Rare Win! ₦2,000 OFF your luxury revamp & styling!", code: "SLAY2K", color: "#d946ef", text: "#ffffff", isDiscount: true, weight: 6 },
-  { id: "perk", label: "VIP Perk 👑", line1: "VIP PERK", line2: "👑", desc: "Complimentary cuticle oil & shine mist with your appointment!", color: "#f59e0b", text: "#ffffff", isDiscount: false, weight: 20 },
-  { id: "jackpot15", label: "15% JACKPOT 🏆", line1: "15% OFF", line2: "JACKPOT 🏆", desc: "JACKPOT WINNER! 15% OFF your entire luxury appointment!", code: "LAGOSBABE", color: "#be123c", text: "#ffffff", isDiscount: true, weight: 0.1 }
+  { id: "close1", label: "So Close", line1: "SO CLOSE", line2: "", desc: "Aw, so close! No discount this time — thank you for visiting TDL.", color: "#ec4899", text: "#ffffff", isDiscount: false, weight: 40 },
+  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF", desc: "You won ₦1,000 OFF any revamp or nail service!", code: "SLAY1K", color: "#e11d48", text: "#ffffff", isDiscount: true, weight: 10 },
+  { id: "tryagain", label: "Try Tomorrow", line1: "TRY AGAIN", line2: "", desc: "Luck is saving up for you. Spin again on your next visit.", color: "#8b5cf6", text: "#ffffff", isDiscount: false, weight: 35 },
+  { id: "tip", label: "Hair Tip", line1: "HAIR TIP", line2: "", desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.", color: "#10b981", text: "#ffffff", isDiscount: false, weight: 20 },
+  { id: "almost", label: "Almost!", line1: "ALMOST!", line2: "", desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.", color: "#f43f5e", text: "#ffffff", isDiscount: false, weight: 35 },
+  { id: "slay2k", label: "₦2,000 OFF", line1: "₦2,000", line2: "OFF", desc: "Rare win: ₦2,000 OFF your revamp and styling.", code: "SLAY2K", color: "#d946ef", text: "#ffffff", isDiscount: true, weight: 6 },
+  { id: "perk", label: "VIP Perk", line1: "VIP PERK", line2: "", desc: "Complimentary cuticle oil and shine mist with your appointment.", color: "#f59e0b", text: "#ffffff", isDiscount: false, weight: 20 },
+  { id: "jackpot15", label: "15% JACKPOT", line1: "15% OFF", line2: "JACKPOT", desc: "JACKPOT WINNER: 15% OFF your entire appointment!", code: "LAGOSBABE", color: "#be123c", text: "#ffffff", isDiscount: true, weight: 0.1 }
 ];
 
 const TRANSFORMATIONS = [
   {
     id: "revamp",
-    title: "Bone Straight Steam Wash & Revamp",
-    tag: "Tangled ➡️ Glass Hair",
-    beforeImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85",
-    afterImage: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=85",
-    beforeDesc: "Frizzy, heat-damaged, matte, dry synthetic/human hair with heavy tangles.",
-    afterDesc: "Deep steam treated, bone-straight silk press with ultra-mirror shine & fluid movement.",
-    price: 10000,
-    serviceId: "revamp-1"
+    title: "Wig Revamp & Bouncy Pin Curls",
+    tag: "Frizzy → Glossy Pin Curls",
+    beforeImage: "images/tdl-revamp-before.jpg?v=2",
+    afterImage: "images/tdl-revamp-after.jpg",
+    beforeDesc: "Dry, puffy, frizzy, unstyled wig with tangled waves and dull texture.",
+    afterDesc: "Deep steam washed, silky smooth, customized hairline and pinned into glossy, bouncy barrel curls.",
+    price: 12000,
+    serviceId: "hair-revamp-styling"
   },
   {
     id: "ventilation",
-    title: "HD Frontal Ventilation & Knot Bleaching",
-    tag: "Bald Patches ➡️ Seamless Hairline",
-    beforeImage: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=85",
-    afterImage: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=85",
-    beforeDesc: "Shedded lace, harsh black knots, over-plucked bald frontal gaps.",
-    afterDesc: "Strand-by-strand needle ventilation, bleached invisible knots & customized scalp melt.",
+    title: "HD Frontal Ventilation & Lace Customization",
+    tag: "Frizzy & Raw → Sleek Hairline",
+    beforeImage: "images/tdl-lace-after-v2.jpg",
+    afterImage: "images/tdl-lace-before-v2.jpg",
+    beforeDesc: "Dry, puffy, frizzy wig with an unstyled, bulky hairline and rough edges.",
+    afterDesc: "Smoothly laid, pre-plucked natural lace hairline with sleek defined curls and a seamless melt.",
     price: 18000,
-    serviceId: "vent-1"
+    serviceId: "hair-filling"
   },
   {
     id: "nails",
-    title: "Luxury Acrylic Full Set & Gel Polish",
-    tag: "Bare Nails ➡️ Stiletto French Ombre",
-    beforeImage: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1200&q=85",
-    afterImage: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=85",
-    beforeDesc: "Short, chipped, bare natural nails without structure.",
-    afterDesc: "Crisp almond/stiletto acrylic extensions with blush ombre, 3D charms & glossy topcoat.",
-    price: 15000,
-    serviceId: "nail-1"
+    title: "Sculpted Acrylic Stiletto & French Swirl",
+    tag: "Raw Tips → Red & White French Swirl",
+    beforeImage: "images/tdl-nails-before.jpg",
+    afterImage: "images/tdl-nails-after.jpg",
+    beforeDesc: "Raw prepped nail tips prior to acrylic sculpting, shaping, and gel artistry.",
+    afterDesc: "Smooth sculpted long stiletto acrylics with blush nude base, red & white swirl French tips, and high-gloss topcoat.",
+    price: 13000,
+    serviceId: "nail-acrylic-long"
+  }
+];
+
+const STUDIO_WORK_SLIDES = [
+  // ── HAIR & WIGS (ROW 1) ─────────────────────────────
+  {
+    group: "hair",
+    image: "images/tdl-black-glueless-curls.jpg",
+    category: "Glueless Wigging",
+    title: "Customized Lace Hairline & Pin Curls",
+    caption: "Seamless lace customization, elastic band install, and glossy barrel pin curls ready to wear."
+  },
+  {
+    group: "hair",
+    image: "images/tdl-brown-pin-curls.jpg",
+    category: "Hair Revamping",
+    title: "Honey-Brown Bouncy Pin Curls",
+    caption: "Deep steam revamp and structured pin curls set for lasting shine and fluid volume."
+  },
+  {
+    group: "hair",
+    image: "images/tdl-honey-highlight-bob.jpg",
+    category: "Silk Press Bob",
+    title: "Honey-Highlighted Blunt Bob",
+    caption: "Mirror-smooth silk press finish with warm honey highlights and a crisp blunt bob trim."
+  },
+  {
+    group: "hair",
+    image: "images/tdl-melt-band-curls.jpg",
+    category: "Lace Customization",
+    title: "Middle-Part Melt Band & Curls",
+    caption: "Customized natural part, invisible bleached knots, elastic melt band, and soft curls."
+  },
+  {
+    group: "hair",
+    image: "images/tdl-revamp-after.jpg",
+    category: "Wig Revamp",
+    title: "Glossy Steam Revamp & Pin Curls",
+    caption: "Restored silky texture and glossy barrel pin curls pinned to hold all week."
+  },
+  {
+    group: "hair",
+    image: "images/tdl-deep-wave-curls.jpg",
+    fit: "contain",
+    category: "Pixie Curls",
+    title: "Side-Part Pixie Curl Lace Wig",
+    caption: "Defined, bouncy pixie curls with a clean side part and seamless customized hairline."
+  },
+
+  // ── NAILS & NAIL ART (ROW 2) ────────────────────────
+  {
+    group: "nails",
+    image: "images/tdl-3d-floral-mix-nails.jpg",
+    category: "3D Nail Art",
+    title: "3D Floral, Leopard & Zebra French Mix",
+    caption: "Sculpted 3D pink blooms, animal print French tips, and textured hot-pink acrylic accents."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-pink-leopard-stiletto.jpg",
+    category: "French Stiletto",
+    title: "Hot-Pink Leopard French Stiletto",
+    caption: "Sharp nude stiletto base finished with playful hot-pink leopard print French tips."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-red-white-swirl-stiletto.jpg",
+    category: "Swirl French",
+    title: "Red & White Swirl French Stiletto",
+    caption: "Sleek stiletto extensions with hand-painted crimson and milky-white abstract French swirls."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-gold-french-chrome-nails.jpg",
+    category: "Chrome French",
+    title: "Ruby & Gold Chrome French Tips",
+    caption: "Soft blush almond base finished with deep ruby shimmer tips and raised gold chrome accents."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-silver-cateye-french.jpg",
+    category: "Cat-Eye French",
+    title: "Velvet Silver Cat-Eye Almond Tips",
+    caption: "Magnetic shimmer cat-eye finish paired with crisp white French tips."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-pastel-polkadot-stiletto.jpg",
+    category: "Custom Art",
+    title: "Pastel Polka-Dot Stiletto Set",
+    caption: "Trendy mismatched butter-yellow, baby-blue, and espresso polka-dot stiletto tips."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-red-stiletto-nails.jpg",
+    category: "Sculpted Acrylics",
+    title: "Crimson Stiletto Full Set",
+    caption: "Long sculpted stiletto extensions with mirror-gloss crimson gel finish."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-ruby-almond-nails.jpg",
+    category: "Gel & BIAB",
+    title: "Velvet Ruby Almond Overlay",
+    caption: "Rich burgundy shimmer almond nails with clean cuticle work and high-gloss top coat."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-pink-polkadot-french.jpg",
+    category: "French Art",
+    title: "Matte Blush & Red Polka-Dot Almond",
+    caption: "Soft matte pink base topped with clean white French tips and dainty red polka dots."
+  },
+  {
+    group: "nails",
+    image: "images/tdl-polkadot-nail-art.jpg",
+    category: "Custom Nail Art",
+    title: "Multi-Color Polka-Dot Square Set",
+    caption: "Hand-painted graphic polka-dot acrylics with crisp square shaping."
   }
 ];
 
 const SOCIAL_PROOF_EVENTS = [
-  { client: "Faustina", area: "Ago Palace Way", service: "Bone Straight Revamp & Steam", time: "2m ago", icon: "✨" },
-  { client: "Stephanie", area: "Surulere, Lagos", service: "Acrylic Full Set with Chrome", time: "7m ago", icon: "💅" },
-  { client: "Blessing", area: "Festac Town", service: "Glueless Wigging & Scalp Melt", time: "14m ago", icon: "👑" },
-  { client: "Zainab", area: "Lekki Phase 1", service: "Frontal Ventilation & Bleach Knots", time: "22m ago", icon: "🪡" },
-  { client: "Kemi", area: "Ikeja", service: "VIP Luxury Slay Combo", time: "35m ago", icon: "💖" }
+  { client: "Faustina", area: "Ago Palace Way", service: "Bone Straight Revamp & Steam", time: "2m ago" },
+  { client: "Stephanie", area: "Surulere, Lagos", service: "Acrylic Full Set with Chrome", time: "7m ago" },
+  { client: "Blessing", area: "Festac Town", service: "Glueless Wigging & Scalp Melt", time: "14m ago" },
+  { client: "Zainab", area: "Lekki Phase 1", service: "Frontal Ventilation & Bleach Knots", time: "22m ago" },
+  { client: "Kemi", area: "Ikeja", service: "VIP Luxury Slay Combo", time: "35m ago" }
 ];
 
 function formatNaira(amount) {
@@ -339,7 +469,7 @@ class AppErrorBoundary extends React.Component {
         React.createElement("button", {
           onClick: function() { window.location.reload(); },
           style: { background: "linear-gradient(135deg,#e11d48,#f43f5e)", color: "#fff", border: "none", borderRadius: 50, padding: "10px 28px", fontWeight: 900, fontSize: 13, cursor: "pointer" }
-        }, "Reload Studio 💅")
+        }, "Reload Studio")
       );
     }
     return this.props.children;
@@ -414,13 +544,38 @@ function App() {
   const lastLogoClickRef = useRef(0);
   const logoClicksRef = useRef(0);
 
-  // Style Quiz State
-  const [quizState, setQuizState] = useState({ wigCondition: null, styleGoal: null, nailGoal: null });
-  const [quizResult, setQuizResult] = useState(null);
+  // FAQ & Aftercare Guide State
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [aftercareTab, setAftercareTab] = useState("wigs"); // "wigs" | "nails"
 
   // Admin & Storage
   const [adminBookings, setAdminBookings] = useState([]);
-  const [emailSettings, setEmailSettings] = useState({ enabled: false, serviceId: "", templateId: "", publicKey: "" });
+  const [emailSettings, setEmailSettings] = useState({
+    enabled: false,
+    ownerEmail: "",
+    serviceId: "",
+    templateId: "",
+    ownerTemplateId: "",
+    publicKey: ""
+  });
+  const [isSendingTestEmail, setIsSendingTestEmail] = useState(false);
+
+  // Custom Order & Multi-Photo Upload State (Nails & Wigs)
+  const [inspoType, setInspoType] = useState("nails"); // "nails" | "wig"
+  const [nailInspoPhotos, setNailInspoPhotos] = useState([]); // [{ id, file, url, label, isGallery, title }]
+  const [isDraggingInspo, setIsDraggingInspo] = useState(false);
+  const [nailInspoForm, setNailInspoForm] = useState({
+    name: "",
+    phone: "",
+    shape: "Almond",
+    length: "Medium",
+    wigService: "Revamping & Styling",
+    wigLength: "",
+    preferredDate: "",
+    notes: ""
+  });
+  const nailInspoInputRef = useRef(null);
+  const nailInspoSectionRef = useRef(null);
   
   // Studio Availability & Working Days Management (Owner Controlled)
   const [availability, setAvailability] = useState(() => {
@@ -436,9 +591,9 @@ function App() {
   const [toasts, setToasts] = useState([]);
   const [newsletterEmail, setNewsletterEmail] = useState("");
 
-  // Studio Background Music State - starts minimized on mobile to prevent overlapping
+  // Studio Background Music State - plays very faintly as subtle ambient sound (no bottom-left widget)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-  const [musicVolume, setMusicVolume] = useState(0.40);
+  const [musicVolume, setMusicVolume] = useState(0.05);
   const [isMusicMinimized, setIsMusicMinimized] = useState(() => {
     try {
       return typeof window !== "undefined" ? window.innerWidth < 768 : true;
@@ -460,13 +615,27 @@ function App() {
     try {
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("tdl_music_title");
-        if (saved && saved !== "TDL Luxury Slay Beats ✨") return saved;
+        if (saved && saved !== "TDL Luxury Slay Beats") return saved;
       }
     } catch(e) {}
-    return "Jorja Smith - The One (Instrumental) ✨";
+    return "Jorja Smith - The One (Instrumental)";
   });
   const musicAudioRef = useRef(null);
   const musicFileInputRef = useRef(null);
+
+  // Studio Work Gallery Lightbox State
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      else if (e.key === "ArrowRight") setLightboxIndex((prev) => (prev + 1) % STUDIO_WORK_SLIDES.length);
+      else if (e.key === "ArrowLeft") setLightboxIndex((prev) => (prev - 1 + STUDIO_WORK_SLIDES.length) % STUDIO_WORK_SLIDES.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIndex]);
 
   // 1. LUCKY SLAY WHEEL STATE
   const [isSpinWheelOpen, setIsSpinWheelOpen] = useState(false);
@@ -495,7 +664,7 @@ function App() {
 
   // 3. LIVE SOCIAL PROOF TICKER
   const [socialProofIndex, setSocialProofIndex] = useState(0);
-  const [isSocialProofVisible, setIsSocialProofVisible] = useState(true);
+  const [isSocialProofVisible, setIsSocialProofVisible] = useState(false);
 
   // 4. MOBILE STICKY BOOKING BAR
   const [showMobileStickyBar, setShowMobileStickyBar] = useState(false);
@@ -510,7 +679,7 @@ function App() {
     try {
       if (typeof window !== "undefined") {
         const audio = new Audio("cute-chime.wav");
-        audio.volume = 0.55;
+        audio.volume = 0.08;
         const p = audio.play();
         if (p && p.catch) p.catch(() => {});
       }
@@ -595,7 +764,7 @@ function App() {
   const triggerBrowserNotification = (booking) => {
     try {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-        new Notification("New Appointment Submitted! 💅✨", {
+        new Notification("New Appointment Submitted!", {
           body: `${booking.clientName} booked ${booking.serviceName} (${booking.date} @ ${booking.time}). Amount: ₦${booking.amountPaidOnline || booking.depositPaid || 0}`,
           icon: "flier.jpg"
         });
@@ -603,26 +772,336 @@ function App() {
     } catch (e) {}
   };
 
+  const buildOwnerBookingWhatsAppUrl = (booking) => {
+    const addonsText = booking.addons && booking.addons.length > 0 ? booking.addons.join(", ") : "None";
+    const lines = [
+      `NEW BOOKING — THE DAMIAN LABEL`,
+      `Ref: #${booking.id}`,
+      `Client: ${booking.clientName}`,
+      `Phone: ${booking.clientPhone}`,
+      `Email: ${booking.clientEmail}`,
+      booking.clientInstagram && booking.clientInstagram !== "None" ? `Instagram: ${booking.clientInstagram}` : null,
+      `Service: ${booking.serviceName}`,
+      `Add-ons: ${addonsText}`,
+      `Date & Time: ${formatReadableDate(booking.date)} at ${booking.time}`,
+      `Mode: ${booking.deliveryMode}`,
+      `Total Value: ${formatNaira(booking.finalTotal)}`,
+      `Paid Online: ${formatNaira(booking.amountPaidOnline || booking.depositPaid || 0)}`,
+      booking.dueAtSalon > 0 ? `Balance Due: ${formatNaira(booking.dueAtSalon)}` : null,
+      booking.paymentReference ? `Payment Ref: ${booking.paymentReference}` : null,
+      booking.notes ? `Notes: ${booking.notes}` : null,
+      `Please find my payment proof attached to confirm my slot.`
+    ].filter(Boolean);
+    return `https://wa.me/2348100024096?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+
+  const handleSaveEmailSettings = (updated) => {
+    setEmailSettings(updated);
+    try {
+      localStorage.setItem("tdl_emailjs", JSON.stringify(updated));
+    } catch (e) {}
+  };
+
   const tryDispatchEmailReceipt = (booking) => {
     try {
-      if (typeof window !== "undefined" && window.emailjs && emailSettings && emailSettings.enabled && emailSettings.publicKey) {
+      if (typeof window === "undefined" || !window.emailjs || !emailSettings || !emailSettings.enabled || !emailSettings.publicKey || !emailSettings.serviceId) {
+        return;
+      }
+
+      const commonParams = {
+        booking_id: booking.id,
+        client_name: booking.clientName,
+        client_email: booking.clientEmail,
+        client_phone: booking.clientPhone,
+        phone: booking.clientPhone,
+        client_instagram: booking.clientInstagram || "None",
+        service_name: booking.serviceName,
+        addons: booking.addons && booking.addons.length > 0 ? booking.addons.join(", ") : "None",
+        booking_date: formatReadableDate(booking.date),
+        booking_time: booking.time,
+        delivery_mode: booking.deliveryMode,
+        total_amount: formatNaira(booking.finalTotal),
+        amount_paid: formatNaira(booking.amountPaidOnline || booking.depositPaid || 0),
+        balance_due: formatNaira(booking.dueAtSalon || 0),
+        payment_ref: booking.paymentReference || "N/A",
+        notes: booking.notes || "None",
+        status: booking.status || "Pending Verification"
+      };
+
+      // 1. Client receipt email
+      if (emailSettings.templateId && booking.clientEmail) {
         window.emailjs.send(
           emailSettings.serviceId,
           emailSettings.templateId,
           {
+            ...commonParams,
             to_name: booking.clientName,
             to_email: booking.clientEmail,
-            service_name: booking.serviceName,
-            booking_id: booking.id,
-            booking_date: booking.date,
-            booking_time: booking.time,
-            amount_paid: booking.amountPaidOnline,
-            phone: booking.clientPhone
+            reply_to: emailSettings.ownerEmail || SALON_INFO.email
           },
           emailSettings.publicKey
-        );
+        ).catch((err) => console.warn("Client email send failed:", err));
       }
-    } catch (e) {}
+
+      // 2. Owner new booking alert email
+      const ownerRecipient = (emailSettings.ownerEmail || "").trim();
+      const ownerTemplate = (emailSettings.ownerTemplateId || emailSettings.templateId || "").trim();
+      if (ownerRecipient && ownerTemplate) {
+        window.emailjs.send(
+          emailSettings.serviceId,
+          ownerTemplate,
+          {
+            ...commonParams,
+            to_name: "The Damian Label Studio",
+            to_email: ownerRecipient,
+            reply_to: booking.clientEmail || ownerRecipient,
+            subject: `New Booking #${booking.id} — ${booking.clientName}`
+          },
+          emailSettings.publicKey
+        ).catch((err) => console.warn("Owner email alert failed:", err));
+      }
+    } catch (e) {
+      console.warn("Email dispatch error:", e);
+    }
+  };
+
+  const handleSendTestEmailAlert = () => {
+    if (!window.emailjs) {
+      showToast("EmailJS library not loaded yet. Please refresh and try again.", "warning");
+      return;
+    }
+    if (!emailSettings.serviceId || !emailSettings.publicKey || !(emailSettings.ownerTemplateId || emailSettings.templateId) || !emailSettings.ownerEmail) {
+      showToast("Enter your Owner Email, Service ID, Template ID, and Public Key first.", "warning");
+      return;
+    }
+    setIsSendingTestEmail(true);
+    const tpl = (emailSettings.ownerTemplateId || emailSettings.templateId).trim();
+    window.emailjs.send(
+      emailSettings.serviceId.trim(),
+      tpl,
+      {
+        to_name: "The Damian Label Studio",
+        to_email: emailSettings.ownerEmail.trim(),
+        reply_to: emailSettings.ownerEmail.trim(),
+        client_name: "Test Client",
+        client_email: emailSettings.ownerEmail.trim(),
+        client_phone: "+234 810 002 4096",
+        phone: "+234 810 002 4096",
+        client_instagram: "@the_damian_label",
+        service_name: "Test Booking Notification",
+        addons: "None",
+        booking_id: "TDL-TEST",
+        booking_date: formatReadableDate(new Date().toISOString().slice(0, 10)),
+        booking_time: "12:00 PM",
+        delivery_mode: "In-Studio Session",
+        total_amount: formatNaira(15000),
+        amount_paid: formatNaira(5000),
+        balance_due: formatNaira(10000),
+        payment_ref: "TEST-REF",
+        notes: "This is a test booking notification from your Owner Portal.",
+        status: "Test Alert"
+      },
+      emailSettings.publicKey.trim()
+    ).then(() => {
+      setIsSendingTestEmail(false);
+      showToast(`Test booking alert sent to ${emailSettings.ownerEmail}!`, "success");
+    }).catch((err) => {
+      setIsSendingTestEmail(false);
+      console.warn("Test email error:", err);
+      showToast("Could not send test email. Double-check your EmailJS keys and template.", "warning");
+    });
+  };
+
+  // Custom Order Multi-Photo Handlers (Nails & Wigs, up to 6 photos)
+  const handleAddInspoFiles = (fileList) => {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+
+    const valid = incoming.filter((file) => {
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("Skipped non-image file. Please upload JPG, PNG, WEBP, or HEIC.", "warning");
+        return false;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast(`"${file.name}" is over 15 MB. Please choose a smaller image.`, "warning");
+        return false;
+      }
+      return true;
+    });
+
+    if (!valid.length) return;
+
+    setNailInspoPhotos((prev) => {
+      const remaining = Math.max(0, 6 - prev.length);
+      if (remaining === 0) {
+        showToast("Maximum of 6 photos reached. Remove one to add another.", "warning");
+        return prev;
+      }
+      const slice = valid.slice(0, remaining);
+      const added = slice.map((file, i) => {
+        const idx = prev.length + i;
+        const defaultLabel = inspoType === "wig"
+          ? (idx === 0 ? "Current Wig State" : idx === 1 ? "Desired Style" : idx === 2 ? "Lace / Hairline" : "Extra Reference")
+          : (idx === 0 ? "Nail Reference" : "Extra Reference");
+        return {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          url: URL.createObjectURL(file),
+          label: defaultLabel,
+          isGallery: false,
+          title: file.name
+        };
+      });
+      if (valid.length > remaining) {
+        showToast(`Added ${added.length} photo(s) (6 max allowed).`, "info");
+      } else {
+        showToast(`Added ${added.length} photo${added.length > 1 ? "s" : ""}!`, "success");
+      }
+      return [...prev, ...added];
+    });
+    if (nailInspoInputRef.current) nailInspoInputRef.current.value = "";
+  };
+
+  const handleRemoveInspoPhoto = (id) => {
+    setNailInspoPhotos((prev) => {
+      const target = prev.find((p) => p.id === id);
+      if (target && !target.isGallery && target.url && target.url.startsWith("blob:")) {
+        try { URL.revokeObjectURL(target.url); } catch (e) {}
+      }
+      return prev.filter((p) => p.id !== id);
+    });
+  };
+
+  const handleUpdateInspoPhotoLabel = (id, label) => {
+    setNailInspoPhotos((prev) => prev.map((p) => (p.id === id ? { ...p, label } : p)));
+  };
+
+  const handleClearNailInspo = () => {
+    nailInspoPhotos.forEach((p) => {
+      if (!p.isGallery && p.url && p.url.startsWith("blob:")) {
+        try { URL.revokeObjectURL(p.url); } catch (e) {}
+      }
+    });
+    setNailInspoPhotos([]);
+    if (nailInspoInputRef.current) nailInspoInputRef.current.value = "";
+  };
+
+  const handleUseGalleryLook = (item) => {
+    if (!item) return;
+    const catLower = (item.category || "").toLowerCase();
+    const isWig = catLower.includes("wig") || catLower.includes("hair") || catLower.includes("revamp");
+    setInspoType(isWig ? "wig" : "nails");
+
+    setNailInspoPhotos((prev) => {
+      // Avoid adding duplicate gallery photo
+      if (prev.some((p) => p.url === item.image)) return prev;
+      const capped = prev.length >= 6 ? prev.slice(0, 5) : prev;
+      return [
+        {
+          id: `gallery-${Date.now()}`,
+          file: null,
+          url: item.image,
+          label: isWig ? "Desired Style" : "Nail Reference",
+          isGallery: true,
+          title: `${item.title} (${item.category})`
+        },
+        ...capped
+      ];
+    });
+
+    const titleLower = (item.title || "").toLowerCase();
+    let detectedShape = nailInspoForm.shape;
+    if (!isWig) {
+      if (titleLower.includes("stiletto")) detectedShape = "Stiletto";
+      else if (titleLower.includes("coffin")) detectedShape = "Coffin";
+      else if (titleLower.includes("square")) detectedShape = "Square";
+      else if (titleLower.includes("almond")) detectedShape = "Almond";
+    }
+
+    setNailInspoForm((prev) => ({
+      ...prev,
+      shape: detectedShape,
+      notes: `Inspired by "${item.title}" (${item.category}) from your gallery. Custom changes I'd like: `
+    }));
+
+    setLightboxIndex(null);
+    showToast(`Added "${item.title}" to your custom order! Add more photos if you like.`, "success");
+    setTimeout(() => {
+      const target = nailInspoSectionRef.current || document.getElementById("nail-inspo");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  };
+
+  const buildNailInspoCaption = () => {
+    const isWig = inspoType === "wig";
+    const uploadedFilesCount = nailInspoPhotos.filter((p) => Boolean(p.file)).length;
+    const photoSummary = nailInspoPhotos.length > 0
+      ? nailInspoPhotos.map((p, i) => `${i + 1}. ${p.label}${p.isGallery ? ` — Gallery: ${p.title}` : ""}`).join("\n")
+      : null;
+
+    const lines = [
+      isWig ? "CUSTOM WIG ORDER REQUEST — THE DAMIAN LABEL" : "CUSTOM NAIL ORDER REQUEST — THE DAMIAN LABEL",
+      nailInspoForm.name ? `Name: ${nailInspoForm.name}` : null,
+      nailInspoForm.phone ? `Phone: ${nailInspoForm.phone}` : null,
+      isWig
+        ? `Service Needed: ${nailInspoForm.wigService}`
+        : `Preferred Shape: ${nailInspoForm.shape}`,
+      isWig
+        ? (nailInspoForm.wigLength ? `Wig Length / Lace: ${nailInspoForm.wigLength}` : null)
+        : `Preferred Length: ${nailInspoForm.length}`,
+      nailInspoForm.preferredDate ? `Preferred Date: ${formatReadableDate(nailInspoForm.preferredDate)}` : null,
+      nailInspoForm.notes ? `Customization / Notes: ${nailInspoForm.notes}` : null,
+      photoSummary ? `\nPhotos (${nailInspoPhotos.length}):\n${photoSummary}` : null,
+      uploadedFilesCount > 0
+        ? `\n(${uploadedFilesCount} photo${uploadedFilesCount > 1 ? "s" : ""} attached / ready to send for quote & booking.)`
+        : "\nPlease confirm pricing and availability for this customized look."
+    ].filter(Boolean);
+    return lines.join("\n");
+  };
+
+  const uploadedInspoFiles = nailInspoPhotos.map((p) => p.file).filter(Boolean);
+
+  const canShareInspoFile = (() => {
+    try {
+      return Boolean(
+        uploadedInspoFiles.length > 0 &&
+        typeof navigator !== "undefined" &&
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: uploadedInspoFiles })
+      );
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  const handleShareNailInspoPhoto = async () => {
+    if (!uploadedInspoFiles.length) {
+      showToast("Upload at least one photo first.", "warning");
+      return;
+    }
+    const caption = buildNailInspoCaption();
+    try {
+      await navigator.share({
+        title: inspoType === "wig" ? "Custom Wig Order — The Damian Label" : "Custom Nail Order — The Damian Label",
+        text: caption,
+        files: uploadedInspoFiles
+      });
+      showToast("Shared! Choose WhatsApp to send your photos straight to the studio.", "success");
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        window.open(`https://wa.me/2348100024096?text=${encodeURIComponent(caption)}`, "_blank");
+      }
+    }
+  };
+
+  const handleSendNailInspoWhatsApp = () => {
+    const caption = buildNailInspoCaption();
+    const url = `https://wa.me/2348100024096?text=${encodeURIComponent(caption)}`;
+    window.open(url, "_blank");
+    if (uploadedInspoFiles.length > 0) {
+      showToast(`WhatsApp opened — tap the attach icon to send your ${uploadedInspoFiles.length} uploaded photo${uploadedInspoFiles.length > 1 ? "s" : ""}.`, "info");
+    }
   };
 
   const showToast = (message, type = "info") => {
@@ -643,12 +1122,12 @@ function App() {
     if (isPlayingMusic) {
       audio.pause();
       setIsPlayingMusic(false);
-      showToast("Music paused ⏸️", "info");
+      showToast("Music paused", "info");
     } else {
       audio.volume = musicVolume;
       audio.play().then(() => {
         setIsPlayingMusic(true);
-        showToast("Playing Studio Slay Music! 🎵✨", "success");
+        showToast("Playing Studio Slay Music!", "success");
       }).catch(e => {
         console.warn("Audio play blocked:", e);
       });
@@ -680,13 +1159,13 @@ function App() {
           setIsPlayingMusic(true);
         }).catch(() => {});
       }
-      showToast(`Loaded song: ${title}! 🎶✨`, "success");
+      showToast(`Loaded song: ${title}!`, "success");
     }
   };
 
   const handleResetToDefaultMusic = () => {
     setMusicTrack("studio-music.mp3");
-    setMusicTrackTitle("Jorja Smith - The One (Instrumental) ✨");
+    setMusicTrackTitle("Jorja Smith - The One (Instrumental)");
     try {
       localStorage.removeItem("tdl_music_track");
       localStorage.removeItem("tdl_music_title");
@@ -698,7 +1177,7 @@ function App() {
         setIsPlayingMusic(true);
       }).catch(() => {});
     }
-    showToast("Reset to Jorja Smith - The One (Instrumental)! 💖", "success");
+    showToast("Reset to Jorja Smith - The One (Instrumental)!", "success");
   };
 
   // ==========================================
@@ -761,44 +1240,10 @@ function App() {
     window.addEventListener("touchstart", handleFirstGesture, { once: true, passive: true });
     window.addEventListener("scroll", handleFirstGesture, { once: true, passive: true });
 
-    // 3. Interactive Sparkle Cursor Trail
-    let lastSparkleTime = 0;
-    const spawnSparkle = (x, y) => {
-      const now = Date.now();
-      if (now - lastSparkleTime < 50) return;
-      lastSparkleTime = now;
-
-      const icons = ["✨", "💖", "💅", "🌸", "⭐", "💋", "👑"];
-      const icon = icons[Math.floor(Math.random() * icons.length)];
-      const el = document.createElement("span");
-      el.className = "sparkle-particle";
-      el.innerText = icon;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.style.fontSize = `${Math.floor(Math.random() * 10 + 14)}px`;
-      document.body.appendChild(el);
-
-      setTimeout(() => {
-        el.remove();
-      }, 850);
-    };
-
-    const handleMouseMove = (e) => spawnSparkle(e.clientX, e.clientY);
-    const handleTouchMove = (e) => {
-      if (e.touches && e.touches[0]) {
-        spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-
     return () => {
       window.removeEventListener("click", handleFirstGesture);
       window.removeEventListener("touchstart", handleFirstGesture);
       window.removeEventListener("scroll", handleFirstGesture);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("touchmove", handleTouchMove);
     };
   }, []);
 
@@ -846,7 +1291,7 @@ function App() {
   const handleSpinWheel = () => {
     if (isSpinning) return;
     if (spinCount >= 2) {
-      showToast("You've used your 2 spins for today! Come back tomorrow or book your slay now! 💖", "warning");
+      showToast("You've used your 2 spins for today. Come back tomorrow or book an appointment.", "warning");
       return;
     }
 
@@ -879,7 +1324,7 @@ function App() {
     if (prizeIndex === 7 || WHEEL_PRIZES[prizeIndex]?.id === "jackpot15") {
       const isUltraLuckyJackpot = Math.random() < 0.02; // 2% chance on top of low base weight
       if (!isUltraLuckyJackpot) {
-        // Teasingly land on the neighboring suspense slice "Almost! 💅" (index 4)
+        // Teasingly land on the neighboring suspense slice "Almost!" (index 4)
         prizeIndex = 4;
       }
     }
@@ -909,11 +1354,11 @@ function App() {
       if (prize.isDiscount) {
         playCuteGirlySound();
         triggerConfetti();
-        showToast(`🎉 JACKPOT WINNER: ${prize.label}! ${prize.desc} ✨`, "success");
+        showToast(`JACKPOT WINNER: ${prize.label}! ${prize.desc}`, "success");
       } else {
         playCuteBubblePop();
         if (nextCount >= 2) {
-          showToast(`${prize.label} — 2 of 2 spins used! Come back tomorrow or book your slay! 💅`, "info");
+          showToast(`${prize.label} — 2 of 2 spins used today. Come back tomorrow or book an appointment.`, "info");
         } else {
           showToast(`${prize.label} — ${prize.desc} (1 spin remaining!)`, "info");
         }
@@ -928,7 +1373,7 @@ function App() {
       setPromoInput(code);
       if (PROMO_CODES[code]) {
         setAppliedPromo(PROMO_CODES[code]);
-        showToast(`Applied ${wonWheelPrize.label} to your checkout! 💖`, "success");
+        showToast(`Applied ${wonWheelPrize.label} to your checkout!`, "success");
       }
     }
     setIsSpinWheelOpen(false);
@@ -945,7 +1390,7 @@ function App() {
         playCuteGirlySound();
         if (isOwnerAuthenticated) {
           setIsAdminOpen(true);
-          showToast("Owner Portal Opened 👑", "info");
+          showToast("Owner Portal Opened", "info");
         } else {
           setOwnerPinInput("");
           setOwnerPinError("");
@@ -971,9 +1416,9 @@ function App() {
       setOwnerPinInput("");
       setOwnerPinError("");
       playCuteGirlySound();
-      showToast("Access Granted! Welcome to Salon Manager 👑", "success");
+      showToast("Access Granted! Welcome to Salon Manager", "success");
     } else {
-      setOwnerPinError("Incorrect Security PIN. Access Denied 🔒");
+      setOwnerPinError("Incorrect Security PIN. Access Denied");
       playCuteBubblePop();
     }
   };
@@ -984,7 +1429,7 @@ function App() {
     } catch(err) {}
     setIsOwnerAuthenticated(false);
     setIsAdminOpen(false);
-    showToast("Owner session locked safely 🔒", "info");
+    showToast("Owner session locked safely", "info");
   };
 
   const handleChangeOwnerPin = () => {
@@ -998,22 +1443,50 @@ function App() {
       localStorage.setItem("tdl_owner_pin", pin);
     } catch(e) {}
     setNewPinInput("");
-    showToast("Master Owner PIN updated successfully! 🔒", "success");
+    showToast("Master Owner PIN updated successfully!", "success");
   };
 
-  // URL Hash / Query String for Owner Portal access
+  // URL Hash / Query String & Keyboard Shortcut (Ctrl+Shift+O / Cmd+Shift+O) for private Owner Portal access
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window === "undefined") return;
+
+    const openOwnerPortal = () => {
+      if (sessionStorage.getItem("tdl_owner_session") === "authed") {
+        setIsAdminOpen(true);
+      } else {
+        setOwnerPinInput("");
+        setOwnerPinError("");
+        setIsOwnerPinModalOpen(true);
+      }
+    };
+
+    const checkUrlTrigger = () => {
       const hash = window.location.hash.toLowerCase();
       const search = window.location.search.toLowerCase();
-      if (hash === "#owner" || hash === "#admin" || search.includes("owner=true") || search.includes("admin=true")) {
-        if (sessionStorage.getItem("tdl_owner_session") === "authed") {
-          setIsAdminOpen(true);
-        } else {
-          setIsOwnerPinModalOpen(true);
-        }
+      if (
+        hash === "#owner" ||
+        hash === "#admin" ||
+        search.includes("owner") ||
+        search.includes("admin")
+      ) {
+        openOwnerPortal();
       }
-    }
+    };
+
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") {
+        e.preventDefault();
+        openOwnerPortal();
+      }
+    };
+
+    checkUrlTrigger();
+    window.addEventListener("hashchange", checkUrlTrigger);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("hashchange", checkUrlTrigger);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -1046,7 +1519,7 @@ function App() {
   const updateAvailability = (newAvail) => {
     setAvailability(newAvail);
     localStorage.setItem("tdl_availability", JSON.stringify(newAvail));
-    showToast("Studio availability updated! 📅", "success");
+    showToast("Studio availability updated!", "success");
   };
 
   const toggleWorkingDay = (dayIndex) => {
@@ -1101,7 +1574,7 @@ function App() {
     });
     persistBookings(updated);
     playNotificationChime();
-    showToast(`Payment verified for #${bookingId}! Schedule confirmed! 💖`, "success");
+    showToast(`Payment verified for #${bookingId}! Schedule confirmed!`, "success");
     if (confirmedBooking && confirmedBooking.id === bookingId) {
       setConfirmedBooking(prev => ({
         ...prev,
@@ -1154,7 +1627,7 @@ function App() {
 
   const totals = useMemo(() => {
     const servicePrice = selectedService ? selectedService.price : 0;
-    const addonsPrice = selectedAddons.reduce((sum, a) => sum + a.price, 0);
+    const addonsPrice = selectedAddons.reduce((sum, a) => sum + (a.price * (a.qty || 1)), 0);
     const subtotal = servicePrice + addonsPrice;
 
     let discount = 0;
@@ -1179,26 +1652,36 @@ function App() {
     setSelectedAddons([]);
     setStep(1);
     bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" });
-    showToast(`Selected "${service.name}" ✨`, "success");
+    showToast(`Selected "${service.name}"`, "success");
   };
 
   const handleToggleAddon = (addon) => {
     if (selectedAddons.some(a => a.id === addon.id)) {
       setSelectedAddons(selectedAddons.filter(a => a.id !== addon.id));
     } else {
-      setSelectedAddons([...selectedAddons, addon]);
+      setSelectedAddons([...selectedAddons, { ...addon, qty: 1 }]);
     }
+  };
+
+  const handleSetAddonQty = (addon, nextQty) => {
+    const qty = Math.max(0, Math.min(10, Number(nextQty) || 0));
+    setSelectedAddons((prev) => {
+      if (qty === 0) return prev.filter((a) => a.id !== addon.id);
+      const exists = prev.some((a) => a.id === addon.id);
+      if (exists) return prev.map((a) => (a.id === addon.id ? { ...a, qty } : a));
+      return [...prev, { ...addon, qty }];
+    });
   };
 
   const handleApplyPromo = () => {
     const code = promoInput.trim().toUpperCase();
     if (!code) {
-      showToast("Enter a promo code, babe!", "info");
+      showToast("Please enter a promo code.", "info");
       return;
     }
     if (PROMO_CODES[code]) {
       setAppliedPromo(PROMO_CODES[code]);
-      showToast(`Promo Applied! ${PROMO_CODES[code].name} 🎉`, "success");
+      showToast(`Promo Applied! ${PROMO_CODES[code].name}`, "success");
     } else {
       showToast("Invalid promo code. Spin the Lucky Wheel to win one!", "warning");
     }
@@ -1208,7 +1691,7 @@ function App() {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedAccount(true);
-      showToast(`Copied ${text} to clipboard! 📋`, "success");
+      showToast(`Copied ${text} to clipboard!`, "success");
       setTimeout(() => setCopiedAccount(false), 2500);
     }
   };
@@ -1245,7 +1728,10 @@ function App() {
       deliveryMode: clientInfo.deliveryMode,
       serviceName: selectedService.name,
       servicePrice: selectedService.price,
-      addons: selectedAddons.map(a => a.name),
+      addons: selectedAddons.map(a => {
+        const qty = a.qty || 1;
+        return `${a.name} × ${qty} (${formatNaira(a.price * qty)})`;
+      }),
       addonsTotal: totals.addonsPrice,
       discountTotal: totals.discount,
       finalTotal: totals.finalTotal,
@@ -1342,7 +1828,7 @@ function App() {
     // 4. Dispatch Email
     tryDispatchEmailReceipt(completedBooking);
 
-    showToast(`Order #${completedBooking.id} submitted! Awaiting studio credit alert verification ⏳`, "info");
+    showToast(`Order #${completedBooking.id} submitted! Awaiting studio credit alert verification`, "info");
 
     // Reset Form
     setClientInfo({ name: "", email: "", phone: "", instagram: "", deliveryMode: "Drop-off at Studio (Ago Palace Way)", notes: "" });
@@ -1389,33 +1875,7 @@ function App() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast("Downloaded .ICS Calendar file! 🗓️", "success");
-  };
-
-  const handleQuizAnswer = (qKey, val) => {
-    const updated = { ...quizState, [qKey]: val };
-    setQuizState(updated);
-    if (updated.wigCondition && updated.styleGoal && updated.nailGoal) {
-      if (updated.wigCondition === "balding") {
-        setQuizResult({
-          serviceId: "ventilation-closure",
-          title: "Hair Ventilation & Lace Reconstruction",
-          description: "Don't throw that expensive wig away! Our ventilation technique restores your balding closure/frontal to brand-new density."
-        });
-      } else if (updated.styleGoal === "glueless") {
-        setQuizResult({
-          serviceId: "wigging-glueless",
-          title: "Glueless Ready-to-Wear Customization",
-          description: "Zero mess, zero glue! Bleached knots, snatched hairline, and an adjustable band for effortless 2-second installs."
-        });
-      } else {
-        setQuizResult({
-          serviceId: "combo-tdl-glowup",
-          title: "👑 The TDL Ultimate Glow-Up Bundle",
-          description: "Our signature package: Deluxe Wig Revamping with bouncy pin curls plus a sculpted acrylic full set!"
-        });
-      }
-    }
+    showToast("Downloaded .ICS Calendar file!", "success");
   };
 
   const displayedServices = useMemo(() => {
@@ -1468,26 +1928,24 @@ function App() {
       {/* UNIFIED STICKY HEADER - FULLY VISIBLE & PINNED ON SCROLL */}
       <div className="sticky top-0 z-50 w-full bg-white shadow-md transition-all">
         {/* 1. TOP ANNOUNCEMENT TICKER - INFINITE MARQUEE SCROLL */}
-        <aside className="gradient-babe text-white py-1.5 text-[11px] sm:text-xs font-bold tracking-wide shadow-xs overflow-hidden">
+        <aside className="bg-zinc-950 text-stone-200 py-2 text-[11px] font-medium tracking-wider overflow-hidden">
           <div className="ticker-wrapper">
             <div className="ticker-track">
               {/* Duplicated for seamless loop */}
               {[0,1].map(i => (
                 <span key={i} className="ticker-segment">
-                  <span className="ticker-item">✨ THE DAMIAN LABEL — Ago Palace Way, Lagos, Nigeria</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">Luxury Wig Revamping &amp; Wigging 👑</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">Frontal Ventilation &amp; Glueless Wigs 💅</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">Acrylic Nails &amp; Nail Art 💅</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">🎡 Spin the Lucky Wheel to win secret studio discounts! ✨</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">📞 Call / WhatsApp: 0810-002-4096</span>
-                  <span className="ticker-sep">💖</span>
-                  <span className="ticker-item">Book your slay today — Studio open Mon–Sat 🌸</span>
-                  <span className="ticker-sep">💖</span>
+                  <span className="ticker-item">THE DAMIAN LABEL — Ago Palace Way, Lagos</span>
+                  <span className="ticker-sep text-rose-400">·</span>
+                  <span className="ticker-item">Wig Revamping &amp; Custom Wigging</span>
+                  <span className="ticker-sep text-rose-400">·</span>
+                  <span className="ticker-item">Lace Customization &amp; Glueless Units</span>
+                  <span className="ticker-sep text-rose-400">·</span>
+                  <span className="ticker-item">Acrylic, Gel-X &amp; Nail Art</span>
+                  <span className="ticker-sep text-rose-400">·</span>
+                  <span className="ticker-item">Open Mon – Sat, 9:00 AM – 6:30 PM</span>
+                  <span className="ticker-sep text-rose-400">·</span>
+                  <span className="ticker-item">Call / WhatsApp: +234 810 002 4096</span>
+                  <span className="ticker-sep text-rose-400">·</span>
                 </span>
               ))}
             </div>
@@ -1504,7 +1962,7 @@ function App() {
               onClick={(e) => { e.preventDefault(); handleLogoClick(); }}
               className="flex items-center gap-2 flex-shrink-0 group cursor-pointer"
               title="The Damian Label — Ago Palace Way, Lagos">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-md group-hover:rotate-6 transition-transform flex-shrink-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl gradient-babe flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-sm flex-shrink-0">
                 TDL
               </div>
               <div className="flex items-center gap-1.5">
@@ -1520,10 +1978,11 @@ function App() {
             {/* Desktop Nav Links - Clean & Centered */}
             <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 text-xs sm:text-sm font-semibold text-zinc-700 whitespace-nowrap flex-shrink min-w-0">
               <a href="#services" className="hover:text-rose-600 transition">Services &amp; Pricing</a>
-              <a href="#transformations" className="hover:text-rose-600 transition">Before &amp; After ✨</a>
+              <a href="#transformations" className="hover:text-rose-600 transition">Before &amp; After</a>
               <a href="#booking" className="hover:text-rose-600 transition">Book Online</a>
+              <a href="#nail-inspo" className="hover:text-rose-600 transition">Nail Inspo</a>
               <a href="#flier-section" className="hover:text-rose-600 transition">Our Flier</a>
-              <a href="#quiz" className="hover:text-rose-600 transition">Style Quiz</a>
+              <a href="#faq" className="hover:text-rose-600 transition">FAQ &amp; Care</a>
               <a href="#reviews" className="hover:text-rose-600 transition">Reviews</a>
             </nav>
 
@@ -1554,37 +2013,25 @@ function App() {
                 href="https://wa.me/2348100024096" 
                 target="_blank" 
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#25D366] hover:bg-[#20ba5a] hover:scale-110 active:scale-95 text-white shadow-xs transition flex items-center justify-center flex-shrink-0"
-                title="Chat on WhatsApp (0810-002-4096)">
+                title="Chat on WhatsApp (+234 810 002 4096)">
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
               </a>
 
-              {/* Cute Girly Chime Button */}
-              <button 
-                type="button"
-                onClick={() => { playCuteGirlySound(); showToast("Playing cute girly fairy chime! 💖✨", "success"); }} 
-                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 hover:scale-110 active:scale-95 transition border border-pink-300 flex items-center justify-center text-xs sm:text-sm flex-shrink-0 cursor-pointer shadow-xs animate-bounce" 
-                title="Play Cute Girly Chime ✨">
-                💖
-              </button>
-
-              {/* Studio Music Play/Pause Toggle */}
+              {/* Studio Ambient Music Play/Pause Toggle */}
               <button 
                 type="button"
                 onClick={toggleMusicPlay} 
                 style={{
                   background: isPlayingMusic 
-                    ? 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)' 
+                    ? '#18181b' 
                     : '#ffffff',
-                  border: isPlayingMusic ? '1.5px solid #be123c' : '1px solid #fecdd3',
-                  boxShadow: isPlayingMusic ? '0 0 12px rgba(225, 29, 72, 0.45)' : 'none',
-                  color: isPlayingMusic ? '#ffffff' : '#e11d48'
+                  border: isPlayingMusic ? '1px solid #18181b' : '1px solid #e4e4e7',
+                  color: isPlayingMusic ? '#ffffff' : '#52525b'
                 }}
-                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full transition flex items-center justify-center text-xs sm:text-sm flex-shrink-0 cursor-pointer shadow-xs hover:scale-110 active:scale-95" 
-                title={isPlayingMusic ? "Studio Music Playing (Click to Pause ⏸️)" : "Play Studio Music 🎵"}>
-                <span>{isPlayingMusic ? "🎵" : "🔈"}</span>
-                {isPlayingMusic && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
-                )}
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full transition flex items-center justify-center flex-shrink-0 cursor-pointer hover:border-rose-300 hover:text-rose-600" 
+                title={isPlayingMusic ? "Ambient Music On (Click to Mute)" : "Play Ambient Music"}
+                aria-label={isPlayingMusic ? "Mute ambient music" : "Play ambient music"}>
+                {isPlayingMusic ? <VolumeOnIcon className="w-4 h-4" />:<VolumeOffIcon className="w-4 h-4" />}
               </button>
 
               {/* Book Appointment - Solid Hot Pink */}
@@ -1602,9 +2049,9 @@ function App() {
                   border: '1.5px solid rgba(255, 255, 255, 0.8)',
                   whiteSpace: 'nowrap'
                 }}
-                className="btn-book-slay-full inline-flex items-center justify-center gap-1.5 px-5 py-2 sm:py-2.5 rounded-full text-white text-xs sm:text-sm font-black whitespace-nowrap cursor-pointer shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all transform flex-shrink-0 ml-1">
-                <span style={{ color: '#ffffff', fontWeight: 900, textShadow: '0 1px 2px rgba(0, 0, 0, 0.35)' }}>
-                  Book Slay ✨
+                className="btn-book-slay-full inline-flex items-center justify-center px-5 py-2 sm:py-2.5 rounded-full text-white text-xs sm:text-sm whitespace-nowrap cursor-pointer flex-shrink-0 ml-1">
+                <span style={{ color: '#ffffff' }}>
+                  Book Now
                 </span>
               </button>
             </div>
@@ -1617,7 +2064,7 @@ function App() {
                 className="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center text-xl shadow-xs transition active:scale-95 cursor-pointer flex-shrink-0"
                 aria-label="Toggle mobile menu"
                 title="Open Studio Menu">
-                {isMobileMenuOpen ? "✕" : "☰"}
+                {isMobileMenuOpen ? "✕" : ""}
               </button>
             </div>
 
@@ -1642,7 +2089,7 @@ function App() {
                   border: '1.5px solid rgba(255, 255, 255, 0.8)'
                 }}
                 className="w-full py-3.5 rounded-full text-white font-black text-sm shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
-                <span>Book Appointment Slay ✨</span>
+                <span>Book Appointment</span>
               </button>
 
               {/* Navigation Links */}
@@ -1651,60 +2098,49 @@ function App() {
                   href="#services" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">💇‍♀️</span>
-                    <span>Services &amp; Pricing</span>
-                  </span>
+                  <span>Services &amp; Pricing</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
                 <a 
                   href="#transformations" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">✨</span>
-                    <span>Before &amp; After Studio</span>
-                  </span>
+                  <span>Before &amp; After Studio</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
                 <a 
                   href="#booking" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">📅</span>
-                    <span>Book Online</span>
-                  </span>
+                  <span>Book Online</span>
+                  <span className="text-zinc-400 text-xs">→</span>
+                </a>
+                <a 
+                  href="#nail-inspo" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
+                  <span>Send Nail Inspo</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
                 <a 
                   href="#flier-section" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">📜</span>
-                    <span>Official Studio Flier</span>
-                  </span>
+                  <span>Studio Showcase</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
                 <a 
-                  href="#quiz" 
+                  href="#faq" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">🎯</span>
-                    <span>Interactive Style Quiz</span>
-                  </span>
+                  <span>FAQ &amp; Aftercare</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
                 <a 
                   href="#reviews" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
-                  <span className="flex items-center gap-2.5">
-                    <span className="text-base">⭐</span>
-                    <span>Reviews &amp; Lagos Babes</span>
-                  </span>
+                  <span>Client Reviews</span>
                   <span className="text-zinc-400 text-xs">→</span>
                 </a>
               </div>
@@ -1735,19 +2171,13 @@ function App() {
               </div>
 
               {/* Mobile Audio Controls */}
-              <div className="pt-3 border-t border-rose-100 flex items-center justify-between text-xs text-zinc-700">
-                <button 
-                  type="button"
-                  onClick={() => { playCuteGirlySound(); showToast("Playing fairy chime! 💖✨", "success"); }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-pink-100 text-pink-700 font-bold active:scale-95 transition">
-                  <span>💖</span>
-                  <span>Play Fairy Chime</span>
-                </button>
+              <div className="pt-3 border-t border-rose-100 flex items-center justify-end text-xs text-zinc-700">
                 <button 
                   type="button"
                   onClick={toggleMusicPlay}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 active:scale-95 transition">
-                  <span>{isPlayingMusic ? "⏸️ Pause Music" : "🎵 Play Music"}</span>
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-50 text-zinc-800 font-semibold border border-zinc-200 active:scale-95 transition">
+                  {isPlayingMusic ? <VolumeOnIcon className="w-3.5 h-3.5 text-rose-600" />:<VolumeOffIcon className="w-3.5 h-3.5 text-zinc-500" />}
+                  <span>{isPlayingMusic ? "Mute Ambient Audio" : "Play Ambient Audio"}</span>
                 </button>
               </div>
             </div>
@@ -1756,114 +2186,70 @@ function App() {
       </div>
 
       {/* 3. HERO SECTION */}
-      <section className="relative pt-10 pb-20 overflow-hidden reveal-on-scroll">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="relative pt-14 pb-24 lg:pt-20 lg:pb-28 min-h-[calc(100vh-110px)] flex items-center overflow-hidden reveal-on-scroll">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             
-            <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rose-200 text-xs font-bold text-rose-600 shadow-sm">
-                <span>📍 Ago Palace Way, Lagos, Nigeria</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                <span>0810-002-4096</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-zinc-900 leading-[1.08] font-serif-lux">
-                Give Your Wigs &amp; Nails The <span className="gradient-pink-text">Luxury Slay</span> They Deserve.
+            <div className="lg:col-span-7 text-center lg:text-left space-y-7">
+              <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-black text-zinc-900 leading-[1.06] font-serif-lux tracking-tight">
+                Give Your Wigs &amp; Nails The <span className="italic font-normal text-rose-700">Care</span> They Deserve.
               </h1>
 
               <p className="text-base sm:text-lg text-zinc-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Welcome to <strong>THE DAMIAN LABEL</strong>. We specialize in bringing tired wigs back to life with deep steam revamping, flawless glueless customization, strand-by-strand hair ventilation, and crisp acrylic nail sets for our Lagos babes.
+                Welcome to <strong>The Damian Label</strong> on Ago Palace Way, Lagos. We bring tired wigs back to life with deep steam revamping, glueless lace customization, hair ventilation, and clean sculpted acrylic and Gel-X nail sets.
               </p>
 
-              {/* Service Badges */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-bold">
-                <span className="px-3 py-1 rounded-full bg-rose-100 text-rose-700">✨ Hair Revamping</span>
-                <span className="px-3 py-1 rounded-full bg-purple-100 text-purple-700">👑 Wigging</span>
-                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800">🪡 Hair Ventilation</span>
-                <span className="px-3 py-1 rounded-full bg-pink-100 text-pink-700">💅 Acrylics &amp; Gel Nails</span>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">✨ Glueless Wigs</span>
+              {/* Restrained Service Tags */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-medium">
+                <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700">Hair Revamping</span>
+                <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700">Wigging</span>
+                <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700">Hair Ventilation</span>
+                <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700">Acrylics &amp; Gel-X</span>
+                <span className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-zinc-700">Glueless Wigs</span>
               </div>
 
-              {/* Official Social Links in Hero */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs font-bold">
-                <a 
-                  href={SALON_INFO.instagramUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 text-pink-800 border border-pink-200 hover:scale-105 transition shadow-xs">
-                  <InstagramIcon className="w-3.5 h-3.5 fill-current text-pink-700" />
-                  <span>Instagram: <span className="underline font-black">@the_damian_label</span></span>
-                </a>
-                <a 
-                  href={SALON_INFO.tiktokUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 text-zinc-900 border border-zinc-300 hover:scale-105 transition shadow-xs">
-                  <TikTokIcon className="w-3.5 h-3.5 fill-current text-zinc-900" />
-                  <span>TikTok: <span className="underline font-black">@thedamianslabel</span></span>
-                </a>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-4">
                 <button 
                   type="button"
-                  onClick={() => { playCuteGirlySound(); triggerConfetti(); bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); }}
-                  style={{
-                    backgroundColor: '#e11d48',
-                    background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
-                    color: '#ffffff',
-                    boxShadow: '0 6px 25px rgba(225, 29, 72, 0.5)',
-                    border: '1.5px solid rgba(255, 255, 255, 0.7)'
-                  }}
-                  className="btn-book-slay-full w-full sm:w-auto px-8 py-4 rounded-full text-white text-base font-black shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1 flex items-center justify-center gap-2 cursor-pointer">
-                  <span style={{ color: '#ffffff', fontWeight: 900 }}>Book Appointment Online ✨</span>
+                  onClick={() => { playCuteGirlySound(); bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); }}
+                  className="btn-book-slay-full w-full sm:w-auto px-8 py-4 rounded-full text-white text-sm sm:text-base cursor-pointer">
+                  <span>Book Appointment</span>
                 </button>
                 <a 
-                  href="https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20want%20to%20book%20a%20wig%20revamp%20and%20nails%20appointment!" 
+                  href="https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20would%20like%20to%20book%20an%20appointment." 
                   target="_blank"
-                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-emerald-600 border border-emerald-300 text-base font-bold shadow-sm hover:bg-emerald-50 transition flex items-center justify-center gap-2">
-                  <span>💬 Chat on WhatsApp</span>
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-zinc-900 border border-stone-300 text-sm sm:text-base font-semibold hover:border-zinc-900 transition flex items-center justify-center gap-2">
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] fill-current" />
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
 
               <div className="pt-6 border-t border-rose-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-600">
                 <div className="flex items-center gap-2">
-                  <span className="text-amber-400 text-base">★★★★★</span>
-                  <span className="font-bold text-zinc-800">Top Rated in Ago Palace Way</span>
+                  <span className="text-amber-500 text-sm tracking-tight">★★★★★</span>
+                  <span className="font-semibold text-zinc-800">Top Rated in Ago Palace Way</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span>💌</span>
+                <div className="flex items-center gap-2">
+                  <span className="w-1 h-1 rounded-full bg-rose-400"></span>
                   <span className="font-semibold text-zinc-800">Instant Email Receipts</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span>📦</span>
+                <div className="flex items-center gap-2">
+                  <span className="w-1 h-1 rounded-full bg-rose-400"></span>
                   <span className="font-semibold text-zinc-800">Drop-off &amp; Dispatch Delivery</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Flyer & Visual Display */}
+            {/* Right Cutesy Pinterest Hair & Nail Inspo Collage */}
             <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md">
-                {/* Cute Floating Girly Badges */}
-                <div className="absolute -top-3 -right-2 z-10 glass-panel px-3.5 py-1.5 rounded-full shadow-lg border border-pink-200 flex items-center gap-1.5 animate-float-girly text-xs font-black text-rose-600">
-                  <span>💖</span>
-                  <span>Luxury Studio Slay ✨</span>
-                </div>
-                <div className="absolute -top-3 -left-2 z-10 glass-panel px-3 py-1.5 rounded-full shadow-lg border border-pink-200 flex items-center gap-1.5 animate-bounce text-xs font-black text-pink-700">
-                  <span>💅</span>
-                  <span>Lagos Studio</span>
-                </div>
-
-                <div className="rounded-[36px] overflow-hidden shadow-2xl border-4 border-white bg-white p-2">
-                  <img src="flier.jpg" alt="The Damian Label Official Flier" className="w-full h-auto rounded-[30px] object-cover" />
-                </div>
-                <div className="absolute -bottom-3 left-2 sm:-left-3 glass-panel p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-xl flex items-center gap-2.5 sm:gap-3 border border-white max-w-[90%]">
-                  <span className="text-xl sm:text-2xl flex-shrink-0">📍</span>
-                  <div>
-                    <p className="text-xs font-bold text-zinc-900 truncate">Ago Palace Way, Lagos</p>
-                    <p className="text-[11px] text-rose-500 font-semibold truncate">Call / WhatsApp: 0810-002-4096</p>
-                  </div>
+              <div className="relative mx-auto max-w-[500px] lg:max-w-[520px] rounded-[32px] bg-white/95 border border-rose-100 p-3 sm:p-3.5 shadow-[0_28px_70px_-18px_rgba(190,18,60,0.24)]">
+                <div className="rounded-[22px] overflow-hidden bg-[#faf3f1]">
+                  <img
+                    src="images/hero-inspo-collage.jpg?v=2"
+                    alt="The Damian Label — Cute Hair & Nail Inspiration Collage"
+                    className="w-full h-auto aspect-[3/4] object-cover block"
+                  />
                 </div>
               </div>
             </div>
@@ -1872,93 +2258,263 @@ function App() {
         </div>
       </section>
 
-      {/* 4. SERVICES & PRICING MENU (NAIRA) */}
-      <section id="services" className="py-20 bg-white border-t border-rose-100 reveal-on-scroll">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold text-rose-500 uppercase tracking-widest block mb-1">Our Official Price List</span>
-            <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Wig Revamping, Wigging & Nails</h2>
-            <p className="text-sm text-zinc-600 mt-2">Transparent pricing in Nigerian Naira (₦). Book online or drop off your wigs at our Ago Palace Way studio.</p>
+      {/* 4. EDITORIAL CINEMA GALLERY REEL (FULL-VIEWPORT DEDICATED SHOWCASE) */}
+      <section id="services" className="min-h-[calc(100vh-80px)] flex flex-col justify-center py-8 sm:py-10 bg-gradient-to-b from-[#faf6f4] via-white to-[#faf6f4] border-t border-rose-100/80 reveal-on-scroll overflow-hidden">
+        {/* Editorial Header */}
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-7">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-stone-200/80 pb-4">
+            <div>
+              <p className="text-[10px] font-bold text-rose-600 uppercase tracking-[0.3em] mb-1">
+                The Damian Label · Studio Archive
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux leading-[1.04]">
+                Our Recent <span className="italic font-normal text-rose-600">Work</span>
+              </h2>
+            </div>
           </div>
+        </div>
 
-          {/* Category Tabs */}
-          <div className="flex items-center justify-center gap-2 sm:gap-3 mb-12 flex-wrap">
-            {[
-              { id: "all", label: "All Services" },
-              { id: "revamp", label: "✨ Hair Revamping & Styling" },
-              { id: "wigging", label: "👑 Wigging & Glueless" },
-              { id: "ventilation", label: "🪡 Hair Ventilation" },
-              { id: "nails", label: "💅 Nails (Acrylics & Gel)" },
-              { id: "combos", label: "💖 VIP Slay Bundles" }
-            ].map(tab => (
+        {/* Dual-Row Seamless Reel — Row 1: Hair & Wigs | Row 2: Nails */}
+        {(() => {
+          const allIndexed = STUDIO_WORK_SLIDES.map((slide, idx) => ({ slide, idx }));
+          const hairBase = allIndexed.filter((e) => e.slide.group === "hair");
+          const nailsBase = allIndexed.filter((e) => e.slide.group === "nails");
+          // Strictly alternate black & brown/honey wigs so similar wigs are never side-by-side
+          const hairHalf = [
+            hairBase[0], // black glueless pin curls
+            hairBase[1], // honey-brown pin curls
+            hairBase[5], // deep wave side-part curls
+            hairBase[2], // honey-highlighted bob
+            hairBase[3], // black melt band
+            hairBase[1], // honey-brown pin curls
+            hairBase[4], // black revamp after
+            hairBase[2], // honey-highlighted bob
+            hairBase[5], // deep wave side-part curls
+            hairBase[1], // honey-brown pin curls
+            hairBase[0], // black glueless pin curls
+            hairBase[2]  // honey-highlighted bob
+          ].filter(Boolean);
+          const nailsHalf = nailsBase;
+
+          const renderCard = (entry, keySuffix) => {
+            const isContain = entry.slide.fit === "contain";
+            return (
               <button
-                key={tab.id}
-                onClick={() => { playCuteBubblePop(); setActiveCategory(tab.id); }}
-                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-sm transition hover:scale-105 active:scale-95 ${
-                  activeCategory === tab.id ? 'gradient-babe text-white shadow-md' : 'bg-rose-50/70 text-zinc-700 hover:border-rose-300 border border-zinc-200'
-                }`}>
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayedServices.map(service => (
-              <div key={service.id} className="service-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between border border-rose-100 hover:border-rose-300">
-                <div className="relative h-56 overflow-hidden">
-                  <img src={service.image} alt={service.name} className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
-                  <div className="absolute top-3 left-3">
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${service.badgeType}`}>
-                      {service.badge}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-zinc-700 flex items-center gap-1 shadow-sm">
-                    <span>⏱️ {service.duration}</span>
+                key={`${entry.slide.image}-${keySuffix}`}
+                type="button"
+                onClick={() => setLightboxIndex(entry.idx)}
+                className="tdl-gallery-card group w-[195px] sm:w-[235px] lg:w-[255px] mx-2 sm:mx-2.5 text-left cursor-pointer focus:outline-none flex flex-col bg-white border border-stone-200/80">
+                {/* Clean Photo Area — zero text overlaid on image */}
+                <div className={`relative w-full h-[195px] sm:h-[245px] lg:h-[265px] overflow-hidden ${isContain ? "bg-[#f6f1ef]" : "bg-stone-100"}`}>
+                  <img
+                    src={entry.slide.image}
+                    alt={entry.slide.title}
+                    loading="lazy"
+                    className={`w-full h-full ${isContain ? "object-contain p-1.5" : "object-cover object-center"} block`}
+                  />
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-zinc-900 text-[9px] font-bold uppercase tracking-wider opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+                    View
                   </div>
                 </div>
+                {/* Dedicated Caption Band Below Image */}
+                <div className="px-3.5 py-2.5 bg-white border-t border-stone-100 flex-1 flex flex-col justify-center min-h-[3.5rem]">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-rose-600 block">
+                    {entry.slide.category}
+                  </span>
+                  <h3 className="text-xs sm:text-sm font-serif-lux font-semibold text-zinc-900 leading-snug mt-0.5 line-clamp-2">
+                    {entry.slide.title}
+                  </h3>
+                </div>
+              </button>
+            );
+          };
 
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-lg font-bold text-zinc-900 leading-snug">{service.name}</h3>
-                      <div className="text-right flex-shrink-0 ml-2">
-                        {service.originalPrice && (
-                          <span className="text-xs text-zinc-400 line-through block">{formatNaira(service.originalPrice)}</span>
-                        )}
-                        <span className="text-2xl font-black text-rose-600">{formatNaira(service.price)}</span>
-                      </div>
-                    </div>
-                    <p className="text-xs text-zinc-600 line-clamp-3 mb-4 leading-relaxed">{service.description}</p>
-                  </div>
-
-                  <div className="pt-4 border-t border-rose-100 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-rose-500 uppercase tracking-wider">Deposit: {formatNaira(SALON_INFO.depositAmount)}</span>
-                    <button 
-                      onClick={() => { playCuteBubblePop(); handleSelectService(service); }}
-                      className="px-5 py-2.5 rounded-full gradient-babe text-white text-xs font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 flex items-center gap-1.5 cursor-pointer">
-                      <span>Book This</span>
-                      <span>✨</span>
-                    </button>
+          return (
+            <div className="space-y-9 sm:space-y-12 w-full">
+              {/* Row 1 — Hair & Wigs (glides left) */}
+              <div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600">
+                    Hair &amp; Wigs
+                  </span>
+                </div>
+                <div className="tdl-reel-viewport w-full py-1.5">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#faf6f4] to-transparent z-10" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#faf6f4] to-transparent z-10" />
+                  <div className="tdl-reel-track tdl-reel-left">
+                    {hairHalf.map((entry, i) => renderCard(entry, `r1a-${i}`))}
+                    {hairHalf.map((entry, i) => renderCard(entry, `r1b-${i}`))}
                   </div>
                 </div>
               </div>
-            ))}
+
+              {/* Row 2 — Nails & Nail Art (glides right) */}
+              <div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600">
+                    Nails &amp; Nail Art
+                  </span>
+                </div>
+                <div className="tdl-reel-viewport w-full py-1.5">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#faf6f4] to-transparent z-10" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#faf6f4] to-transparent z-10" />
+                  <div className="tdl-reel-track tdl-reel-right">
+                    {nailsHalf.map((entry, i) => renderCard(entry, `r2a-${i}`))}
+                    {nailsHalf.map((entry, i) => renderCard(entry, `r2b-${i}`))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
+      {/* 4A. OFFICIAL PRICELIST SECTION (OWN DEDICATED SPACE BELOW GALLERY) */}
+      <section id="pricelist" className="py-20 bg-white border-t border-rose-100 reveal-on-scroll scroll-mt-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div>
+            <div className="text-center max-w-xl mx-auto mb-10">
+              <span className="text-[11px] font-bold text-rose-500 uppercase tracking-[0.22em] block mb-2">Transparent Pricing</span>
+              <h3 className="text-3xl sm:text-4xl font-black text-zinc-900 font-serif-lux">The Damian Label Pricelist</h3>
+              <p className="text-xs sm:text-sm text-zinc-500 mt-2">Enhance your natural beauty — all prices in Nigerian Naira (₦).</p>
+            </div>
+
+            <div className="rounded-[28px] border border-stone-200 bg-[#fcfaf9] shadow-lg p-6 sm:p-10 space-y-9">
+              {/* Hairstyling */}
+              <div>
+                <h4 className="text-xl sm:text-2xl font-serif-lux font-semibold text-[#8c6b54] mb-4 pb-2 border-b border-stone-200">
+                  Hairstyling
+                </h4>
+                <div className="space-y-3 text-sm">
+                  {[
+                    { name: "Revamping & Styling", price: "₦12,000" },
+                    { name: "Stretching", price: "from ₦6,000" },
+                    { name: "Tiwa wig", price: "₦15,000" },
+                    { name: "Filling", price: "from ₦6,000" },
+                    { name: "Wigging", price: "₦10,000" },
+                    { name: "Glueless", price: "₦10,000" }
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-baseline gap-2">
+                      <span className="font-medium text-zinc-800 whitespace-nowrap">{item.name}</span>
+                      <span className="flex-1 border-b border-dotted border-stone-300" />
+                      <span className="font-bold text-zinc-900 whitespace-nowrap font-mono text-[13px]">{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Nails Table */}
+              <div>
+                <h4 className="text-xl sm:text-2xl font-serif-lux font-semibold text-[#8c6b54] mb-4 pb-2 border-b border-stone-200">
+                  Nails
+                </h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead>
+                      <tr className="text-xs uppercase tracking-wider text-zinc-500 border-b border-stone-200">
+                        <th className="py-2.5 pr-4 font-bold">Length</th>
+                        <th className="py-2.5 px-4 font-bold text-center">Acrylic</th>
+                        <th className="py-2.5 pl-4 font-bold text-right">Gel-X</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-100">
+                      {[
+                        { length: "Short", acrylic: "₦8,000", gelx: "₦6,000" },
+                        { length: "Medium", acrylic: "₦11,000", gelx: "₦8,000" },
+                        { length: "Long", acrylic: "₦13,000", gelx: "₦11,000" },
+                        { length: "X-long", acrylic: "₦16,000", gelx: "₦12,000" }
+                      ].map((row) => (
+                        <tr key={row.length}>
+                          <td className="py-3 pr-4 font-medium text-zinc-800">{row.length}</td>
+                          <td className="py-3 px-4 text-center font-bold text-zinc-900 font-mono text-[13px]">{row.acrylic}</td>
+                          <td className="py-3 pl-4 text-right font-bold text-zinc-900 font-mono text-[13px]">{row.gelx}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Design per finger & Toe */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="text-lg sm:text-xl font-serif-lux font-semibold text-[#8c6b54] mb-3 pb-2 border-b border-stone-200">
+                    Design per finger
+                  </h4>
+                  <div className="space-y-2.5 text-sm">
+                    {[
+                      { name: "Chrome", price: "₦250" },
+                      { name: "Charm", price: "₦250" },
+                      { name: "3D flower", price: "₦250" },
+                      { name: "Blooming gel", price: "₦250" },
+                      { name: "French-tip", price: "₦200" }
+                    ].map((item) => (
+                      <div key={item.name} className="flex items-baseline gap-2">
+                        <span className="font-medium text-zinc-800">{item.name}</span>
+                        <span className="flex-1 border-b border-dotted border-stone-300" />
+                        <span className="font-bold text-zinc-900 font-mono text-[13px]">{item.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-lg sm:text-xl font-serif-lux font-semibold text-[#8c6b54] mb-3 pb-2 border-b border-stone-200">
+                    Toe
+                  </h4>
+                  <div className="space-y-2.5 text-sm">
+                    {[
+                      { name: "Big toe", price: "₦4,000" },
+                      { name: "Painting", price: "₦3,000" },
+                      { name: "Acrylic", price: "₦10,000" }
+                    ].map((item) => (
+                      <div key={item.name} className="flex items-baseline gap-2">
+                        <span className="font-medium text-zinc-800">{item.name}</span>
+                        <span className="flex-1 border-b border-dotted border-stone-300" />
+                        <span className="font-bold text-zinc-900 font-mono text-[13px]">{item.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Note & CTA */}
+              <div className="pt-5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs text-zinc-600 leading-relaxed max-w-lg">
+                  <strong className="text-zinc-900">N/B:</strong> Prices may vary depending on the length, volume and style you want on the hair. Same applies for nails.
+                </p>
+                <div className="flex items-center gap-2.5 flex-shrink-0">
+                  <a
+                    href="images/tdl-pricelist.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 rounded-full bg-white hover:bg-stone-100 text-zinc-800 border border-stone-300 text-xs font-semibold transition whitespace-nowrap">
+                    View Flyer
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" })}
+                    className="px-5 py-2.5 rounded-full gradient-babe text-white text-xs font-bold shadow-md hover:shadow-lg transition cursor-pointer whitespace-nowrap">
+                    Book Appointment
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
       </section>
 
-      {/* 4B. INTERACTIVE BEFORE & AFTER SLAY TRANSFORMATION STUDIO */}
+      {/* 4B. BEFORE & AFTER TRANSFORMATIONS */}
       <section id="transformations" className="py-20 bg-gradient-to-b from-white via-rose-50/40 to-white border-t border-rose-100 reveal-on-scroll">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-3 shadow-xs">
-              <span>✨ Real Lagos Transformations</span>
-            </div>
+            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">
+              Real Studio Results
+            </span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">
-              Interactive Slay Studio <span className="gradient-pink-text">Before &amp; After</span>
+              Before &amp; <span className="italic font-normal text-rose-700">After</span>
             </h2>
             <p className="text-sm text-zinc-600 mt-2">
               Swipe or tap to reveal the difference professional steam revamping, needle ventilation, and acrylic nail sculpting makes!
@@ -1989,16 +2545,16 @@ function App() {
                       : "bg-white/95 backdrop-blur-xs border-zinc-200 hover:border-rose-300 hover:bg-rose-50/40"
                   }`}>
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-lg sm:text-xl flex-shrink-0 transition-transform ${
-                      isSelected ? "bg-rose-600 text-white shadow-md scale-105" : "bg-rose-50 text-rose-600 group-hover:scale-105"
+                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-xs font-black font-serif-lux tracking-wider flex-shrink-0 transition-transform ${
+                      isSelected ? "bg-rose-600 text-white shadow-md scale-105" : "bg-rose-50 text-rose-700 group-hover:scale-105"
                     }`}>
-                      {idx === 0 ? "💆‍♀️" : idx === 1 ? "🪡" : "💅"}
+                      {`0${idx + 1}`}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h4 className="text-xs sm:text-sm font-black text-zinc-900 truncate">{item.title}</h4>
                         {isSelected && (
-                          <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse flex-shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-rose-600 flex-shrink-0" />
                         )}
                       </div>
                       <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-0.5 truncate">{item.tag}</p>
@@ -2010,7 +2566,7 @@ function App() {
                         ? "bg-rose-600 text-white shadow-xs" 
                         : "bg-zinc-100 text-zinc-500 group-hover:bg-rose-100 group-hover:text-rose-700"
                     }`}>
-                      {isSelected ? "✨ Viewing" : "Select"}
+                      {isSelected ?" Viewing" : "Select"}
                     </span>
                   </div>
                 </button>
@@ -2026,7 +2582,7 @@ function App() {
             return (
               <div className="max-w-4xl mx-auto">
                 
-                {/* View Mode Switcher: [ ⚠️ Before Slay ] [ ✨ After Slay ] */}
+                {/* View Mode Switcher: [  Before Slay ] [  After Slay ] */}
                 <div className="flex items-center justify-center gap-2 p-1.5 bg-white/95 backdrop-blur-md rounded-full w-full max-w-xs mx-auto mb-6 shadow-sm border border-rose-200">
                   <button
                     type="button"
@@ -2036,8 +2592,7 @@ function App() {
                         ? "bg-rose-600 text-white shadow-md scale-102"
                         : "text-zinc-600 hover:text-zinc-900"
                     }`}>
-                    <span>⚠️</span>
-                    <span>Before Slay</span>
+                    <span>Before</span>
                   </button>
                   <button
                     type="button"
@@ -2047,8 +2602,7 @@ function App() {
                         ? "bg-emerald-600 text-white shadow-md scale-102"
                         : "text-zinc-600 hover:text-zinc-900"
                     }`}>
-                    <span>✨</span>
-                    <span>After Slay</span>
+                    <span>After</span>
                   </button>
                 </div>
 
@@ -2084,7 +2638,7 @@ function App() {
                   <img 
                     src={activeTrans.beforeImage} 
                     alt={`${activeTrans.title} - Before`} 
-                    className={`absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-all duration-500 ease-out ${
+                    className={`absolute inset-0 w-full h-full ${activeTrans.beforeImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
                       !isAfter 
                         ? "opacity-100 scale-100" 
                         : "opacity-0 scale-95 pointer-events-none"
@@ -2095,7 +2649,7 @@ function App() {
                   <img 
                     src={activeTrans.afterImage} 
                     alt={`${activeTrans.title} - After Slay`} 
-                    className={`absolute inset-0 w-full h-full object-cover object-top sm:object-center transition-all duration-500 ease-out ${
+                    className={`absolute inset-0 w-full h-full ${activeTrans.afterImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
                       isAfter 
                         ? "opacity-100 scale-100" 
                         : "opacity-0 scale-95 pointer-events-none"
@@ -2108,16 +2662,14 @@ function App() {
                   {/* Before Slay Badge - ONLY shown when BEFORE image is visible */}
                   {!isAfter && (
                     <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 px-4 py-2 rounded-full bg-rose-600/95 backdrop-blur-md text-white text-xs sm:text-sm font-black shadow-2xl flex items-center gap-2 animate-fadeIn border border-white/20">
-                      <span>⚠️</span>
-                      <span>BEFORE SLAY</span>
+                      <span>BEFORE</span>
                     </div>
                   )}
 
                   {/* After Slay Badge - ONLY shown when AFTER image is visible */}
                   {isAfter && (
                     <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 px-4 py-2 rounded-full bg-emerald-600/95 backdrop-blur-md text-white text-xs sm:text-sm font-black shadow-2xl flex items-center gap-2 animate-fadeIn border border-white/20">
-                      <span>✨</span>
-                      <span>AFTER TDL SLAY</span>
+                      <span>AFTER</span>
                     </div>
                   )}
 
@@ -2163,51 +2715,6 @@ function App() {
                     <span className="text-white/60 text-[10px] sm:text-xs ml-1 font-medium">· Swipe or Tap to flip</span>
                   </div>
                 </div>
-
-                {/* Details & Mobile-Responsive Book Button */}
-                <div className="mt-6 p-5 sm:p-7 rounded-[28px] bg-white/95 backdrop-blur-md border border-rose-100 shadow-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5">
-                  <div className="space-y-2 text-left">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-lg sm:text-2xl font-black text-zinc-900">{activeTrans.title}</h3>
-                      <span className="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">
-                        {activeTrans.tag}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed">
-                      {!isAfter ? (
-                        <span><strong className="text-rose-600">⚠️ Natural Problem:</strong> {activeTrans.beforeDesc}</span>
-                      ) : (
-                        <span><strong className="text-emerald-600">✨ TDL Result:</strong> {activeTrans.afterDesc}</span>
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-rose-100">
-                    <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center">
-                      <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Starting at</span>
-                      <span className="text-2xl sm:text-3xl font-black text-rose-600">{formatNaira(activeTrans.price)}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playCuteGirlySound();
-                        triggerConfetti();
-                        const matching = SERVICES.find(s => s.id === activeTrans.serviceId) || SERVICES[0];
-                        handleSelectService(matching);
-                        bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" });
-                        showToast(`Selected: ${activeTrans.title}! ✨`, "success");
-                      }}
-                      style={{
-                        backgroundColor: '#e11d48',
-                        background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
-                        color: '#ffffff'
-                      }}
-                      className="w-full sm:w-auto px-7 py-3.5 rounded-full text-white text-xs sm:text-sm font-black shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
-                      <span>Book This Transformation</span>
-                      <span>✨</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             );
           })()}
@@ -2215,93 +2722,492 @@ function App() {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE STYLE QUIZ */}
-      <section id="quiz" className="py-16 bg-gradient-to-b from-rose-50/70 to-pink-50/40 border-y border-rose-100 reveal-on-scroll">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="glass-panel p-8 sm:p-12 rounded-[36px] shadow-xl border border-white">
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <span className="text-xs font-black text-rose-500 uppercase tracking-widest block mb-1">Find Your Slay Match</span>
-              <h3 className="text-2xl sm:text-4xl font-black text-zinc-900 font-serif-lux">Wig & Nails Diagnostic Quiz</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 mt-2">Tell us what your wig needs and our Lagos team will recommend the exact service.</p>
+      {/* 5. STUDIO FAQ & AFTERCARE GUIDE */}
+      <section id="faq" className="py-20 bg-gradient-to-b from-[#faf6f4] via-white to-[#faf6f4] border-y border-stone-200/80 reveal-on-scroll scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Good to Know</span>
+            <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">
+              FAQ &amp; <span className="italic font-normal text-rose-600">Aftercare</span> Guide
+            </h2>
+            <p className="text-sm text-zinc-600 mt-3 leading-relaxed">
+              Everything you need to know before booking your session, plus simple care tips to keep your wigs and nails looking fresh.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Expandable FAQ Accordion */}
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-stone-200 mb-1">
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-900">Frequently Asked Questions</h3>
+              </div>
+              {(() => {
+                const faqs = [
+                  {
+                    q: "How long does a wig revamp or customization take?",
+                    a: "Standard turnaround for revamping, deep steam wash, and styling is 72HOURS. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
+                  },
+                  {
+                    q: "Can I send my wig via a dispatch rider in Lagos?",
+                    a: "Yes. You can drop off at our Ago Palace Way studio or send your wig via Gokada, Kwik, Chowdeck, or any trusted rider. Just message us on WhatsApp with the rider's contact details when dispatching."
+                  },
+                  {
+                    q: "How do I lock in my appointment slot?",
+                    a: "Select your service and preferred date in our booking section, pay the ₦5,000 booking deposit (or full payment), and send proof on WhatsApp if transferring directly. Your slot is officially confirmed once credit is verified."
+                  },
+                  {
+                    q: "Do prices change based on length, volume, or nail art?",
+                    a: "Base rates are listed on our pricelist. Extra-long hair, very thick bundles, custom coloring, or intricate 3D charms/chrome nail art may adjust the final quote — upload photos in the Custom Order section for an exact quote first."
+                  },
+                  {
+                    q: "How long do sculpted acrylics and gel sets last?",
+                    a: "With proper care, our non-lifting acrylic and Gel-X sets typically last 3–4 weeks. We recommend avoiding harsh chemicals without gloves and applying cuticle oil daily to keep your nails healthy and glossy."
+                  },
+                  {
+                    q: "What are your studio opening hours?",
+                    a: "We are open Monday to Saturday from 9:00 AM to 6:30 PM at Ago Palace Way, Lagos. We are closed on Sundays."
+                  }
+                ];
+
+                return faqs.map((item, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className={`rounded-2xl border transition-all overflow-hidden ${
+                        isOpen
+                          ? "bg-white border-rose-200 shadow-sm"
+                          : "bg-white/80 border-stone-200 hover:border-rose-200"
+                      }`}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+                        <span className="text-sm font-bold text-zinc-900 leading-snug">{item.q}</span>
+                        <span className={`w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition ${
+                          isOpen ? "bg-rose-600 text-white" : "bg-stone-100 text-zinc-600"
+                        }`}>
+                          {isOpen ? "−" : "+"}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="px-5 pb-5 pt-0 text-xs sm:text-[13px] text-zinc-600 leading-relaxed border-t border-stone-100 mt-0 pt-3">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                });
+              })()}
             </div>
 
-            <div className="space-y-6">
-              <div>
-                <label className="block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2">1. What is the current condition of your wig?</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { id: "tangled", label: "Tangled, stiff or needs deep wash & shine" },
-                    { id: "balding", label: "Balding closure/frontal (needs hair re-ventilating)" },
-                    { id: "new", label: "Fresh bundles needing machine wigging / glueless" }
-                  ].map(opt => (
+            {/* Right Column: Aftercare Guide Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[28px] bg-white border border-stone-200 shadow-sm p-6 sm:p-7 space-y-5">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-rose-600">Keep It Fresh</p>
+                    <h3 className="text-xl sm:text-2xl font-serif-lux font-semibold text-zinc-900">Aftercare Guide</h3>
+                  </div>
+                  <div className="inline-flex p-1 rounded-full bg-stone-100 border border-stone-200">
                     <button
-                      key={opt.id}
-                      onClick={() => handleQuizAnswer("wigCondition", opt.id)}
-                      className={`p-3 text-xs font-semibold rounded-2xl border transition text-left ${
-                        quizState.wigCondition === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'
+                      type="button"
+                      onClick={() => setAftercareTab("wigs")}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                        aftercareTab === "wigs" ? "bg-zinc-900 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
                       }`}>
-                      {opt.label}
+                      Wigs
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setAftercareTab("nails")}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                        aftercareTab === "nails" ? "bg-rose-600 text-white shadow-xs" : "text-zinc-600 hover:text-zinc-900"
+                      }`}>
+                      Nails
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  {(aftercareTab === "wigs"
+                    ? [
+                        { n: "01", title: "Sleep in satin or silk", desc: "Wrap curls in a silk bonnet or scarf at night to prevent friction, frizz, and tangling." },
+                        { n: "02", title: "Detangle from the ends up", desc: "Use a wide-tooth comb starting at the tips, gently working upward to reduce shedding." },
+                        { n: "03", title: "Keep pin curls clipped when resting", desc: "Store your wig on a mannequin stand or in a satin bag so barrel curls hold their bounce longer." },
+                        { n: "04", title: "Go light on oils & heat", desc: "Apply just a drop of lightweight serum and always use heat protectant before pressing." }
+                      ]
+                    : [
+                        { n: "01", title: "Apply cuticle oil daily", desc: "Massage a drop of nourishing oil around each nail bed to keep cuticles soft and polish glossy." },
+                        { n: "02", title: "Protect with gloves", desc: "Wear gloves when washing dishes, cleaning, or using harsh detergents to prevent lifting." },
+                        { n: "03", title: "Never use nails as tools", desc: "Avoid prying open cans or peeling stickers — use the pads of your fingers to prevent snaps." },
+                        { n: "04", title: "Book timely fills or soak-offs", desc: "Return every 2–4 weeks for a neat infill or safe professional removal instead of peeling sets off." }
+                      ]
+                  ).map((tip) => (
+                    <div key={tip.n} className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#faf7f6] border border-stone-100">
+                      <span className="text-[11px] font-black font-mono text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1 flex-shrink-0">
+                        {tip.n}
+                      </span>
+                      <div>
+                        <h4 className="text-xs sm:text-sm font-bold text-zinc-900">{tip.title}</h4>
+                        <p className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed">{tip.desc}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2">2. What is your desired wig finish?</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { id: "curls", label: "Bouncy Hollywood Pin Curls" },
-                    { id: "straight", label: "Mirror Glass Bone Straight Silk Press" },
-                    { id: "glueless", label: "Glueless Ready-to-Wear (Wear & Go)" }
-                  ].map(opt => (
-                    <button
-                      key={opt.id}
-                      onClick={() => handleQuizAnswer("styleGoal", opt.id)}
-                      className={`p-3 text-xs font-semibold rounded-2xl border transition text-left ${
-                        quizState.styleGoal === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'
-                      }`}>
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2">3. Do you want your nails done too?</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { id: "yes-acrylic", label: "Yes, XXL Acrylics with 3D Charms & Crystals" },
-                    { id: "yes-gel", label: "Yes, Clean BIAB Gel Overlay / French Tips" },
-                    { id: "hair-only", label: "Just the Wig Revamp for now" }
-                  ].map(opt => (
-                    <button
-                      key={opt.id}
-                      onClick={() => handleQuizAnswer("nailGoal", opt.id)}
-                      className={`p-3 text-xs font-semibold rounded-2xl border transition text-left ${
-                        quizState.nailGoal === opt.id ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-400 font-bold' : 'bg-white border-zinc-200 hover:border-rose-300'
-                      }`}>
-                      {opt.label}
-                    </button>
-                  ))}
+                <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+                  <span className="text-xs text-zinc-500">Still have a question?</span>
+                  <a
+                    href={SALON_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-xs font-bold transition">
+                    <WhatsAppIcon className="w-3.5 h-3.5 fill-current" />
+                    <span>Ask on WhatsApp</span>
+                  </a>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {quizResult && (
-              <div className="p-6 rounded-3xl bg-gradient-to-r from-rose-50 to-pink-50 border-2 border-rose-300 mt-6 animate-fade-in">
-                <span className="px-3 py-1 rounded-full bg-rose-500 text-white font-bold text-xs uppercase tracking-wider">Your TDL Recommended Slay</span>
-                <h4 className="text-xl font-bold text-zinc-900 mt-2">{quizResult.title}</h4>
-                <p className="text-sm text-zinc-600 mt-1 mb-4">{quizResult.description}</p>
-                <button 
-                  onClick={() => {
-                    const match = SERVICES.find(s => s.id === quizResult.serviceId) || SERVICES[0];
-                    handleSelectService(match);
+      {/* 5B. CUSTOM ORDER & MULTI-PHOTO INSPIRATION (NAILS & WIGS) */}
+      <section id="nail-inspo" ref={nailInspoSectionRef} className="py-20 bg-white border-t border-rose-100 reveal-on-scroll scroll-mt-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold text-rose-600 uppercase tracking-[0.2em] block mb-2">Custom Order &amp; Reference</span>
+            <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Send Your Inspiration</h2>
+            <p className="text-sm text-zinc-600 mt-3 leading-relaxed">
+              Upload one or multiple photos — for wigs, share the <strong>current state of your wig</strong> plus the <strong>style you want</strong>. For nails, drop your reference set and customization notes.
+            </p>
+          </div>
+
+          {/* Nails vs Wig Switcher */}
+          <div className="flex items-center justify-center gap-2 p-1.5 bg-stone-100 border border-stone-200 rounded-full max-w-xs mx-auto mb-8">
+            <button
+              type="button"
+              onClick={() => setInspoType("nails")}
+              className={`flex-1 py-2 px-4 rounded-full text-xs font-bold transition cursor-pointer ${
+                inspoType === "nails" ? "bg-zinc-900 text-white shadow-sm" : "text-zinc-600 hover:text-zinc-900"
+              }`}>
+              Nails
+            </button>
+            <button
+              type="button"
+              onClick={() => setInspoType("wig")}
+              className={`flex-1 py-2 px-4 rounded-full text-xs font-bold transition cursor-pointer ${
+                inspoType === "wig" ? "bg-rose-600 text-white shadow-sm" : "text-zinc-600 hover:text-zinc-900"
+              }`}>
+              Wig / Hair
+            </button>
+          </div>
+
+          <div className="rounded-[28px] border border-stone-200 bg-[#faf7f6] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* Left: Multi-Photo Upload & Preview Grid */}
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white border-b lg:border-b-0 lg:border-r border-stone-200 space-y-4">
+              <input
+                type="file"
+                ref={nailInspoInputRef}
+                accept="image/*"
+                multiple
+                onChange={(e) => handleAddInspoFiles(e.target.files)}
+                className="hidden"
+              />
+
+              {nailInspoPhotos.length > 0 ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-zinc-900">
+                      {nailInspoPhotos.length} / 6 photo{nailInspoPhotos.length > 1 ? "s" : ""} added
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleClearNailInspo}
+                      className="text-rose-600 hover:text-rose-700 font-semibold underline cursor-pointer">
+                      Clear all
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {nailInspoPhotos.map((photo) => (
+                      <div key={photo.id} className="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50 flex flex-col">
+                        <div className="relative aspect-[4/5] bg-stone-100 overflow-hidden">
+                          <img
+                            src={photo.url}
+                            alt={photo.label}
+                            className="w-full h-full object-cover block"
+                          />
+                          <button
+                            type="button"
+                            aria-label="Remove photo"
+                            onClick={() => handleRemoveInspoPhoto(photo.id)}
+                            className="absolute top-2 right-2 w-6 h-6 rounded-full bg-zinc-950/75 hover:bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center cursor-pointer transition">
+                            ✕
+                          </button>
+                          {photo.isGallery && (
+                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-zinc-950/75 text-white text-[9px] font-bold uppercase tracking-wider">
+                              Gallery
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-2 bg-white border-t border-stone-100">
+                          <select
+                            value={photo.label}
+                            onChange={(e) => handleUpdateInspoPhotoLabel(photo.id, e.target.value)}
+                            className="w-full text-[11px] font-semibold text-zinc-700 bg-stone-50 border border-stone-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-rose-400">
+                            {inspoType === "wig" ? (
+                              <>
+                                <option value="Current Wig State">Current Wig State</option>
+                                <option value="Desired Style">Desired Style</option>
+                                <option value="Lace / Hairline">Lace / Hairline</option>
+                                <option value="Extra Reference">Extra Reference</option>
+                              </>
+                            ) : (
+                              <>
+                                <option value="Nail Reference">Nail Reference</option>
+                                <option value="Current Nails">Current Nails</option>
+                                <option value="Color / Charm Inspo">Color / Charm Inspo</option>
+                                <option value="Extra Reference">Extra Reference</option>
+                              </>
+                            )}
+                          </select>
+                        </div>
+                      </div>
+                    ))}
+
+                    {nailInspoPhotos.length < 6 && (
+                      <button
+                        type="button"
+                        onClick={() => nailInspoInputRef.current?.click()}
+                        className="aspect-[4/5] rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 hover:border-rose-400 hover:bg-rose-50/40 flex flex-col items-center justify-center gap-1.5 text-zinc-600 transition cursor-pointer p-3 text-center">
+                        <span className="text-2xl font-light leading-none">+</span>
+                        <span className="text-[11px] font-bold">Add Another</span>
+                        <span className="text-[9px] text-zinc-400">
+                          {inspoType === "wig" ? "State / Style" : "Extra angle"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => nailInspoInputRef.current?.click()}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") nailInspoInputRef.current?.click(); }}
+                  onDragOver={(e) => { e.preventDefault(); setIsDraggingInspo(true); }}
+                  onDragLeave={() => setIsDraggingInspo(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDraggingInspo(false);
+                    handleAddInspoFiles(e.dataTransfer && e.dataTransfer.files);
                   }}
-                  className="px-6 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-md hover:shadow-lg transition">
-                  Book This Service Now ✨
-                </button>
+                  className={`flex-1 min-h-[290px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center text-center p-6 transition cursor-pointer ${
+                    isDraggingInspo
+                      ? "border-rose-500 bg-rose-50"
+                      : "border-stone-300 bg-stone-50/70 hover:border-rose-400 hover:bg-rose-50/30"
+                  }`}>
+                  <div className="w-14 h-14 rounded-2xl bg-white border border-stone-200 text-zinc-600 flex items-center justify-center mb-4 shadow-xs">
+                    <UploadPhotoIcon className="w-7 h-7" />
+                  </div>
+                  <p className="text-sm font-bold text-zinc-900">
+                    {inspoType === "wig"
+                      ? "Upload photos of your wig & desired style"
+                      : "Upload photos of the nails you want"}
+                  </p>
+                  <p className="text-xs text-zinc-500 mt-1.5 max-w-xs">
+                    {inspoType === "wig"
+                      ? "Select up to 6 photos — e.g. current wig state, lace hairline, and the style you want."
+                      : "Select up to 6 photos from your gallery, or drag and drop images here."}
+                  </p>
+                  <span className="mt-5 px-5 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold">
+                    Choose Photos
+                  </span>
+                  <p className="text-[10px] text-zinc-400 mt-3 uppercase tracking-wider">JPG, PNG, WEBP or HEIC · Up to 6 photos</p>
+                </div>
+              )}
+            </div>
+
+            {/* Right: Nails / Wig Details & Send */}
+            <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Your Name</label>
+                  <input
+                    type="text"
+                    value={nailInspoForm.name}
+                    onChange={(e) => setNailInspoForm({ ...nailInspoForm, name: e.target.value })}
+                    placeholder="e.g. Amaka"
+                    className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Phone / WhatsApp</label>
+                  <input
+                    type="tel"
+                    value={nailInspoForm.phone}
+                    onChange={(e) => setNailInspoForm({ ...nailInspoForm, phone: e.target.value })}
+                    placeholder="0803 000 0000"
+                    className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+                  />
+                </div>
               </div>
-            )}
+
+              {inspoType === "wig" ? (
+                <>
+                  <div>
+                    <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Service Needed</label>
+                    <div className="flex flex-wrap gap-2">
+                      {["Revamping & Styling", "Stretching", "Tiwa Wig", "Filling", "Wigging", "Glueless"].map((svc) => (
+                        <button
+                          key={svc}
+                          type="button"
+                          onClick={() => setNailInspoForm({ ...nailInspoForm, wigService: svc })}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                            nailInspoForm.wigService === svc
+                              ? "bg-rose-600 text-white border-rose-600"
+                              : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"
+                          }`}>
+                          {svc}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Hair Length / Lace Type</label>
+                      <input
+                        type="text"
+                        value={nailInspoForm.wigLength}
+                        onChange={(e) => setNailInspoForm({ ...nailInspoForm, wigLength: e.target.value })}
+                        placeholder="e.g. 22 inch, HD frontal / closure"
+                        className="w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-rose-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
+                      <input
+                        type="date"
+                        value={nailInspoForm.preferredDate}
+                        min={new Date().toISOString().slice(0, 10)}
+                        onChange={(e) => setNailInspoForm({ ...nailInspoForm, preferredDate: e.target.value })}
+                        className="w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-rose-400"
+                      />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Shape</label>
+                    <div className="flex flex-wrap gap-2">
+                      {["Almond", "Coffin", "Square", "Stiletto", "Round / Oval"].map((shape) => (
+                        <button
+                          key={shape}
+                          type="button"
+                          onClick={() => setNailInspoForm({ ...nailInspoForm, shape })}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                            nailInspoForm.shape === shape
+                              ? "bg-zinc-900 text-white border-zinc-900"
+                              : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"
+                          }`}>
+                          {shape}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                    <div>
+                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Length</label>
+                      <div className="flex flex-wrap gap-2">
+                        {["Short", "Medium", "Long", "XXL"].map((len) => (
+                          <button
+                            key={len}
+                            type="button"
+                            onClick={() => setNailInspoForm({ ...nailInspoForm, length: len })}
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                              nailInspoForm.length === len
+                                ? "bg-rose-600 text-white border-rose-600"
+                                : "bg-white text-zinc-700 border-stone-300 hover:border-rose-400"
+                            }`}>
+                            {len}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
+                      <input
+                        type="date"
+                        value={nailInspoForm.preferredDate}
+                        min={new Date().toISOString().slice(0, 10)}
+                        onChange={(e) => setNailInspoForm({ ...nailInspoForm, preferredDate: e.target.value })}
+                        className="w-full px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-rose-400"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div>
+                <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                  {inspoType === "wig" ? "Wig Condition & Style Notes" : "Color & Design Notes"}
+                </label>
+                <textarea
+                  rows={3}
+                  value={nailInspoForm.notes}
+                  onChange={(e) => setNailInspoForm({ ...nailInspoForm, notes: e.target.value })}
+                  placeholder={
+                    inspoType === "wig"
+                      ? "Describe the current state (tangled, shedding, bald patches) and the exact finish you want (pin curls, bone straight, glueless)..."
+                      : "Share colors, French tip style, chrome finish, stones, 3D charms, or any adjustments you want..."
+                  }
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 resize-none"
+                />
+              </div>
+
+              <div className="pt-2 space-y-2.5">
+                {canShareInspoFile && (
+                  <button
+                    type="button"
+                    onClick={handleShareNailInspoPhoto}
+                    className="w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <WhatsAppIcon className="w-4 h-4 fill-current" />
+                    <span>Share {uploadedInspoFiles.length > 1 ? `${uploadedInspoFiles.length} Photos` : "Photo"} Directly to WhatsApp</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleSendNailInspoWhatsApp}
+                  className={`w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer ${
+                    canShareInspoFile
+                      ? "bg-white hover:bg-zinc-50 text-zinc-900 border border-stone-300"
+                      : "bg-[#25D366] hover:bg-[#1fb959] text-white shadow-md"
+                  }`}>
+                  <WhatsAppIcon className="w-4 h-4 fill-current" />
+                  <span>
+                    {canShareInspoFile
+                      ? "Open WhatsApp Chat (+234 810 002 4096)"
+                      : inspoType === "wig"
+                      ? "Send Custom Wig Order on WhatsApp"
+                      : "Send Custom Nail Order on WhatsApp"}
+                  </span>
+                </button>
+
+                <p className="text-[11px] text-zinc-500 leading-relaxed text-center">
+                  {uploadedInspoFiles.length > 0
+                    ? canShareInspoFile
+                      ? `On mobile, tap Share ${uploadedInspoFiles.length > 1 ? "Photos" : "Photo"} Directly to send all images straight into WhatsApp with your details.`
+                      : `WhatsApp will open with your details pre-filled — tap the attach icon in WhatsApp to drop in your ${uploadedInspoFiles.length} photo${uploadedInspoFiles.length > 1 ? "s" : ""}.`
+                    : "Upload up to 6 photos above, tag each one (e.g. Current Wig State / Desired Style), and send to our WhatsApp (+234 810 002 4096)."}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2310,7 +3216,7 @@ function App() {
       <section id="booking" ref={bookingSectionRef} className="py-20 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-black text-rose-500 uppercase tracking-widest block mb-1">Book Your Slay Session</span>
+            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Appointments</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Reserve Your Appointment</h2>
             <p className="text-sm text-zinc-600 mt-2">Ago Palace Way, Lagos. Select your service, pick your date &amp; drop-off time, and complete your reservation.</p>
           </div>
@@ -2342,51 +3248,98 @@ function App() {
             {/* Step Panels */}
             <div className="lg:col-span-8 glass-panel p-6 sm:p-10 rounded-[36px] shadow-xl border border-white">
               
-              {/* STEP 1: SERVICE & ADDONS */}
+              {/* STEP 1: SERVICE & DESIGN ADD-ONS (SYNCED TO OFFICIAL PRICELIST) */}
               {step === 1 && (
                 <div className="space-y-6">
-                  <div className="flex justify-between items-center pb-4 border-b border-rose-100">
+                  <div className="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-rose-100">
                     <div>
-                      <h3 className="text-xl font-bold text-zinc-900">Step 1: Choose Service & Extra Customizations</h3>
-                      <p className="text-xs text-zinc-500">Pick from wig revamp, wigging, ventilation, or nails.</p>
+                      <h3 className="text-xl font-bold text-zinc-900">Step 1: Choose Service &amp; Nail Designs</h3>
+                      <p className="text-xs text-zinc-500">Select directly from our official pricelist — Hairstyling, Acrylic, Gel-X, or Toe.</p>
                     </div>
-                    <a href="#services" className="text-xs text-rose-600 font-bold hover:underline">Change Service Menu ↑</a>
+                    <a href="#pricelist" className="text-xs text-rose-600 font-bold hover:underline">View Full Pricelist ↑</a>
                   </div>
 
-                  {selectedService && (
-                    <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <img src={selectedService.image} className="w-12 h-12 rounded-xl object-cover" />
-                        <div>
-                          <p className="text-[10px] text-rose-500 font-bold uppercase tracking-wider">{selectedService.category}</p>
-                          <h4 className="text-sm font-bold text-zinc-900">{selectedService.name}</h4>
-                          <span className="text-xs text-zinc-500">⏱️ {selectedService.duration}</span>
+                  {/* Interactive Pricelist Service Picker */}
+                  <div className="space-y-3">
+                    {["Hairstyling", "Acrylic Nails", "Gel-X Nails", "Toe"].map((cat) => (
+                      <div key={cat}>
+                        <h4 className="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.18em] mb-2">{cat}</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {SERVICES.filter((s) => s.category === cat).map((svc) => {
+                            const isSelected = selectedService && selectedService.id === svc.id;
+                            return (
+                              <button
+                                key={svc.id}
+                                type="button"
+                                onClick={() => setSelectedService(svc)}
+                                className={`flex items-center justify-between gap-3 p-3 rounded-2xl border text-left transition cursor-pointer ${
+                                  isSelected
+                                    ? "border-rose-500 bg-rose-50 ring-2 ring-rose-200 shadow-xs"
+                                    : "border-zinc-200 bg-white hover:border-rose-300"
+                                }`}>
+                                <div className="min-w-0">
+                                  <p className="text-xs sm:text-sm font-bold text-zinc-900 truncate">{svc.name}</p>
+                                  <p className="text-[11px] text-zinc-500">{svc.duration}</p>
+                                </div>
+                                <span className={`text-sm font-black font-mono whitespace-nowrap ${isSelected ? "text-rose-600" : "text-zinc-900"}`}>
+                                  {formatNaira(svc.price)}
+                                </span>
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
-                      <span className="text-xl font-black text-rose-600">{formatNaira(selectedService.price)}</span>
-                    </div>
-                  )}
+                    ))}
+                  </div>
 
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider">Optional Slay Add-ons</h4>
-                    <div className="space-y-2">
+                  {/* Design Per Finger Add-ons with Finger Quantity Stepper */}
+                  <div className="space-y-3 pt-2 border-t border-rose-100">
+                    <div>
+                      <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider">Design Per Finger (Optional)</h4>
+                      <p className="text-[11px] text-zinc-500 mt-0.5">Use + / − to choose how many fingers (up to 10) for each design — your total updates automatically.</p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {ADDONS.map(addon => {
-                        const isChecked = selectedAddons.some(a => a.id === addon.id);
+                        const existing = selectedAddons.find(a => a.id === addon.id);
+                        const qty = existing ? (existing.qty || 1) : 0;
+                        const isSelected = qty > 0;
                         return (
-                          <label key={addon.id} className={`flex items-center justify-between p-3 rounded-2xl border transition cursor-pointer ${
-                            isChecked ? 'border-rose-400 bg-rose-50/80 shadow-sm' : 'border-zinc-200 bg-white hover:border-rose-200'
-                          }`}>
-                            <div className="flex items-center gap-3">
-                              <input 
-                                type="checkbox" 
-                                checked={isChecked} 
-                                onChange={() => handleToggleAddon(addon)} 
-                                className="w-4 h-4 text-rose-500 rounded border-zinc-300 focus:ring-rose-400" 
-                              />
-                              <span className="text-sm font-medium text-zinc-800">{addon.name}</span>
+                          <div
+                            key={addon.id}
+                            className={`flex items-center justify-between gap-2 p-3 rounded-2xl border transition ${
+                              isSelected ? "border-rose-400 bg-rose-50/80 shadow-sm" : "border-zinc-200 bg-white hover:border-rose-200"
+                            }`}>
+                            <div className="min-w-0">
+                              <p className="text-xs sm:text-sm font-semibold text-zinc-800 truncate">{addon.name.replace(" (per finger)", "")}</p>
+                              <p className="text-[11px] text-zinc-500 font-mono">
+                                {formatNaira(addon.price)} / finger
+                                {isSelected && (
+                                  <span className="ml-1.5 text-rose-600 font-bold">= +{formatNaira(addon.price * qty)}</span>
+                                )}
+                              </p>
                             </div>
-                            <span className="text-sm font-bold text-rose-600">+{formatNaira(addon.price)}</span>
-                          </label>
+                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                              <button
+                                type="button"
+                                aria-label={`Decrease fingers for ${addon.name}`}
+                                disabled={qty === 0}
+                                onClick={() => handleSetAddonQty(addon, qty - 1)}
+                                className="w-7 h-7 rounded-full border border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 font-bold text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-default transition">
+                                −
+                              </button>
+                              <span className={`w-6 text-center text-xs font-black font-mono ${isSelected ? "text-rose-600" : "text-zinc-400"}`}>
+                                {qty}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase fingers for ${addon.name}`}
+                                disabled={qty >= 10}
+                                onClick={() => handleSetAddonQty(addon, qty + 1)}
+                                className="w-7 h-7 rounded-full bg-zinc-900 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-default transition">
+                                +
+                              </button>
+                            </div>
+                          </div>
                         );
                       })}
                     </div>
@@ -2395,7 +3348,7 @@ function App() {
                   <div className="pt-6 border-t border-rose-100 flex justify-end">
                     <button 
                       onClick={() => setStep(2)}
-                      className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md hover:shadow-lg transition">
+                      className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md hover:shadow-lg transition cursor-pointer">
                       Next: Pick Date &amp; Time →
                     </button>
                   </div>
@@ -2523,7 +3476,7 @@ function App() {
                           required 
                           value={clientInfo.phone} 
                           onChange={(e) => setClientInfo({ ...clientInfo, phone: e.target.value })}
-                          placeholder="e.g. 0810-002-4096" 
+                          placeholder="e.g. +234 810 002 4096" 
                           className="w-full px-4 py-3 rounded-2xl border border-zinc-200 text-sm bg-white" 
                         />
                       </div>
@@ -2533,7 +3486,7 @@ function App() {
                           type="text" 
                           value={clientInfo.instagram} 
                           onChange={(e) => setClientInfo({ ...clientInfo, instagram: e.target.value })}
-                          placeholder="@yourhandle (so we can tag your slay!)" 
+                          placeholder="@yourhandle (optional)" 
                           className="w-full px-4 py-3 rounded-2xl border border-zinc-200 text-sm bg-white" 
                         />
                       </div>
@@ -2608,7 +3561,6 @@ function App() {
                           }`}>
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
-                              <span className="text-xl">💳</span>
                               <span className="font-bold text-zinc-900 text-sm">Pay Online (Paystack)</span>
                             </div>
                             <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Instant</span>
@@ -2624,7 +3576,6 @@ function App() {
                           }`}>
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
-                              <span className="text-xl">🏦</span>
                               <span className="font-bold text-zinc-900 text-sm">Direct Bank Transfer</span>
                             </div>
                             <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Studio Bank</span>
@@ -2687,12 +3638,10 @@ function App() {
                         ) : paymentMethod === "paystack" ? (
                           <>
                             <span>Pay {formatNaira(totals.amountToPayNow)} Online via Paystack</span>
-                            <span>🔒</span>
                           </>
                         ) : (
                           <>
                             <span>Complete & Confirm Bank Transfer ({formatNaira(totals.amountToPayNow)})</span>
-                            <span>🏦</span>
                           </>
                         )}
                       </button>
@@ -2717,7 +3666,7 @@ function App() {
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] font-bold text-rose-500 uppercase">{selectedService.category}</p>
                       <h4 className="text-sm font-bold text-zinc-900 truncate">{selectedService.name}</h4>
-                      <span className="text-xs text-zinc-500">⏱️ {selectedService.duration}</span>
+                      <span className="text-xs text-zinc-500">{selectedService.duration}</span>
                     </div>
                     <span className="text-sm font-bold text-zinc-900">{formatNaira(selectedService.price)}</span>
                   </div>
@@ -2725,13 +3674,18 @@ function App() {
 
                 {selectedAddons.length > 0 && (
                   <div className="space-y-1.5 mb-4 pt-3 border-t border-rose-50">
-                    <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">Add-ons:</span>
-                    {selectedAddons.map(a => (
-                      <div key={a.id} className="flex justify-between text-xs text-zinc-600">
-                        <span className="truncate mr-2">+ {a.name}</span>
-                        <span className="font-semibold text-zinc-800">+{formatNaira(a.price)}</span>
-                      </div>
-                    ))}
+                    <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">Nail Designs:</span>
+                    {selectedAddons.map(a => {
+                      const qty = a.qty || 1;
+                      return (
+                        <div key={a.id} className="flex justify-between text-xs text-zinc-600">
+                          <span className="truncate mr-2">
+                            + {a.name.replace(" (per finger)", "")} × {qty} {qty === 1 ? "finger" : "fingers"}
+                          </span>
+                          <span className="font-semibold text-zinc-800 font-mono whitespace-nowrap">+{formatNaira(a.price * qty)}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
 
@@ -2798,30 +3752,30 @@ function App() {
 
             <div className="lg:col-span-7 space-y-6">
               <div className="p-6 rounded-3xl bg-rose-50/70 border border-rose-200 space-y-3">
-                <h3 className="text-xl font-bold text-zinc-900 font-serif-lux">📍 Studio Details:</h3>
+                <h3 className="text-xl font-bold text-zinc-900 font-serif-lux">Studio Details:</h3>
                 <p className="text-sm text-zinc-700"><strong>Location:</strong> Ago Palace Way, Lagos, Nigeria</p>
-                <p className="text-sm text-zinc-700"><strong>Call / WhatsApp:</strong> <a href="tel:08100024096" className="text-rose-600 font-bold underline">0810-002-4096</a></p>
+                <p className="text-sm text-zinc-700"><strong>Call / WhatsApp:</strong> <a href="tel:+2348100024096" className="text-rose-600 font-bold underline">+234 810 002 4096</a></p>
                 <p className="text-sm text-zinc-700"><strong>Opening Hours:</strong> Monday – Saturday: 9:00 AM – 6:30 PM (Sundays Closed)</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-xl mb-1 block">✨</span>
+                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">01</span>
                   <h4 className="font-bold text-zinc-900">Hair Revamping</h4>
                   <p className="text-zinc-500">Restores shine, silkiness, and bounce to dry or tangled wigs.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-xl mb-1 block">🪡</span>
+                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">02</span>
                   <h4 className="font-bold text-zinc-900">Hair Ventilation</h4>
                   <p className="text-zinc-500">Reconstructs balding closures and frontals strand-by-strand.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-xl mb-1 block">👑</span>
+                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">03</span>
                   <h4 className="font-bold text-zinc-900">Glueless Wigs</h4>
                   <p className="text-zinc-500">Bleached knots, plucked natural hairline, and elastic bands.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-xl mb-1 block">💅</span>
+                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">04</span>
                   <h4 className="font-bold text-zinc-900">Nails (Acrylics & Gel)</h4>
                   <p className="text-zinc-500">Sculpted full sets, French chrome, 3D crystals and floral art.</p>
                 </div>
@@ -2833,7 +3787,7 @@ function App() {
                   target="_blank" 
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs shadow-md transition">
                   <WhatsAppIcon className="w-4 h-4 fill-current" />
-                  <span>WhatsApp (0810-002-4096)</span>
+                  <span>WhatsApp (+234 810 002 4096)</span>
                 </a>
                 <a 
                   href={SALON_INFO.instagramUrl} 
@@ -2857,18 +3811,18 @@ function App() {
         </div>
       </section>
 
-      {/* 8. REVIEWS FROM LAGOS BABES */}
+      {/* 8. CLIENT REVIEWS */}
       <section id="reviews" className="py-20 bg-rose-50/40 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-black text-rose-500 uppercase tracking-widest block mb-1">Client Love Notes</span>
-            <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">What Lagos Babes Are Saying</h2>
+            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Testimonials</span>
+            <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Client Reviews</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                text: "Damian revived my 4-year-old bone straight wig that I almost threw away! The silk press and silicon treatment brought back mirror shine. Best revamp studio on Ago Palace Way!",
+                text: "TDL revived my 4-year-old bone straight wig that I almost threw away! The silk press and silicon treatment brought back mirror shine. Best revamp studio on Ago Palace Way!",
                 name: "Amaka Eze",
                 badge: "Deluxe Revamp • Ago Palace",
                 init: "A"
@@ -2880,7 +3834,7 @@ function App() {
                 init: "G"
               },
               {
-                text: "My frontal was completely balding in the center. Amara ventilated fresh human hair and you can't even tell it was ever damaged. Saved me buying a new ₦150,000 frontal!",
+                text: "My frontal was completely balding in the center. TDL ventilated fresh human hair and you can't even tell it was ever damaged. Saved me buying a new ₦150,000 frontal!",
                 name: "Blessing Okon",
                 badge: "Hair Ventilation Specialist",
                 init: "B"
@@ -2907,19 +3861,19 @@ function App() {
       {/* 9. VIP NEWSLETTER */}
       <section className="py-16 gradient-dark-lux text-white text-center space-y-6">
         <div className="max-w-4xl mx-auto px-4">
-          <span className="px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider inline-block">
-            TDL VIP Babes Club
+          <span className="text-[11px] font-bold text-rose-300 uppercase tracking-[0.25em] block mb-2">
+            Stay Updated
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black font-serif-lux">Join The Damian Label VIP Club</h2>
+          <h2 className="text-3xl sm:text-5xl font-black font-serif-lux">Join The Damian Label List</h2>
           <p className="text-sm text-zinc-300 max-w-lg mx-auto">
-            Get exclusive promo drops, birthday revamp discounts, priority booking during festive periods, and secret VIP perks sent directly to your inbox.
+            Hear first about seasonal offers, priority festive bookings, and studio updates.
           </p>
 
           <form 
             onSubmit={(e) => {
               e.preventDefault();
               if (newsletterEmail) {
-                showToast("Welcome to TDL VIP Club! Check your inbox for exclusive perks 💖", "success");
+                showToast("Welcome to TDL VIP Club! Check your inbox for exclusive perks", "success");
                 setNewsletterEmail("");
               }
             }} 
@@ -2929,59 +3883,107 @@ function App() {
               required 
               value={newsletterEmail} 
               onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email address, babe..." 
+              placeholder="Enter your email address" 
               className="flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-zinc-400 focus:outline-none focus:border-rose-400 text-sm" 
             />
             <button type="submit" className="px-7 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-lg hover:shadow-xl transition">
-              Join ✨
+              Join 
             </button>
           </form>
         </div>
       </section>
 
       {/* 10. FOOTER */}
-      <footer className="bg-zinc-950 text-zinc-400 py-12 border-t border-zinc-900 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl gradient-babe flex items-center justify-center text-white font-black text-sm">TDL</div>
-            <div>
-              <span className="text-sm font-black text-white font-serif-lux">THE DAMIAN LABEL</span>
-              <p className="text-[11px] text-zinc-500">Ago Palace Way, Lagos, Nigeria • Phone: 0810-002-4096</p>
+      <footer className="bg-zinc-950 text-zinc-400 pt-10 pb-6 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-7">
+
+            {/* Column 1: Brand */}
+            <div className="sm:col-span-2 lg:col-span-4 flex items-center justify-center">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg flex-shrink-0">
+                  TDL
+                </div>
+                <div className="flex flex-col items-center justify-center text-center gap-1">
+                  <span className="text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap">
+                    THE DAMIAN LABEL
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-zinc-400 leading-none whitespace-nowrap">
+                    Lagos Hair &amp; Nail Atelier
+                  </span>
+                </div>
+              </div>
             </div>
+
+            {/* Column 2: Explore */}
+            <div className="lg:col-span-2 space-y-3">
+              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Explore</h4>
+              <ul className="space-y-2 text-xs">
+                <li><a href="#services" className="hover:text-white transition">Services &amp; Pricing</a></li>
+                <li><a href="#transformations" className="hover:text-white transition">Before &amp; After</a></li>
+                <li><a href="#faq" className="hover:text-white transition">FAQ &amp; Care</a></li>
+                <li><a href="#nail-inspo" className="hover:text-white transition">Send Nail Inspo</a></li>
+                <li><a href="#booking" className="hover:text-white transition">Book Online</a></li>
+                <li><a href="#reviews" className="hover:text-white transition">Client Reviews</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3: Studio Hours & Location */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Visit the Studio</h4>
+              <div className="space-y-2.5 text-xs leading-relaxed">
+                <p>
+                  <span className="text-zinc-200 font-medium block">Ago Palace Way</span>
+                  <span className="text-zinc-500">Lagos, Nigeria</span>
+                </p>
+                <div className="space-y-1">
+                  <p><span className="text-zinc-200 font-medium">Mon – Sat:</span> 9:00 AM – 6:30 PM</p>
+                  <p><span className="text-zinc-200 font-medium">Sunday:</span> Closed</p>
+                </div>
+                <p className="text-zinc-500 text-[11px]">
+                  Walk-in drop-off &amp; Lagos dispatch delivery available.
+                </p>
+              </div>
+            </div>
+
+            {/* Column 4: Contact */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Contact</h4>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <a href="tel:+2348100024096" className="hover:text-white transition">
+                    <span className="text-zinc-500">Phone:</span> <span className="text-zinc-200 font-medium">{SALON_INFO.phoneFormatted}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={SALON_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition inline-flex items-center gap-2">
+                    <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400 fill-current" />
+                    <span>WhatsApp Chat</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={SALON_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 transition inline-flex items-center gap-2">
+                    <InstagramIcon className="w-3.5 h-3.5 text-pink-400 fill-current" />
+                    <span>{SALON_INFO.instagram}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={SALON_INFO.tiktokUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition inline-flex items-center gap-2">
+                    <TikTokIcon className="w-3.5 h-3.5 text-zinc-300 fill-current" />
+                    <span>{SALON_INFO.tiktok}</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#services" className="hover:text-white transition">Services & Pricing</a>
-            <a href="#booking" className="hover:text-white transition">Book Appointment</a>
-            <a href="https://wa.me/2348100024096" target="_blank" className="hover:text-emerald-400 font-bold transition flex items-center gap-1.5">
-              <WhatsAppIcon className="w-4 h-4 text-emerald-400 fill-current" /> <span>WhatsApp: 0810-002-4096</span>
-            </a>
-            <a href={SALON_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 font-bold transition flex items-center gap-1.5">
-              <InstagramIcon className="w-4 h-4 text-pink-400 fill-current" /> <span>Instagram (@the_damian_label)</span>
-            </a>
-            <a href={SALON_INFO.tiktokUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white font-bold transition flex items-center gap-1.5">
-              <TikTokIcon className="w-4 h-4 text-zinc-300 fill-current" /> <span>TikTok (@thedamianslabel)</span>
-            </a>
-            <button 
-              type="button"
-              onClick={() => {
-                if (isOwnerAuthenticated) {
-                  setIsAdminOpen(true);
-                } else {
-                  setOwnerPinInput("");
-                  setOwnerPinError("");
-                  setIsOwnerPinModalOpen(true);
-                }
-              }} 
-              className="text-zinc-600 hover:text-zinc-400 text-xs transition flex items-center gap-1 cursor-pointer"
-              title="Staff & Owner Portal">
-              <span>🔒</span> Staff Access
-            </button>
+          {/* Subtle Divider & Bottom Bar */}
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-700/70 to-transparent" />
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
+            <p>© {new Date().getFullYear()} The Damian Label. All rights reserved.</p>
+            <p>Ago Palace Way, Lagos, Nigeria</p>
           </div>
-
-          <p className="text-zinc-600">
-            © {new Date().getFullYear()} The Damian Label. All rights reserved.
-          </p>
         </div>
       </footer>
 
@@ -2991,9 +3993,9 @@ function App() {
           <div className="bg-white rounded-[36px] max-w-lg w-full p-8 shadow-2xl relative text-center">
             {confirmedBooking.status === "Pending Verification" ? (
               <>
-                <div className="w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-3xl shadow-lg mb-4 animate-pulse">⏳</div>
+                <div className="w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-black tracking-widest uppercase shadow-sm mb-4">WAIT</div>
                 <span className="inline-block px-3.5 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-xs font-bold mb-2">
-                  ⚠️ Payment Submitted — Pending Studio Credit Alert Verification
+                   Payment Submitted — Pending Studio Credit Alert Verification
                 </span>
                 <h3 className="text-2xl font-black text-zinc-900 font-serif-lux mb-1">Slot Held! Verifying Credit Alert</h3>
                 <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-600">#{confirmedBooking.id}</strong></p>
@@ -3004,9 +4006,9 @@ function App() {
               </>
             ) : (
               <>
-                <div className="w-16 h-16 mx-auto rounded-full gradient-babe flex items-center justify-center text-3xl shadow-xl mb-4 animate-bounce">✨</div>
+                <div className="w-16 h-16 mx-auto rounded-full gradient-babe text-white flex items-center justify-center text-2xl font-bold shadow-lg mb-4">✓</div>
                 <span className="inline-block px-3.5 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold mb-2">
-                  ✅ Payment Verified &amp; Schedule Locked!
+                   Payment Verified &amp; Schedule Locked!
                 </span>
                 <h3 className="text-2xl font-black text-zinc-900 font-serif-lux mb-1">Your Booking is Confirmed!</h3>
                 <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-600">#{confirmedBooking.id}</strong></p>
@@ -3027,8 +4029,8 @@ function App() {
                     : "text-emerald-700 bg-emerald-100"
                 }`}>
                   {confirmedBooking.status === "Pending Verification" 
-                    ? "⏳ Awaiting Studio Credit Alert" 
-                    : "✅ Verified & Locked ✓"}
+                    ? "Awaiting Studio Credit Alert" 
+                    : "Verified & Locked ✓"}
                 </span>
               </div>
               <div className="flex justify-between">
@@ -3053,21 +4055,20 @@ function App() {
               <button 
                 onClick={() => handleOpenPrintReceipt(confirmedBooking)} 
                 className="py-2.5 px-3 rounded-xl border text-xs font-bold bg-white text-zinc-800 hover:border-rose-300 flex items-center justify-center gap-1 shadow-xs">
-                <span>🖨️</span>
                 <span>Print Receipt</span>
               </button>
               <button onClick={() => handleAddToGoogleCalendar(confirmedBooking)} className="py-2.5 px-3 rounded-xl border text-xs font-bold bg-white text-zinc-800 hover:border-rose-300 flex items-center justify-center gap-1">
-                <span>📅</span>
                 <span>Google Calendar</span>
               </button>
             </div>
 
             <a 
-              href={`https://wa.me/2348100024096?text=Hello%20The%20Damian%20Label,%20I%20have%20submitted%20payment%20for%20Booking%20%23${confirmedBooking.id}%20(${encodeURIComponent(confirmedBooking.serviceName)}).%20Amount:%20${encodeURIComponent(formatNaira(confirmedBooking.amountPaidOnline))}.%20Please%20find%20my%20credit%20alert%20/%20debit%20proof%20attached%20to%20confirm%20my%20schedule!`} 
+              href={buildOwnerBookingWhatsAppUrl(confirmedBooking)} 
               target="_blank" 
-              className="w-full mb-2 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-              <span>💬</span>
-              <span>Send Payment Proof / Alert on WhatsApp (0810-002-4096)</span>
+              rel="noopener noreferrer"
+              className="w-full mb-2 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
+              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              <span>Send Booking &amp; Proof on WhatsApp (+234 810 002 4096)</span>
             </a>
 
             <button onClick={() => setIsConfirmationOpen(false)} className="w-full py-2.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-xs">
@@ -3127,7 +4128,6 @@ function App() {
                 }}
                 className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
                 <div className="flex items-center gap-2">
-                  <span>💳</span>
                   <span>Pay with Nigerian Debit Card (Verve / Mastercard / Visa)</span>
                 </div>
                 <span className="text-emerald-600">→</span>
@@ -3141,7 +4141,6 @@ function App() {
                 }}
                 className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
                 <div className="flex items-center gap-2">
-                  <span>🏦</span>
                   <span>Pay with Instant Bank Transfer (Virtual Account)</span>
                 </div>
                 <span className="text-emerald-600">→</span>
@@ -3155,7 +4154,6 @@ function App() {
                 }}
                 className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
                 <div className="flex items-center gap-2">
-                  <span>📱</span>
                   <span>Pay with USSD (*737#, *919#, etc.)</span>
                 </div>
                 <span className="text-emerald-600">→</span>
@@ -3163,7 +4161,7 @@ function App() {
             </div>
 
             <p className="text-[11px] text-zinc-400 text-center">
-              💡 <em>Studio Owner: To route real customer funds directly to your Nigerian bank, paste your Paystack Public Key in the Owner Portal!</em>
+               <em>Studio Owner: To route real customer funds directly to your Nigerian bank, paste your Paystack Public Key in the Owner Portal!</em>
             </p>
           </div>
         </div>
@@ -3176,7 +4174,7 @@ function App() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
               <div>
                 <h3 className="text-xl font-bold font-serif-lux flex items-center gap-2">
-                  <span>👑 The Damian Label — Owner Portal</span>
+                  <span>The Damian Label — Owner Portal</span>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">Authenticated</span>
                 </h3>
                 <p className="text-xs text-zinc-500">Ago Palace Way, Lagos • Live Appointments &amp; Payment Management</p>
@@ -3187,7 +4185,6 @@ function App() {
                   onClick={handleOwnerLogout}
                   className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1 transition cursor-pointer border border-rose-200"
                   title="Lock session and log out">
-                  <span>🔒</span>
                   <span>Lock &amp; Log Out</span>
                 </button>
                 <button 
@@ -3229,10 +4226,9 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>📋</span>
                 <span>Orders &amp; Payment Verification</span>
                 {adminBookings.filter(b => b.status === "Pending Verification").length > 0 && (
-                  <span className="bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black animate-pulse">
+                  <span className="bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black">
                     {adminBookings.filter(b => b.status === "Pending Verification").length} PENDING
                   </span>
                 )}
@@ -3246,7 +4242,6 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>📅</span>
                 <span>Working Days &amp; Availability</span>
               </button>
 
@@ -3258,7 +4253,6 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>💳</span>
                 <span>Bank &amp; Paystack Keys</span>
               </button>
 
@@ -3270,7 +4264,6 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>🔔</span>
                 <span>Sound &amp; Alerts</span>
               </button>
 
@@ -3282,7 +4275,6 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>📊</span>
                 <span>Sales Analytics</span>
               </button>
 
@@ -3294,7 +4286,6 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>🔒</span>
                 <span>Security &amp; PIN</span>
               </button>
             </div>
@@ -3386,9 +4377,9 @@ function App() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex gap-2">
                       {[
-                        { id: "daily", label: "📅 Daily" },
-                        { id: "weekly", label: "📆 Weekly" },
-                        { id: "monthly", label: "🗓️ Monthly" }
+                        { id: "daily", label: "Daily" },
+                        { id: "weekly", label: "Weekly" },
+                        { id: "monthly", label: "Monthly" }
                       ].map(v => (
                         <button
                           key={v.id}
@@ -3430,9 +4421,9 @@ function App() {
                   {analyticsView === "daily" && (
                     <div className="space-y-4">
                       <div className="flex items-center gap-2">
-                        <h4 className="font-black text-zinc-900 text-sm">📅 {fmtDate(analyticsDate)}</h4>
+                        <h4 className="font-black text-zinc-900 text-sm">{fmtDate(analyticsDate)}</h4>
                         {analyticsDate === new Date().toISOString().slice(0,10) && (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black animate-pulse">TODAY</span>
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black">TODAY</span>
                         )}
                       </div>
 
@@ -3459,7 +4450,6 @@ function App() {
                       {/* Daily Order List */}
                       {dailyBookings.length === 0 ? (
                         <div className="text-center py-12 text-zinc-400">
-                          <div className="text-4xl mb-3">📭</div>
                           <p className="font-bold text-sm">No orders on {fmtDate(analyticsDate)}</p>
                           <p className="text-xs mt-1">Use the date picker above to browse other days</p>
                         </div>
@@ -3478,9 +4468,9 @@ function App() {
                                   <span className="font-bold text-zinc-900 text-sm truncate">{b.clientName}</span>
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                     b.status === "Confirmed" ? "bg-emerald-100 text-emerald-800" :
-                                    b.status === "Pending Verification" ? "bg-amber-200 text-amber-900 animate-pulse" :
+                                    b.status === "Pending Verification" ? "bg-amber-200 text-amber-900" :
                                     "bg-rose-100 text-rose-800"
-                                  }`}>{b.status === "Confirmed" ? "✅ Confirmed" : b.status === "Pending Verification" ? "⏳ Pending" : "❌ Declined"}</span>
+                                  }`}>{b.status === "Confirmed" ? "Confirmed" : b.status === "Pending Verification" ? "Pending" : "Declined"}</span>
                                 </div>
                                 <p className="text-xs text-zinc-600 mt-0.5 truncate">{b.serviceName}</p>
                                 <p className="text-xs text-zinc-400">{b.time} · {b.deliveryMode}</p>
@@ -3501,7 +4491,7 @@ function App() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-2">
                         <h4 className="font-black text-zinc-900 text-sm">
-                          📆 Week of {fmtDate(weekDays[0])} — {fmtDate(weekDays[6])}
+                           Week of {fmtDate(weekDays[0])} — {fmtDate(weekDays[6])}
                         </h4>
                       </div>
 
@@ -3544,7 +4534,7 @@ function App() {
                                   style={{ height: `${Math.max(pct, d.count > 0 ? 8 : 2)}%` }}
                                 />
                                 <span className={`text-[10px] font-black ${isToday ? "text-rose-600" : "text-zinc-500"}`}>{d.day}</span>
-                                {d.count > 0 && <span className="text-[9px] text-zinc-400">{d.count}</span>}
+                                {d.count > 0 &&<span className="text-[9px] text-zinc-400">{d.count}</span>}
                               </div>
                             );
                           })}
@@ -3559,7 +4549,7 @@ function App() {
                             <tr>
                               <th className="p-3 text-left font-bold text-zinc-600">Day</th>
                               <th className="p-3 text-center font-bold text-zinc-600">Orders</th>
-                              <th className="p-3 text-center font-bold text-zinc-600">✅ Confirmed</th>
+                              <th className="p-3 text-center font-bold text-zinc-600">Confirmed</th>
                               <th className="p-3 text-right font-bold text-zinc-600">Cash In</th>
                               <th className="p-3 text-right font-bold text-zinc-600">Service Value</th>
                             </tr>
@@ -3591,9 +4581,9 @@ function App() {
                             <tr className="border-t border-zinc-200">
                               <td className="p-3 font-black text-zinc-900">TOTAL</td>
                               <td className="p-3 text-center font-black text-zinc-900">{weekOrders}</td>
-                              <td className="p-3 text-center font-black text-emerald-700">{weeklyData.reduce((s,d)=>s+d.confirmed,0)}</td>
+                              <td className="p-3 text-center font-black text-emerald-700">{weeklyData.reduce((s,d)=> s+d.confirmed,0)}</td>
                               <td className="p-3 text-right font-black text-amber-700">{fmt(weekTotal)}</td>
-                              <td className="p-3 text-right font-black text-zinc-500">{fmt(weeklyData.reduce((s,d)=>s+d.projected,0))}</td>
+                              <td className="p-3 text-right font-black text-zinc-500">{fmt(weeklyData.reduce((s,d)=> s+d.projected,0))}</td>
                             </tr>
                           </tfoot>
                         </table>
@@ -3606,10 +4596,10 @@ function App() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-2">
                         <h4 className="font-black text-zinc-900 text-sm">
-                          🗓️ {monthNames[selMonth - 1]} {selYear}
+                           {monthNames[selMonth - 1]} {selYear}
                         </h4>
                         {selYear === new Date().getFullYear() && selMonth === new Date().getMonth() + 1 && (
-                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black animate-pulse">THIS MONTH</span>
+                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">THIS MONTH</span>
                         )}
                       </div>
 
@@ -3621,7 +4611,7 @@ function App() {
                         </div>
                         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
                           <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Confirmed</p>
-                          <p className="text-3xl font-black text-emerald-700 mt-1">{monthlyData.reduce((s,d)=>s+d.confirmed,0)}</p>
+                          <p className="text-3xl font-black text-emerald-700 mt-1">{monthlyData.reduce((s,d)=> s+d.confirmed,0)}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
                           <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Cash Collected</p>
@@ -3629,7 +4619,7 @@ function App() {
                         </div>
                         <div className="p-4 rounded-2xl bg-purple-50 border border-purple-100 text-center">
                           <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Service Value</p>
-                          <p className="text-xl font-black text-purple-700 mt-1">{fmt(monthlyData.reduce((s,d)=>s+d.projected,0))}</p>
+                          <p className="text-xl font-black text-purple-700 mt-1">{fmt(monthlyData.reduce((s,d)=> s+d.projected,0))}</p>
                         </div>
                       </div>
 
@@ -3681,7 +4671,7 @@ function App() {
                               <tr>
                                 <th className="p-3 text-left font-bold text-zinc-600">Date</th>
                                 <th className="p-3 text-center font-bold text-zinc-600">Orders</th>
-                                <th className="p-3 text-center font-bold text-zinc-600">✅ Done</th>
+                                <th className="p-3 text-center font-bold text-zinc-600">Done</th>
                                 <th className="p-3 text-right font-bold text-zinc-600">Cash In</th>
                                 <th className="p-3 text-right font-bold text-zinc-600">Service Value</th>
                               </tr>
@@ -3710,16 +4700,15 @@ function App() {
                               <tr className="border-t border-zinc-200">
                                 <td className="p-3 font-black text-zinc-900">MONTH TOTAL</td>
                                 <td className="p-3 text-center font-black text-zinc-900">{monthOrders}</td>
-                                <td className="p-3 text-center font-black text-emerald-700">{monthlyData.reduce((s,d)=>s+d.confirmed,0)}</td>
+                                <td className="p-3 text-center font-black text-emerald-700">{monthlyData.reduce((s,d)=> s+d.confirmed,0)}</td>
                                 <td className="p-3 text-right font-black text-amber-700">{fmt(monthTotal)}</td>
-                                <td className="p-3 text-right font-black text-zinc-500">{fmt(monthlyData.reduce((s,d)=>s+d.projected,0))}</td>
+                                <td className="p-3 text-right font-black text-zinc-500">{fmt(monthlyData.reduce((s,d)=> s+d.projected,0))}</td>
                               </tr>
                             </tfoot>
                           </table>
                         </div>
                       ) : (
                         <div className="text-center py-10 text-zinc-400">
-                          <div className="text-4xl mb-3">📭</div>
                           <p className="font-bold text-sm">No orders in {monthNames[selMonth-1]} {selYear}</p>
                         </div>
                       )}
@@ -3737,8 +4726,8 @@ function App() {
                   <div className="flex gap-2">
                     {[
                       { id: "all", label: `All Orders (${adminBookings.length})` },
-                      { id: "pending", label: `⚠️ Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})` },
-                      { id: "confirmed", label: `✅ Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})` }
+                      { id: "pending", label: `Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})` },
+                      { id: "confirmed", label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})` }
                     ].map(f => (
                       <button
                         key={f.id}
@@ -3756,19 +4745,18 @@ function App() {
 
                   <div className="flex items-center gap-3 flex-wrap">
                     <p className="text-[11px] text-zinc-400">
-                      💡 <em>Tap "I Have Seen The Money" once funds hit your account to confirm the client schedule!</em>
+                       <em>Tap "I Have Seen The Money" once funds hit your account to confirm the client schedule!</em>
                     </p>
                     {adminBookings.length > 0 && (
                       <button
                         type="button"
                         onClick={() => {
-                          if (window.confirm(`⚠️ Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
+                          if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
                             persistBookings([]);
-                            showToast("All orders cleared. Fresh start! 🗑️", "info");
+                            showToast("All orders cleared. Fresh start!", "info");
                           }
                         }}
                         className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1 ml-auto">
-                        <span>🗑️</span>
                         <span>Clear All Orders</span>
                       </button>
                     )}
@@ -3804,7 +4792,7 @@ function App() {
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-mono font-black text-rose-600 text-sm">#{b.id}</span>
                               <span className="font-bold text-zinc-900 text-sm">{b.clientName}</span>
-                              <span className="text-zinc-500">📞 {b.clientPhone}</span>
+                              <span className="text-zinc-500">{b.clientPhone}</span>
                               {b.clientInstagram && b.clientInstagram !== "None" && (
                                 <span className="text-pink-600 font-semibold bg-pink-50 px-2 py-0.5 rounded-full text-[10px]">
                                   {b.clientInstagram}
@@ -3815,12 +4803,12 @@ function App() {
                             <div className="flex items-center gap-2">
                               <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
                                 isPending 
-                                  ? "bg-amber-200 text-amber-900 border border-amber-300 animate-pulse" 
+                                  ? "bg-amber-200 text-amber-900 border border-amber-300" 
                                   : isConfirmed 
                                   ? "bg-emerald-100 text-emerald-800 border border-emerald-300" 
                                   : "bg-rose-100 text-rose-800"
                               }`}>
-                                {isPending ? "⏳ Pending Studio Credit Alert" : isConfirmed ? "✅ Confirmed & Locked ✓" : "❌ Declined"}
+                                {isPending ? "Pending Studio Credit Alert" : isConfirmed ? "Confirmed & Locked ✓" : "Declined"}
                               </span>
                             </div>
                           </div>
@@ -3830,12 +4818,12 @@ function App() {
                             <div>
                               <p className="font-bold text-zinc-900">{b.serviceName}</p>
                               {b.addons && b.addons.length > 0 && (
-                                <p className="text-[11px] text-zinc-500">Addons: {b.addons.join(", ")}</p>
+                                <p className="text-[11px] text-zinc-500">Addons: {b.addons.join(",")}</p>
                               )}
                               <p className="text-zinc-600 mt-1">
-                                📅 <strong>{b.date}</strong> @ <strong className="text-rose-600">{b.time}</strong>
+                                 <strong>{b.date}</strong>@<strong className="text-rose-600">{b.time}</strong>
                               </p>
-                              <p className="text-[11px] text-zinc-500">📦 Mode: {b.deliveryMode}</p>
+                              <p className="text-[11px] text-zinc-500">Mode: {b.deliveryMode}</p>
                             </div>
 
                             <div className="space-y-1 sm:text-right">
@@ -3863,7 +4851,7 @@ function App() {
                           {isPending && (
                             <div className="mt-2 pt-3 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
                               <div className="text-xs text-amber-900">
-                                <strong>⚠️ Action Required:</strong> Verify that <strong>{formatNaira(b.amountPaidOnline || b.depositPaid || 0)}</strong> was credited into your account.
+                                <strong>Action Required:</strong> Verify that <strong>{formatNaira(b.amountPaidOnline || b.depositPaid || 0)}</strong> was credited into your account.
                               </div>
 
                               <div className="flex flex-wrap items-center gap-2">
@@ -3871,7 +4859,6 @@ function App() {
                                   type="button"
                                   onClick={() => handleVerifyPayment(b.id)}
                                   className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5">
-                                  <span>✅</span>
                                   <span>I Have Seen The Money (Confirm Schedule)</span>
                                 </button>
 
@@ -3879,7 +4866,6 @@ function App() {
                                   type="button"
                                   onClick={() => handleOpenPrintReceipt(b)}
                                   className="px-3 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 font-bold text-xs border border-zinc-300 shadow-xs flex items-center gap-1 transition">
-                                  <span>🖨️</span>
                                   <span>Print Receipt</span>
                                 </button>
 
@@ -3888,7 +4874,6 @@ function App() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 flex items-center gap-1 transition">
-                                  <span>💬</span>
                                   <span>Chat Client</span>
                                 </a>
 
@@ -3896,7 +4881,6 @@ function App() {
                                   type="button"
                                   onClick={() => handleDeclineBooking(b.id)}
                                   className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-300 flex items-center gap-1 transition">
-                                  <span>❌</span>
                                   <span>Decline</span>
                                 </button>
                               </div>
@@ -3916,7 +4900,6 @@ function App() {
                                   type="button"
                                   onClick={() => handleOpenPrintReceipt(b)}
                                   className="px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 font-bold text-xs border border-zinc-300 shadow-xs flex items-center gap-1 transition">
-                                  <span>🖨️</span>
                                   <span>Print Official Receipt</span>
                                 </button>
 
@@ -3925,7 +4908,6 @@ function App() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 transition">
-                                  <span>💬</span>
                                   <span>WhatsApp Receipt</span>
                                 </a>
                               </div>
@@ -3934,7 +4916,7 @@ function App() {
 
                           {isDeclined && (
                             <div className="mt-2 pt-2 border-t border-zinc-200 flex items-center justify-between text-xs text-rose-700">
-                              <span>❌ Declined / Payment Not Seen</span>
+                              <span>Declined / Payment Not Seen</span>
                               <button
                                 type="button"
                                 onClick={() => handleVerifyPayment(b.id)}
@@ -3956,7 +4938,6 @@ function App() {
               <div className="space-y-6">
                 <div className="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl">🔒</span>
                     <h4 className="font-bold text-zinc-900 text-sm">Private Studio Working Days &amp; Blackout Dates</h4>
                   </div>
                   <p className="text-xs text-zinc-600 leading-relaxed">
@@ -3976,7 +4957,7 @@ function App() {
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${
                       availability.acceptingOrders !== false ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
                     }`}>
-                    {availability.acceptingOrders !== false ? "🟢 Taking Online Bookings" : "🔴 Bookings Paused"}
+                    {availability.acceptingOrders !== false ? "Taking Online Bookings" : "Bookings Paused"}
                   </button>
                 </div>
 
@@ -4039,7 +5020,6 @@ function App() {
                       type="button"
                       onClick={handleAddBlockedDate}
                       className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition shadow-xs flex items-center justify-center gap-1">
-                      <span>🚫</span>
                       <span>Block This Date</span>
                     </button>
                   </div>
@@ -4050,7 +5030,7 @@ function App() {
                       <div className="flex flex-wrap gap-2">
                         {availability.blockedDates.map(dateStr => (
                           <div key={dateStr} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold">
-                            <span>🚫 {formatReadableDate(dateStr)} ({dateStr})</span>
+                            <span>{formatReadableDate(dateStr)} ({dateStr})</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveBlockedDate(dateStr)}
@@ -4086,7 +5066,6 @@ function App() {
             {adminTab === "payments" && (
               <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xl">💳</span>
                   <h4 className="font-bold text-zinc-900 text-sm">Paystack &amp; Studio Bank Account Configuration</h4>
                 </div>
 
@@ -4141,7 +5120,6 @@ function App() {
             {adminTab === "alerts" && (
               <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xl">🔔</span>
                   <h4 className="font-bold text-zinc-900 text-sm">Notifications &amp; Audio Alerts</h4>
                 </div>
 
@@ -4160,7 +5138,7 @@ function App() {
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                       ownerNotificationSettings.soundAlerts ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-700"
                     }`}>
-                    {ownerNotificationSettings.soundAlerts ? "Enabled 🔔" : "Muted 🔕"}
+                    {ownerNotificationSettings.soundAlerts ? "Enabled" : "Muted "}
                   </button>
                 </div>
 
@@ -4182,6 +5160,147 @@ function App() {
                     Enable Desktop Push
                   </button>
                 </div>
+
+                {/* Booking Notifications: Email (EmailJS) & WhatsApp */}
+                <div className="p-4 rounded-xl bg-rose-50/50 border border-rose-200 text-xs space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-bold text-zinc-900">Booking Notifications (Email &amp; WhatsApp)</p>
+                      <p className="text-zinc-600 mt-0.5">
+                        Receive an automatic email alert every time a client books (using EmailJS). Clients also get a one-tap WhatsApp summary sent to <strong>{SALON_INFO.phone}</strong>.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSaveEmailSettings({ ...emailSettings, enabled: !emailSettings.enabled })}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                        emailSettings.enabled ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-700"
+                      }`}>
+                      {emailSettings.enabled ? "Email On" : "Email Off"}
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block font-bold text-zinc-700 mb-1">Your Owner Email (receives booking alerts)</label>
+                      <input
+                        type="email"
+                        value={emailSettings.ownerEmail || ""}
+                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, ownerEmail: e.target.value })}
+                        placeholder="you@gmail.com"
+                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-zinc-700 mb-1">EmailJS Service ID</label>
+                      <input
+                        type="text"
+                        value={emailSettings.serviceId || ""}
+                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, serviceId: e.target.value })}
+                        placeholder="service_xxxxxxx"
+                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-zinc-700 mb-1">Client Receipt Template ID</label>
+                      <input
+                        type="text"
+                        value={emailSettings.templateId || ""}
+                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, templateId: e.target.value })}
+                        placeholder="template_xxxxxxx"
+                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-zinc-700 mb-1">Owner Alert Template ID (optional)</label>
+                      <input
+                        type="text"
+                        value={emailSettings.ownerTemplateId || ""}
+                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, ownerTemplateId: e.target.value })}
+                        placeholder="Uses client template if blank"
+                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block font-bold text-zinc-700 mb-1">EmailJS Public Key</label>
+                      <input
+                        type="text"
+                        value={emailSettings.publicKey || ""}
+                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, publicKey: e.target.value })}
+                        placeholder="Your EmailJS public key"
+                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <p className="text-[11px] text-zinc-500">
+                      Free setup at <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer" className="text-rose-600 font-semibold underline">emailjs.com</a>. Template variables: <code>to_email</code>, <code>client_name</code>, <code>client_phone</code>, <code>service_name</code>, <code>booking_date</code>, <code>booking_time</code>, <code>amount_paid</code>, <code>balance_due</code>.
+                    </p>
+                    <button
+                      type="button"
+                      disabled={isSendingTestEmail}
+                      onClick={handleSendTestEmailAlert}
+                      className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer disabled:opacity-50">
+                      {isSendingTestEmail ? "Sending..." : "Send Test Email"}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Private Ambient Music Control (hidden from bottom-left of public site) */}
+                <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="font-bold text-zinc-900">Ambient Background Music</p>
+                      <p className="text-zinc-500 truncate max-w-xs">{musicTrackTitle}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={toggleMusicPlay}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                        isPlayingMusic ? "bg-zinc-900 text-white" : "bg-zinc-200 text-zinc-700"
+                      }`}>
+                      {isPlayingMusic ? "Mute" : "Play"}
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-200">
+                    <div className="flex items-center gap-2">
+                      <span className="text-zinc-600 font-semibold">Volume ({Math.round(musicVolume * 100)}%)</span>
+                      <input
+                        type="range"
+                        min="0"
+                        max="0.5"
+                        step="0.01"
+                        value={musicVolume}
+                        onChange={(e) => handleMusicVolumeChange(parseFloat(e.target.value))}
+                        className="w-28 accent-rose-600 h-1 bg-zinc-200 rounded-lg cursor-pointer"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="file"
+                        ref={musicFileInputRef}
+                        onChange={handleCustomMusicUpload}
+                        accept="audio/*"
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => musicFileInputRef.current?.click()}
+                        className="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-800 font-semibold border border-zinc-300 cursor-pointer">
+                        Upload Track
+                      </button>
+                      {musicTrack !== "studio-music.mp3" && musicTrack !== "studio-music.wav" && (
+                        <button
+                          type="button"
+                          onClick={handleResetToDefaultMusic}
+                          className="text-zinc-500 hover:text-zinc-800 underline cursor-pointer">
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -4189,7 +5308,6 @@ function App() {
             {adminTab === "security" && (
               <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xl">🔒</span>
                   <div>
                     <h4 className="font-bold text-zinc-900 text-sm">Owner Master Security PIN</h4>
                     <p className="text-xs text-zinc-500">Protect confidential appointments, customer phone numbers, and revenue stats.</p>
@@ -4198,7 +5316,7 @@ function App() {
 
                 <div className="p-4 bg-white rounded-xl border border-zinc-200 space-y-3 max-w-md">
                   <p className="text-xs text-zinc-600 leading-relaxed">
-                    Clients see <strong>zero visible owner portal buttons</strong> on the website. To access this dashboard, triple-tap the <strong>TDL</strong> logo at top-left or use the subtle footer link, then enter your 4-digit Master PIN.
+                    Clients see <strong>zero visible owner portal buttons</strong> anywhere on the website. To open this dashboard, visit <strong>#owner</strong> (or <strong>?admin</strong>), press <strong>Ctrl + Shift + O</strong> (<strong>Cmd + Shift + O</strong> on Mac), or triple-tap the <strong>TDL</strong> logo at top-left — then enter your Master PIN.
                   </p>
                   
                   <div className="pt-2">
@@ -4216,7 +5334,7 @@ function App() {
                         type="button" 
                         onClick={handleChangeOwnerPin}
                         className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition">
-                        Update PIN 🔒
+                        Update PIN 
                       </button>
                     </div>
                     <p className="text-[10px] text-zinc-400 mt-1">Default PIN stored in your browser's local storage. Change it after first login.</p>
@@ -4240,8 +5358,8 @@ function App() {
               ✕
             </button>
 
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-2xl shadow-lg mb-3">
-              👑
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-sm font-black tracking-wider shadow-lg mb-3">
+              TDL
             </div>
 
             <h3 className="text-xl font-black text-zinc-900 font-serif-lux mb-1">
@@ -4276,11 +5394,11 @@ function App() {
                   background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)'
                 }}
                 className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl active:scale-95 transition cursor-pointer">
-                Unlock Salon Manager 🔓
+                Unlock Salon Manager 
               </button>
 
               <p className="text-[11px] text-zinc-400">
-                🔒 Confidential Studio Portal • Master PIN Protected
+                 Confidential Studio Portal • Master PIN Protected
               </p>
             </form>
           </div>
@@ -4299,7 +5417,6 @@ function App() {
                   type="button"
                   onClick={handleTriggerBrowserPrint}
                   className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center gap-1.5 transition">
-                  <span>🖨️</span>
                   <span>Print Now / Save PDF</span>
                 </button>
                 <button
@@ -4321,8 +5438,8 @@ function App() {
                     <h2 className="text-xl font-black text-zinc-900 font-serif-lux tracking-wide">THE DAMIAN LABEL</h2>
                   </div>
                   <p className="text-xs text-zinc-600 font-medium">Luxury Wig Revamping, Wigging, Ventilation &amp; Nails</p>
-                  <p className="text-[11px] text-zinc-500">📍 Ago Palace Way, Lagos, Nigeria • 📞 0810-002-4096</p>
-                  <p className="text-[11px] text-zinc-500">📸 IG: @the_damian_label • 🎵 TikTok: @thedamianslabel</p>
+                  <p className="text-[11px] text-zinc-500">Ago Palace Way, Lagos, Nigeria • +234 810 002 4096</p>
+                  <p className="text-[11px] text-zinc-500">IG: @the_damian_label • TikTok: @thedamianslabel</p>
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block">Receipt / Booking ID</span>
@@ -4339,7 +5456,7 @@ function App() {
                   </div>
                 ) : (
                   <div className="inline-block px-5 py-2 rounded-xl watermark-stamp-pending font-black text-xs uppercase tracking-widest bg-amber-50">
-                    ⏳ PROVISIONAL RECEIPT — AWAITING STUDIO BANK CREDIT CHECK
+                    PROVISIONAL RECEIPT — AWAITING STUDIO BANK CREDIT CHECK
                   </div>
                 )}
               </div>
@@ -4433,14 +5550,14 @@ function App() {
                 )}
                 <div className="flex justify-between">
                   <span className="text-zinc-600">Studio Phone / WhatsApp:</span>
-                  <strong className="text-emerald-700">0810-002-4096</strong>
+                  <strong className="text-emerald-700">+234 810 002 4096</strong>
                 </div>
               </div>
 
               {/* Studio Policy Note */}
               <div className="text-[10px] text-zinc-400 text-center border-t border-zinc-200 pt-3">
                 <p>Thank you for choosing <strong>The Damian Label</strong>! Ago Palace Way, Lagos, Nigeria.</p>
-                <p>Follow us on Instagram <strong>@the_damian_label</strong> &amp; TikTok <strong>@thedamianslabel</strong> to get your slay featured!</p>
+                <p>Follow us on Instagram <strong>@the_damian_label</strong> &amp; TikTok <strong>@thedamianslabel</strong> to see our latest work.</p>
               </div>
             </div>
           </div>
@@ -4451,201 +5568,156 @@ function App() {
       <div className="fixed top-6 right-6 z-50 space-y-2">
         {toasts.map(t => (
           <div key={t.id} className="px-4 py-2 rounded-xl bg-white shadow-xl border border-rose-200 text-xs font-bold text-zinc-800 flex items-center gap-2">
-            <span>{t.type === "success" ? "💖" : t.type === "warning" ? "⚠️" : "✨"}</span>
+            <span>{t.type === "success" ? "" : t.type === "warning" ? "" : ""}</span>
             <span>{t.message}</span>
           </div>
         ))}
       </div>
 
-      {/* 15. LUXURY STUDIO MUSIC PLAYER WIDGET */}
-      <div 
-        style={{
-          background: 'rgba(255, 255, 255, 0.96)',
-          backdropFilter: 'blur(16px)',
-          border: '1.5px solid rgba(251, 113, 133, 0.45)',
-          boxShadow: '0 12px 35px rgba(225, 29, 72, 0.22), 0 2px 10px rgba(0, 0, 0, 0.05)',
-        }}
-        className={`fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-5" : "bottom-5"} left-3.5 sm:left-6 z-40 transition-all duration-300 rounded-3xl ${
-          isMusicMinimized ? 'p-2 sm:p-2.5' : 'p-3 sm:p-3.5 max-w-[320px] sm:max-w-sm w-[calc(100vw-28px)] sm:w-auto'
-        }`}>
-        {isMusicMinimized ? (
-          <div className="flex items-center gap-2">
-            <button 
-              type="button"
-              onClick={toggleMusicPlay}
-              style={{ background: '#e11d48' }}
-              className="w-9 h-9 rounded-full text-white flex items-center justify-center text-xs shadow-md hover:scale-110 active:scale-95 transition cursor-pointer">
-              {isPlayingMusic ? "⏸️" : "▶️"}
-            </button>
-            <button 
-              type="button"
-              onClick={() => setIsMusicMinimized(false)}
-              className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 px-2 py-1 cursor-pointer">
-              <span>🎵</span>
-              <span className="hidden sm:inline">TDL Music</span>
-              <span>➕</span>
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 overflow-hidden">
-                {/* Play/Pause Button */}
-                <button 
-                  type="button"
-                  onClick={toggleMusicPlay}
-                  style={{
-                    background: isPlayingMusic 
-                      ? 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)' 
-                      : 'linear-gradient(135deg, #18181b 0%, #27272a 100%)',
-                    boxShadow: '0 4px 15px rgba(225, 29, 72, 0.35)'
-                  }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-white flex items-center justify-center text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex-shrink-0">
-                  {isPlayingMusic ? "⏸️" : "▶️"}
-                </button>
-
-                {/* Animated Equalizer Visualizer */}
-                <div className="flex items-end gap-1 h-5 px-1 flex-shrink-0">
-                  <span className={`w-1 bg-rose-500 rounded-full ${isPlayingMusic ? 'eq-bar-1' : 'h-1.5'}`}></span>
-                  <span className={`w-1 bg-pink-500 rounded-full ${isPlayingMusic ? 'eq-bar-2' : 'h-2.5'}`}></span>
-                  <span className={`w-1 bg-rose-600 rounded-full ${isPlayingMusic ? 'eq-bar-3' : 'h-1'}`}></span>
-                  <span className={`w-1 bg-amber-400 rounded-full ${isPlayingMusic ? 'eq-bar-4' : 'h-2'}`}></span>
-                </div>
-
-                {/* Track Details */}
-                <div className="overflow-hidden min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-rose-500 flex items-center gap-1">
-                    <span>{isPlayingMusic ? "Now Playing" : "Paused"}</span>
-                    <span>✨</span>
-                  </p>
-                  <p className="text-xs font-black text-zinc-900 truncate">
-                    {musicTrackTitle}
-                  </p>
-                </div>
-              </div>
-
-              {/* Minimize Button */}
-              <button 
-                type="button"
-                onClick={() => setIsMusicMinimized(true)}
-                className="text-zinc-400 hover:text-zinc-700 text-xs px-1.5 py-0.5 rounded cursor-pointer"
-                title="Minimize player">
-                ✕
-              </button>
-            </div>
-
-            {/* Controls: Volume & Custom Song Uploader */}
-            <div className="flex items-center justify-between gap-2 pt-1 border-t border-rose-100 text-xs">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] text-zinc-500">{musicVolume === 0 ? "🔇" : "🔊"}</span>
-                <input 
-                  type="range" 
-                  min="0" 
-                  max="1" 
-                  step="0.05"
-                  value={musicVolume}
-                  onChange={(e) => handleMusicVolumeChange(parseFloat(e.target.value))}
-                  className="w-14 sm:w-18 accent-rose-500 h-1 bg-rose-100 rounded-lg cursor-pointer" 
-                  title="Music Volume"
-                />
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <input 
-                  type="file" 
-                  ref={musicFileInputRef}
-                  onChange={handleCustomMusicUpload}
-                  accept="audio/*" 
-                  className="hidden" 
-                />
-                <button 
-                  type="button"
-                  onClick={() => musicFileInputRef.current?.click()}
-                  className="px-2 py-0.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold border border-rose-200 transition cursor-pointer flex items-center gap-1"
-                  title="Play any MP3/WAV from your phone or computer">
-                  <span>📁</span>
-                  <span>Put My Song</span>
-                </button>
-                {musicTrack !== "studio-music.mp3" && musicTrack !== "studio-music.wav" && (
-                  <button 
-                    type="button"
-                    onClick={handleResetToDefaultMusic}
-                    className="text-[10px] text-zinc-400 hover:text-zinc-600 underline cursor-pointer"
-                    title="Reset to default TDL sound">
-                    Reset
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 16. FLOATING LUCKY SLAY WHEEL TRIGGER BUTTON */}
+      {/* 15. FLOATING LUCKY SLAY WHEEL TRIGGER BUTTON (bottom-left music widget removed for a cleaner layout) */}
       <button 
         type="button"
         onClick={() => { playCuteBubblePop(); setIsSpinWheelOpen(true); }}
         style={{
-          background: 'linear-gradient(135deg, #be123c 0%, #e11d48 50%, #f43f5e 100%)',
-          boxShadow: '0 8px 25px rgba(225, 29, 72, 0.45)',
+          background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
+          boxShadow: '0 8px 25px rgba(225, 29, 72, 0.35)',
           color: '#ffffff',
-          border: '1.5px solid rgba(255, 255, 255, 0.7)'
+          border: '1px solid rgba(255, 255, 255, 0.5)'
         }}
-        className={`fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-6" : "bottom-6"} right-3.5 sm:right-6 z-40 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-black text-xs tracking-wide`}>
-        <span className="text-base animate-bounce">🎡</span>
-        <span className="hidden sm:inline">
-          {spinCount >= 2 ? "Wheel Spun (2/2)" : spinCount === 1 ? "1 Spin Left" : "Spin for Discount"}
+        className={`fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-6" : "bottom-6"} right-3.5 sm:right-6 z-40 px-4 py-2.5 rounded-full flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-bold text-xs tracking-wide`}>
+        <span>
+          {spinCount >= 2 ? "Wheel Used (2/2)" : spinCount === 1 ? "1 Spin Left" : "Spin for Discount"}
         </span>
-        <span>✨</span>
       </button>
+
+      {/* 17B. FULL-SCREEN GALLERY LIGHTBOX VIEWER (ROOT LEVEL — ALWAYS CENTERED IN VIEWPORT) */}
+      {lightboxIndex !== null && (() => {
+        const item = STUDIO_WORK_SLIDES[lightboxIndex];
+        const prev = (e) => {
+          e.stopPropagation();
+          setLightboxIndex((p) => (p - 1 + STUDIO_WORK_SLIDES.length) % STUDIO_WORK_SLIDES.length);
+        };
+        const next = (e) => {
+          e.stopPropagation();
+          setLightboxIndex((p) => (p + 1) % STUDIO_WORK_SLIDES.length);
+        };
+        const waText = encodeURIComponent(`Hello The Damian Label! I love the "${item.title}" (${item.category}) look from your gallery. Can I book this style?`);
+
+        return (
+          <div
+            className="fixed inset-0 z-[100] bg-zinc-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
+            onClick={() => setLightboxIndex(null)}>
+            <button
+              type="button"
+              aria-label="Close gallery viewer"
+              onClick={() => setLightboxIndex(null)}
+              className="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-base font-bold cursor-pointer transition z-20">
+              ✕
+            </button>
+
+            <button
+              type="button"
+              aria-label="Previous look"
+              onClick={prev}
+              className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20">
+              ‹
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next look"
+              onClick={next}
+              className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20">
+              ›
+            </button>
+
+            <div
+              className="max-w-4xl w-full my-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-zinc-900/60 border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}>
+              <div className="md:col-span-7 flex items-center justify-center">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="max-h-[60vh] md:max-h-[76vh] w-auto rounded-2xl shadow-2xl object-contain"
+                />
+              </div>
+              <div className="md:col-span-5 text-white space-y-4 text-center md:text-left">
+                <p className="text-[11px] font-mono tracking-[0.2em] text-zinc-400">
+                  {String(lightboxIndex + 1).padStart(2, "0")} / {String(STUDIO_WORK_SLIDES.length).padStart(2, "0")}
+                </p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-rose-300">
+                  {item.category}
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-serif-lux font-semibold leading-tight">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  {item.caption}
+                </p>
+                <div className="pt-3 flex flex-col sm:flex-row md:flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleUseGalleryLook(item)}
+                    className="w-full py-3 px-6 rounded-full gradient-babe text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer">
+                    Book / Customize This Look
+                  </button>
+                  <a
+                    href={`https://wa.me/2348100024096?text=${waText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                    <WhatsAppIcon className="w-4 h-4 fill-current" />
+                    <span>Ask About This Style</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* 18. LUCKY SLAY FORTUNE WHEEL MODAL */}
       {isSpinWheelOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="glass-panel p-6 sm:p-8 rounded-[36px] max-w-md w-full border border-pink-200 shadow-2xl relative text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+          <div className="bg-white p-5 sm:p-8 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center my-auto max-h-[95vh] overflow-y-auto">
             
             {/* Close Button */}
             <button 
               type="button" 
               onClick={() => setIsSpinWheelOpen(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-black text-sm flex items-center justify-center cursor-pointer">
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-sm flex items-center justify-center cursor-pointer transition">
               ✕
             </button>
 
-            <span className="text-[11px] font-black uppercase tracking-widest text-rose-500 block mb-1">
-              ✨ Lagos Babe Lucky Wheel
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-rose-500 block mb-1">
+              The Damian Label
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 font-serif-lux mb-1.5">
-              Spin &amp; Win Slay Perks! 🎡
+              Spin &amp; Win Studio Discounts
             </h3>
             
             {/* Spin Counter Status Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-700 mb-2">
-              <span>🎰</span>
-              <span>{spinCount === 0 ? "2 Lucky Spins Available Today" : spinCount === 1 ? "1 Final Spin Remaining Today" : "2 of 2 Daily Spins Used"}</span>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 mb-3">
+              <span>{spinCount === 0 ? "2 Spins Available Today" : spinCount === 1 ? "1 Final Spin Remaining Today" : "2 of 2 Daily Spins Used"}</span>
             </div>
 
-            <p className="text-xs text-zinc-600 mb-5">
-              Spin our luxury wheel! Discounts are rare gems, but every babe wins love, tips &amp; perks!
-            </p>
-
-            {/* Visual Spinning Wheel */}
-            <div className="relative w-64 h-64 mx-auto mb-6 flex items-center justify-center">
-              {/* Top Pointer Arrow (Strictly Centered at 12 o'clock) */}
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-xl">
-                <div className="w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white shadow-md -mb-1 z-10 animate-pulse"></div>
-                <div className="w-0 h-0 border-l-[11px] border-l-transparent border-r-[11px] border-r-transparent border-t-[22px] border-t-rose-600 filter drop-shadow"></div>
+            {/* Visual Spinning Wheel — Large & High-Readability */}
+            <div className="relative w-[min(82vw,370px)] h-[min(82vw,370px)] mx-auto mb-5 mt-3 flex items-center justify-center">
+              {/* Top Pointer Arrow (Centered at 12 o'clock) */}
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-xl">
+                <div className="w-4 h-4 rounded-full bg-zinc-900 border-2 border-white shadow-md -mb-1.5 z-10"></div>
+                <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[24px] border-t-zinc-900"></div>
               </div>
 
               {/* Rotating Wheel Container */}
               <div 
-                className="w-64 h-64 rounded-full border-4 border-white shadow-2xl overflow-hidden relative"
+                className="w-full h-full rounded-full border-[6px] border-zinc-900 shadow-2xl overflow-hidden relative ring-4 ring-rose-100"
                 style={{
                   transform: `rotate(${wheelRotation}deg)`,
                   transition: isSpinning ? "transform 3.8s cubic-bezier(0.15, 0.9, 0.25, 1)" : "none",
-                  boxShadow: "0 0 30px rgba(225, 29, 72, 0.35)"
+                  boxShadow: "0 16px 45px rgba(24, 24, 27, 0.28)"
                 }}>
-                <svg viewBox="0 0 100 100" className="w-full h-full">
+                <svg viewBox="0 0 100 100" className="w-full h-full block">
                   {WHEEL_PRIZES.map((prize, idx) => {
                     const sector = 360 / WHEEL_PRIZES.length;
                     const startAngle = idx * sector;
@@ -4658,6 +5730,7 @@ function App() {
                     
                     const midAngle = startAngle + (sector / 2);
                     const isWinningSlice = wonWheelPrize && (wonWheelPrize.id === prize.id);
+                    const hasLine2 = Boolean(prize.line2 && prize.line2.trim());
 
                     return (
                       <g key={prize.id || idx}>
@@ -4665,40 +5738,79 @@ function App() {
                           d={path} 
                           fill={prize.color} 
                           stroke={isWinningSlice ? "#fde047" : "#ffffff"} 
-                          strokeWidth={isWinningSlice ? "2.5" : "1.2"} 
+                          strokeWidth={isWinningSlice ? "1.8" : "0.8"} 
                         />
-                        {/* Straight, Non-Overlapping Radial Slice Group */}
+                        {/* Large, Centered, Straight Slice Label */}
                         <g transform={`rotate(${midAngle}, 50, 50)`}>
-                          <text
-                            x="50"
-                            y="16.5"
-                            fill="#ffffff"
-                            fontSize="3.1"
-                            fontWeight="900"
-                            textAnchor="middle"
-                            dominantBaseline="central">
-                            {prize.line1}
-                          </text>
-                          <text
-                            x="50"
-                            y="22.5"
-                            fill="#ffffff"
-                            fontSize="2.7"
-                            fontWeight="900"
-                            textAnchor="middle"
-                            dominantBaseline="central">
-                            {prize.line2}
-                          </text>
+                          {hasLine2 ? (
+                            <>
+                              <text
+                                x="50"
+                                y="18.5"
+                                fill="#ffffff"
+                                fontSize={prize.isDiscount ? "4.6" : "4.2"}
+                                fontWeight="900"
+                                letterSpacing="0.15"
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                style={{ paintOrder: "stroke", stroke: "rgba(0,0,0,0.22)", strokeWidth: "0.6px" }}>
+                                {prize.line1}
+                              </text>
+                              <text
+                                x="50"
+                                y="24.5"
+                                fill={prize.isDiscount ? "#fef08a" : "#ffffff"}
+                                fontSize={prize.id === "jackpot15" ? "3.5" : "4.0"}
+                                fontWeight="900"
+                                letterSpacing="0.2"
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                style={{ paintOrder: "stroke", stroke: "rgba(0,0,0,0.22)", strokeWidth: "0.55px" }}>
+                                {prize.line2}
+                              </text>
+                            </>
+                          ) : (
+                            <text
+                              x="50"
+                              y="21"
+                              fill="#ffffff"
+                              fontSize="4.1"
+                              fontWeight="800"
+                              letterSpacing="0.1"
+                              textAnchor="middle"
+                              dominantBaseline="central"
+                              style={{ paintOrder: "stroke", stroke: "rgba(0,0,0,0.2)", strokeWidth: "0.5px" }}>
+                              {prize.line1}
+                            </text>
+                          )}
                         </g>
                       </g>
                     );
                   })}
+                  {/* Subtle inner decorative ring */}
+                  <circle cx="50" cy="50" r="49.2" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="0.6" />
                 </svg>
 
                 {/* Center Hub */}
-                <div className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-white border-2 border-rose-300 shadow-lg flex items-center justify-center font-black text-rose-600 text-xs">
+                <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center font-black text-zinc-900 text-xs sm:text-sm tracking-wider">
                   TDL
                 </div>
+              </div>
+            </div>
+
+            {/* Clear Discount Prizes Strip */}
+            <div className="grid grid-cols-3 gap-2 mb-5 max-w-md mx-auto">
+              <div className="py-2 px-2 rounded-xl bg-rose-50 border border-rose-200">
+                <p className="text-xs sm:text-sm font-black text-rose-700 leading-tight">₦1,000 OFF</p>
+                <p className="text-[10px] text-zinc-500 mt-0.5">Discount</p>
+              </div>
+              <div className="py-2 px-2 rounded-xl bg-fuchsia-50 border border-fuchsia-200">
+                <p className="text-xs sm:text-sm font-black text-fuchsia-700 leading-tight">₦2,000 OFF</p>
+                <p className="text-[10px] text-zinc-500 mt-0.5">Rare Win</p>
+              </div>
+              <div className="py-2 px-2 rounded-xl bg-zinc-900 border border-zinc-800">
+                <p className="text-xs sm:text-sm font-black text-amber-300 leading-tight">15% OFF</p>
+                <p className="text-[10px] text-zinc-300 mt-0.5">Jackpot</p>
               </div>
             </div>
 
@@ -4706,7 +5818,7 @@ function App() {
             {wonWheelPrize ? (
               wonWheelPrize.isDiscount ? (
                 <div className="space-y-3 bg-rose-50/90 p-4 rounded-2xl border border-rose-300">
-                  <span className="text-3xl animate-bounce block">🎉</span>
+                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-rose-600 mb-1">Winner</p>
                   <h4 className="text-lg font-black text-rose-600 font-serif-lux">
                     JACKPOT WINNER: {wonWheelPrize.label}!
                   </h4>
@@ -4724,15 +5836,15 @@ function App() {
                     onClick={handleApplyWheelPrize}
                     style={{ backgroundColor: '#e11d48' }}
                     className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
-                    Claim &amp; Apply Discount to Booking 💖
+                    Claim &amp; Apply Discount to Booking 
                   </button>
                   <p className="text-[11px] text-zinc-500 font-medium">
-                    {spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout 💅" : "You have 1 spin remaining! You can spin again or claim this code now 💖"}
+                    {spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout" : "You have 1 spin remaining! You can spin again or claim this code now "}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3 bg-zinc-50 p-4 rounded-2xl border border-zinc-200">
-                  <span className="text-3xl block">💋</span>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-1">Result</p>
                   <h4 className="text-base font-black text-zinc-900 font-serif-lux">
                     {wonWheelPrize.label}
                   </h4>
@@ -4745,11 +5857,11 @@ function App() {
                         type="button"
                         onClick={() => { setWonWheelPrize(null); handleSpinWheel(); }}
                         className="flex-1 py-2.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer">
-                        Spin Again (1 Spin Left) 🎡
+                        Spin Again (1 Spin Left) 
                       </button>
                     ) : (
                       <div className="flex-1 py-2.5 px-3 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1">
-                        <span>✨ 2 of 2 Spins Used Today</span>
+                        <span>2 of 2 Spins Used Today</span>
                       </div>
                     )}
                     <button
@@ -4757,31 +5869,31 @@ function App() {
                       onClick={() => { setIsSpinWheelOpen(false); bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); }}
                       style={{ backgroundColor: '#e11d48' }}
                       className="flex-1 py-2.5 rounded-full text-white font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition cursor-pointer">
-                      Book Appointment 💅
+                      Book Appointment 
                     </button>
                   </div>
                   {spinCount >= 2 && (
                     <p className="text-[11px] text-zinc-500 italic mt-1">
-                      You've used your 2 spins for today, babe! You can come back tomorrow for 2 new spins, or book your luxury hair slay right now! 💖
+                      You've used both of your spins for today. Come back tomorrow for 2 more, or book your appointment directly. 
                     </p>
                   )}
                 </div>
               )
             ) : spinCount >= 2 ? (
               <div className="space-y-3 bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
-                <span className="text-2xl block">👑</span>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700 mb-1">Limit Reached</p>
                 <h4 className="text-sm font-black text-amber-900 font-serif-lux">
                   2 of 2 Daily Spins Used!
                 </h4>
                 <p className="text-xs text-zinc-600">
-                  You have used both of your 2 lucky spins for today, babe! You can come back tomorrow to spin again, or book your luxury hair appointment right now! 💅✨
+                  You've used both of your spins for today. Come back tomorrow to spin again, or book your appointment right now. 
                 </p>
                 <button
                   type="button"
                   onClick={() => { setIsSpinWheelOpen(false); bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); }}
                   style={{ backgroundColor: '#e11d48' }}
                   className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer">
-                  Book Your Appointment Now 💅✨
+                  Book Your Appointment Now 
                 </button>
               </div>
             ) : (
@@ -4797,10 +5909,10 @@ function App() {
                 }}
                 className="w-full py-3.5 rounded-full text-white font-black text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition cursor-pointer disabled:opacity-50">
                 {isSpinning 
-                  ? "Spinning Lucky Wheel... 🎡" 
+                  ? "Spinning Lucky Wheel..." 
                   : spinCount === 1 
-                  ? "USE FINAL SPIN! (1 Left) 🎡✨" 
-                  : "SPIN THE SLAY WHEEL! (2 Spins) 🎡✨"}
+                  ? "USE FINAL SPIN! (1 Left)" 
+                  : "SPIN FOR DISCOUNT"}
               </button>
             )}
 
@@ -4819,8 +5931,6 @@ function App() {
             boxShadow: '0 8px 25px rgba(0, 0, 0, 0.08)'
           }}
           className="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-30 hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full text-xs transition-all shadow-lg cursor-pointer hover:scale-105">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span className="text-sm">{SOCIAL_PROOF_EVENTS[socialProofIndex].icon}</span>
           <span className="text-zinc-700 font-medium">
             <strong className="text-zinc-900 font-bold">{SOCIAL_PROOF_EVENTS[socialProofIndex].client}</strong> from {SOCIAL_PROOF_EVENTS[socialProofIndex].area} booked <span className="text-rose-600 font-bold">{SOCIAL_PROOF_EVENTS[socialProofIndex].service}</span>
           </span>
@@ -4866,7 +5976,7 @@ function App() {
               boxShadow: '0 4px 14px rgba(225, 29, 72, 0.4)'
             }}
             className="px-5 py-2 rounded-full text-white font-black text-xs shadow-md active:scale-95 cursor-pointer">
-            Book Slay ✨
+            Book Now 
           </button>
         </div>
       )}
