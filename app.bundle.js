@@ -810,7 +810,8 @@ function App() {
   });
   const [newBlockedDateInput, setNewBlockedDateInput] = useState("");
   const [adminTab, setAdminTab] = useState("bookings"); // "bookings", "analytics", "availability", "payments", "alerts", "security"
-  const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed"
+  const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed", "balance_due"
+  const [adminSearchQuery, setAdminSearchQuery] = useState("");
   const [analyticsView, setAnalyticsView] = useState("daily"); // "daily", "weekly", "monthly"
   const [analyticsDate, setAnalyticsDate] = useState(() => new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
   const [receiptToPrint, setReceiptToPrint] = useState(null);
@@ -1772,6 +1773,81 @@ function App() {
         declinedAt: new Date().toISOString()
       }));
     }
+  };
+  const getCollectedAmount = b => {
+    if (!b || b.status === "Declined") return 0;
+    const initial = b.amountPaidOnline || b.depositPaid || 0;
+    const balance = b.balancePaid ? b.balancePaidAmount || b.dueAtSalon || 0 : 0;
+    return initial + balance;
+  };
+  const handleConfirmBalance = (bookingId, method) => {
+    const paidAt = new Date().toISOString();
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        return {
+          ...b,
+          balancePaid: true,
+          balancePaidAmount: b.dueAtSalon || 0,
+          balanceMethod: method,
+          balancePaidAt: paidAt
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    playNotificationChime();
+    showToast(`Balance confirmed via ${method} for #${bookingId}.`, "success");
+    if (receiptToPrint && receiptToPrint.id === bookingId) {
+      setReceiptToPrint(prev => ({
+        ...prev,
+        balancePaid: true,
+        balancePaidAmount: prev.dueAtSalon || 0,
+        balanceMethod: method,
+        balancePaidAt: paidAt
+      }));
+    }
+  };
+  const handleResetBalance = bookingId => {
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        return {
+          ...b,
+          balancePaid: false,
+          balancePaidAmount: 0,
+          balanceMethod: null,
+          balancePaidAt: null
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    showToast(`Balance confirmation cleared for #${bookingId}.`, "info");
+    if (receiptToPrint && receiptToPrint.id === bookingId) {
+      setReceiptToPrint(prev => ({
+        ...prev,
+        balancePaid: false,
+        balancePaidAmount: 0,
+        balanceMethod: null,
+        balancePaidAt: null
+      }));
+    }
+  };
+  const handleToggleServiceCompleted = bookingId => {
+    const now = new Date().toISOString();
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        const nextCompleted = !b.serviceCompleted;
+        return {
+          ...b,
+          serviceCompleted: nextCompleted,
+          completedAt: nextCompleted ? now : null
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    const target = updated.find(b => b.id === bookingId);
+    showToast(target && target.serviceCompleted ? `Order #${bookingId} marked as completed.` : `Order #${bookingId} reopened as in progress.`, "info");
   };
   const totals = useMemo(() => {
     const servicePrice = selectedService ? selectedService.price : 0;
@@ -2841,7 +2917,7 @@ function App() {
   }, "Frequently Asked Questions")), (() => {
     const faqs = [{
       q: "How long does a wig revamp or customization take?",
-      a: "Standard turnaround for revamping, deep steam wash, and styling is 72HOURS. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
+      a: "Standard turnaround for revamping, deep steam wash, and styling is 72 hours. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
     }, {
       q: "Can I send my wig via a dispatch rider in Lagos?",
       a: "Yes. You can drop off at our Ago Palace Way studio or send your wig via Gokada, Kwik, Chowdeck, or any trusted rider. Just message us on WhatsApp with the rider's contact details when dispatching."
@@ -2857,6 +2933,9 @@ function App() {
     }, {
       q: "What are your studio opening hours?",
       a: "We are open Monday to Saturday from 9:00 AM to 6:30 PM at Ago Palace Way, Lagos. We are closed on Sundays."
+    }, {
+      q: "What happens if I am late for my appointment?",
+      a: "Please arrive on time for your scheduled slot. Lateness attracts a fine, and arriving significantly late may require rescheduling so we do not keep other clients waiting."
     }];
     return faqs.map((item, idx) => {
       const isOpen = openFaqIndex === idx;
@@ -3379,6 +3458,12 @@ function App() {
       className: "text-[10px] opacity-75 font-normal"
     }, "Available"));
   })))), /*#__PURE__*/React.createElement("div", {
+    className: "p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5"
+  }, "Studio Policy"), /*#__PURE__*/React.createElement("p", {
+    className: "leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", null, "Lateness attracts a fine."), " Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.")), /*#__PURE__*/React.createElement("div", {
     className: "pt-6 border-t border-rose-100 flex justify-between items-center"
   }, /*#__PURE__*/React.createElement("button", {
     onClick: () => setStep(1),
@@ -3573,7 +3658,13 @@ function App() {
     checked: termsAccepted,
     onChange: e => setTermsAccepted(e.target.checked),
     className: "mt-1"
-  }), /*#__PURE__*/React.createElement("span", null, "I understand that online payment of ", /*#__PURE__*/React.createElement("strong", null, formatNaira(totals.amountToPayNow)), " confirms and locks my slot with The Damian Label.")), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("span", null, "I understand that online payment of ", /*#__PURE__*/React.createElement("strong", null, formatNaira(totals.amountToPayNow)), " confirms and locks my slot with The Damian Label, and that ", /*#__PURE__*/React.createElement("strong", null, "lateness attracts a fine"), ".")), /*#__PURE__*/React.createElement("div", {
+    className: "p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5"
+  }, "Studio Policy"), /*#__PURE__*/React.createElement("p", {
+    className: "leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", null, "Lateness attracts a fine."), " Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.")), /*#__PURE__*/React.createElement("div", {
     className: "pt-6 border-t border-rose-100 flex justify-between items-center"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -4091,7 +4182,7 @@ function App() {
     className: "text-xs text-amber-700"
   }, "Funds Collected (\u20A6)"), /*#__PURE__*/React.createElement("p", {
     className: "text-xl font-black text-amber-700"
-  }, formatNaira(adminBookings.reduce((sum, b) => sum + (b.amountPaidOnline || b.depositPaid || 0), 0)))), /*#__PURE__*/React.createElement("div", {
+  }, formatNaira(adminBookings.reduce((sum, b) => sum + getCollectedAmount(b), 0)))), /*#__PURE__*/React.createElement("div", {
     className: "p-4 bg-zinc-50 rounded-2xl border border-zinc-200"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-xs text-zinc-500"
@@ -4167,7 +4258,7 @@ function App() {
 
     // ── Daily ────────────────────────────────────────────────
     const dailyBookings = adminBookings.filter(b => getBookingDay(b) === analyticsDate);
-    const dailyRevenue = dailyBookings.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0);
+    const dailyRevenue = dailyBookings.reduce((s, b) => s + getCollectedAmount(b), 0);
     const dailyProjected = dailyBookings.reduce((s, b) => s + (b.finalTotal || 0), 0);
 
     // ── Weekly ───────────────────────────────────────────────
@@ -4188,7 +4279,7 @@ function App() {
         day: dayNames[i],
         date: day,
         count: bs.length,
-        revenue: bs.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0),
+        revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
         projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
         confirmed: bs.filter(b => b.status === "Confirmed").length
       };
@@ -4209,7 +4300,7 @@ function App() {
         d: i + 1,
         day,
         count: bs.length,
-        revenue: bs.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0),
+        revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
         projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
         confirmed: bs.filter(b => b.status === "Confirmed").length
       };
@@ -4563,9 +4654,11 @@ function App() {
   })(), adminTab === "bookings" && /*#__PURE__*/React.createElement("div", {
     className: "space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-zinc-100"
+    className: "flex flex-col gap-3 pb-3 border-b border-zinc-100"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex gap-2"
+    className: "flex items-center justify-between flex-wrap gap-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2 flex-wrap"
   }, [{
     id: "all",
     label: `All Orders (${adminBookings.length})`
@@ -4575,16 +4668,23 @@ function App() {
   }, {
     id: "confirmed",
     label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})`
+  }, {
+    id: "balance_due",
+    label: `Balance Due (${adminBookings.filter(b => b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid).length})`
   }].map(f => /*#__PURE__*/React.createElement("button", {
     key: f.id,
     type: "button",
     onClick: () => setAdminBookingsFilter(f.id),
-    className: `px-3 py-1.5 rounded-full text-xs font-bold transition ${adminBookingsFilter === f.id ? "bg-zinc-900 text-white shadow-xs" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"}`
+    className: `px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${adminBookingsFilter === f.id ? "bg-zinc-900 text-white shadow-xs" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"}`
   }, f.label))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 flex-wrap"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[11px] text-zinc-400"
-  }, /*#__PURE__*/React.createElement("em", null, "Tap \"I Have Seen The Money\" once funds hit your account to confirm the client schedule!")), adminBookings.length > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "flex items-center gap-2 flex-wrap"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "search",
+    value: adminSearchQuery,
+    onChange: e => setAdminSearchQuery(e.target.value),
+    placeholder: "Search name, phone, or #ID...",
+    className: "px-3 py-1.5 rounded-full border border-zinc-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-300 w-52"
+  }), adminBookings.length > 0 && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => {
       if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
@@ -4592,12 +4692,20 @@ function App() {
         showToast("All orders cleared. Fresh start!", "info");
       }
     },
-    className: "px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1 ml-auto"
-  }, /*#__PURE__*/React.createElement("span", null, "Clear All Orders")))), /*#__PURE__*/React.createElement("div", {
+    className: "px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1"
+  }, /*#__PURE__*/React.createElement("span", null, "Clear All Orders")))), /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-zinc-400"
+  }, /*#__PURE__*/React.createElement("em", null, "Tap \"I Have Seen The Money\" once funds hit your account, and confirm Cash or Transfer when the remaining balance is paid at pickup."))), /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
   }, adminBookings.filter(b => {
-    if (adminBookingsFilter === "pending") return b.status === "Pending Verification";
-    if (adminBookingsFilter === "confirmed") return b.status === "Confirmed";
+    if (adminBookingsFilter === "pending" && b.status !== "Pending Verification") return false;
+    if (adminBookingsFilter === "confirmed" && b.status !== "Confirmed") return false;
+    if (adminBookingsFilter === "balance_due" && !(b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid)) return false;
+    const q = adminSearchQuery.trim().toLowerCase();
+    if (q) {
+      const hay = `${b.id || ""} ${b.clientName || ""} ${b.clientPhone || ""} ${b.serviceName || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   }).map(b => {
     const isPending = b.status === "Pending Verification";
@@ -4643,10 +4751,37 @@ function App() {
     }, formatNaira(b.finalTotal))), /*#__PURE__*/React.createElement("div", {
       className: "flex sm:justify-end gap-2 text-emerald-700 font-bold"
     }, /*#__PURE__*/React.createElement("span", null, "Amount Paid Online:"), /*#__PURE__*/React.createElement("span", null, formatNaira(b.amountPaidOnline || b.depositPaid || 0))), b.dueAtSalon > 0 && /*#__PURE__*/React.createElement("div", {
-      className: "flex sm:justify-end gap-2 text-amber-800 font-semibold text-[11px]"
-    }, /*#__PURE__*/React.createElement("span", null, "Balance Due at Pickup:"), /*#__PURE__*/React.createElement("span", null, formatNaira(b.dueAtSalon))), b.paymentReference && /*#__PURE__*/React.createElement("p", {
+      className: `flex sm:justify-end gap-2 font-semibold text-[11px] ${b.balancePaid ? "text-emerald-700" : "text-amber-800"}`
+    }, /*#__PURE__*/React.createElement("span", null, b.balancePaid ? `Balance Paid (${b.balanceMethod}):` : "Balance Due at Pickup:"), /*#__PURE__*/React.createElement("span", null, formatNaira(b.dueAtSalon))), b.paymentReference && /*#__PURE__*/React.createElement("p", {
       className: "font-mono text-[10px] text-zinc-500"
-    }, "Ref: ", b.paymentReference))), isPending && /*#__PURE__*/React.createElement("div", {
+    }, "Ref: ", b.paymentReference))), !isDeclined && b.dueAtSalon > 0 && /*#__PURE__*/React.createElement("div", {
+      className: `mt-2 px-3 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${b.balancePaid ? "bg-emerald-50/70 border-emerald-200 text-emerald-900" : "bg-stone-50 border-stone-200 text-zinc-800"}`
+    }, b.balancePaid ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2 flex-wrap"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "font-bold text-emerald-800"
+    }, "Balance of ", formatNaira(b.dueAtSalon), " received via ", b.balanceMethod, " \u2713"), b.balancePaidAt && /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] text-zinc-500"
+    }, "(", new Date(b.balancePaidAt).toLocaleString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }), ")")), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => handleResetBalance(b.id),
+      className: "text-[11px] font-bold text-zinc-500 hover:text-rose-600 underline cursor-pointer"
+    }, "Undo")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, "Balance Due (", formatNaira(b.dueAtSalon), "):"), " Confirm how you received it:"), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => handleConfirmBalance(b.id, "Cash"),
+      className: "px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-[11px] transition cursor-pointer"
+    }, "Confirm Cash"), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => handleConfirmBalance(b.id, "Transfer"),
+      className: "px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition cursor-pointer"
+    }, "Confirm Transfer")))), isPending && /*#__PURE__*/React.createElement("div", {
       className: "mt-2 pt-3 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-3"
     }, /*#__PURE__*/React.createElement("div", {
       className: "text-xs text-amber-900"
@@ -4679,8 +4814,12 @@ function App() {
       hour: '2-digit',
       minute: '2-digit'
     }), ")")), /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2"
+      className: "flex items-center gap-2 flex-wrap"
     }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => handleToggleServiceCompleted(b.id),
+      className: `px-3 py-1.5 rounded-xl font-bold text-xs border transition cursor-pointer ${b.serviceCompleted ? "bg-zinc-900 text-white border-zinc-900" : "bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-300"}`
+    }, b.serviceCompleted ? "Service Completed ✓" : "Mark Completed"), /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => handleOpenPrintReceipt(b),
       className: "px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 font-bold text-xs border border-zinc-300 shadow-xs flex items-center gap-1 transition"
@@ -5230,10 +5369,10 @@ function App() {
   }, "Amount Paid Online:"), /*#__PURE__*/React.createElement("td", {
     className: "p-3 text-right font-black text-sm"
   }, formatNaira(receiptToPrint.amountPaidOnline || receiptToPrint.depositPaid || 0))), receiptToPrint.dueAtSalon > 0 && /*#__PURE__*/React.createElement("tr", {
-    className: "text-amber-800"
+    className: receiptToPrint.balancePaid ? "text-emerald-700" : "text-amber-800"
   }, /*#__PURE__*/React.createElement("td", {
     className: "p-3"
-  }, "Balance Due at Studio / Delivery:"), /*#__PURE__*/React.createElement("td", {
+  }, receiptToPrint.balancePaid ? `Balance Paid (${receiptToPrint.balanceMethod || "Studio"}):` : "Balance Due at Studio / Delivery:"), /*#__PURE__*/React.createElement("td", {
     className: "p-3 text-right font-black text-sm"
   }, formatNaira(receiptToPrint.dueAtSalon)))))), /*#__PURE__*/React.createElement("div", {
     className: "bg-rose-50/60 p-4 rounded-2xl border border-rose-200 text-xs space-y-1"
@@ -5243,7 +5382,13 @@ function App() {
     className: "text-zinc-600"
   }, "Payment Channel:"), /*#__PURE__*/React.createElement("strong", {
     className: "text-zinc-900"
-  }, receiptToPrint.paymentMethod === 'bank_transfer' ? 'Direct Nigerian Bank Transfer' : 'Paystack Online (Card/Transfer/USSD)')), receiptToPrint.paymentReference && /*#__PURE__*/React.createElement("div", {
+  }, receiptToPrint.paymentMethod === 'bank_transfer' ? 'Direct Nigerian Bank Transfer' : 'Paystack Online (Card/Transfer/USSD)')), receiptToPrint.balancePaid && /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-zinc-600"
+  }, "Balance Payment Method:"), /*#__PURE__*/React.createElement("strong", {
+    className: "text-emerald-700"
+  }, receiptToPrint.balanceMethod, " (Settled)")), receiptToPrint.paymentReference && /*#__PURE__*/React.createElement("div", {
     className: "flex justify-between font-mono"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-zinc-600"
@@ -5255,7 +5400,9 @@ function App() {
     className: "text-zinc-600"
   }, "Studio Phone / WhatsApp:"), /*#__PURE__*/React.createElement("strong", {
     className: "text-emerald-700"
-  }, "+234 810 002 4096"))), /*#__PURE__*/React.createElement("div", {
+  }, "+234 810 002 4096")), /*#__PURE__*/React.createElement("p", {
+    className: "pt-2 mt-2 border-t border-rose-200/70 text-[11px] text-amber-900 font-semibold"
+  }, "Policy Notice: Lateness attracts a fine. Please arrive on time for your scheduled appointment.")), /*#__PURE__*/React.createElement("div", {
     className: "text-[10px] text-zinc-400 text-center border-t border-zinc-200 pt-3"
   }, /*#__PURE__*/React.createElement("p", null, "Thank you for choosing ", /*#__PURE__*/React.createElement("strong", null, "The Damian Label"), "! Ago Palace Way, Lagos, Nigeria."), /*#__PURE__*/React.createElement("p", null, "Follow us on Instagram ", /*#__PURE__*/React.createElement("strong", null, "@the_damian_label"), " & TikTok ", /*#__PURE__*/React.createElement("strong", null, "@thedamianslabel"), " to see our latest work."))))), /*#__PURE__*/React.createElement("div", {
     className: "fixed top-6 right-6 z-50 space-y-2"

@@ -583,7 +583,8 @@ function App() {
   });
   const [newBlockedDateInput, setNewBlockedDateInput] = useState("");
   const [adminTab, setAdminTab] = useState("bookings"); // "bookings", "analytics", "availability", "payments", "alerts", "security"
-  const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed"
+  const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed", "balance_due"
+  const [adminSearchQuery, setAdminSearchQuery] = useState("");
   const [analyticsView, setAnalyticsView] = useState("daily"); // "daily", "weekly", "monthly"
   const [analyticsDate, setAnalyticsDate] = useState(() => new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
   const [receiptToPrint, setReceiptToPrint] = useState(null);
@@ -1623,6 +1624,90 @@ function App() {
         declinedAt: new Date().toISOString()
       }));
     }
+  };
+
+  const getCollectedAmount = (b) => {
+    if (!b || b.status === "Declined") return 0;
+    const initial = b.amountPaidOnline || b.depositPaid || 0;
+    const balance = b.balancePaid ? (b.balancePaidAmount || b.dueAtSalon || 0) : 0;
+    return initial + balance;
+  };
+
+  const handleConfirmBalance = (bookingId, method) => {
+    const paidAt = new Date().toISOString();
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        return {
+          ...b,
+          balancePaid: true,
+          balancePaidAmount: b.dueAtSalon || 0,
+          balanceMethod: method,
+          balancePaidAt: paidAt
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    playNotificationChime();
+    showToast(`Balance confirmed via ${method} for #${bookingId}.`, "success");
+    if (receiptToPrint && receiptToPrint.id === bookingId) {
+      setReceiptToPrint(prev => ({
+        ...prev,
+        balancePaid: true,
+        balancePaidAmount: prev.dueAtSalon || 0,
+        balanceMethod: method,
+        balancePaidAt: paidAt
+      }));
+    }
+  };
+
+  const handleResetBalance = (bookingId) => {
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        return {
+          ...b,
+          balancePaid: false,
+          balancePaidAmount: 0,
+          balanceMethod: null,
+          balancePaidAt: null
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    showToast(`Balance confirmation cleared for #${bookingId}.`, "info");
+    if (receiptToPrint && receiptToPrint.id === bookingId) {
+      setReceiptToPrint(prev => ({
+        ...prev,
+        balancePaid: false,
+        balancePaidAmount: 0,
+        balanceMethod: null,
+        balancePaidAt: null
+      }));
+    }
+  };
+
+  const handleToggleServiceCompleted = (bookingId) => {
+    const now = new Date().toISOString();
+    const updated = adminBookings.map(b => {
+      if (b.id === bookingId) {
+        const nextCompleted = !b.serviceCompleted;
+        return {
+          ...b,
+          serviceCompleted: nextCompleted,
+          completedAt: nextCompleted ? now : null
+        };
+      }
+      return b;
+    });
+    persistBookings(updated);
+    const target = updated.find(b => b.id === bookingId);
+    showToast(
+      target && target.serviceCompleted
+        ? `Order #${bookingId} marked as completed.`
+        : `Order #${bookingId} reopened as in progress.`,
+      "info"
+    );
   };
 
   const totals = useMemo(() => {
@@ -2745,7 +2830,7 @@ function App() {
                 const faqs = [
                   {
                     q: "How long does a wig revamp or customization take?",
-                    a: "Standard turnaround for revamping, deep steam wash, and styling is 72HOURS. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
+                    a: "Standard turnaround for revamping, deep steam wash, and styling is 72 hours. Custom wigging and hair ventilation take 3–5 days depending on density and repair needed. Need it faster? Express 24-hour rush service is available on request."
                   },
                   {
                     q: "Can I send my wig via a dispatch rider in Lagos?",
@@ -2766,6 +2851,10 @@ function App() {
                   {
                     q: "What are your studio opening hours?",
                     a: "We are open Monday to Saturday from 9:00 AM to 6:30 PM at Ago Palace Way, Lagos. We are closed on Sundays."
+                  },
+                  {
+                    q: "What happens if I am late for my appointment?",
+                    a: "Please arrive on time for your scheduled slot. Lateness attracts a fine, and arriving significantly late may require rescheduling so we do not keep other clients waiting."
                   }
                 ];
 
@@ -3423,6 +3512,13 @@ function App() {
                     </div>
                   </div>
 
+                  <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+                    <span className="font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
+                    <p className="leading-relaxed">
+                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.
+                    </p>
+                  </div>
+
                   <div className="pt-6 border-t border-rose-100 flex justify-between items-center">
                     <button onClick={() => setStep(1)} className="px-6 py-3 rounded-full bg-zinc-100 text-zinc-700 text-sm font-bold">← Back</button>
                     <button onClick={() => setStep(3)} className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md">Next: Pay & Confirm →</button>
@@ -3622,10 +3718,17 @@ function App() {
 
                     <label className="flex items-start gap-3 cursor-pointer text-xs text-zinc-600">
                       <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-1" />
-                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label.</span>
+                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label, and that <strong>lateness attracts a fine</strong>.</span>
                     </label>
 
-                    <div className="pt-6 border-t border-rose-100 flex justify-between items-center">
+                    <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+                    <span className="font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
+                    <p className="leading-relaxed">
+                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-rose-100 flex justify-between items-center">
                       <button type="button" onClick={() => setStep(2)} className="px-6 py-3 rounded-full bg-zinc-100 text-sm font-bold">← Back</button>
                       <button 
                         type="submit" 
@@ -4208,7 +4311,7 @@ function App() {
               </div>
               <div className="p-4 bg-amber-50 rounded-2xl border border-amber-100">
                 <span className="text-xs text-amber-700">Funds Collected (₦)</span>
-                <p className="text-xl font-black text-amber-700">{formatNaira(adminBookings.reduce((sum, b) => sum + (b.amountPaidOnline || b.depositPaid || 0), 0))}</p>
+                <p className="text-xl font-black text-amber-700">{formatNaira(adminBookings.reduce((sum, b) => sum + getCollectedAmount(b), 0))}</p>
               </div>
               <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-200">
                 <span className="text-xs text-zinc-500">Projected Revenue</span>
@@ -4328,7 +4431,7 @@ function App() {
 
               // ── Daily ────────────────────────────────────────────────
               const dailyBookings = adminBookings.filter(b => getBookingDay(b) === analyticsDate);
-              const dailyRevenue = dailyBookings.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0);
+              const dailyRevenue = dailyBookings.reduce((s, b) => s + getCollectedAmount(b), 0);
               const dailyProjected = dailyBookings.reduce((s, b) => s + (b.finalTotal || 0), 0);
 
               // ── Weekly ───────────────────────────────────────────────
@@ -4343,7 +4446,7 @@ function App() {
                   day: dayNames[i],
                   date: day,
                   count: bs.length,
-                  revenue: bs.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0),
+                  revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
                   projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
                   confirmed: bs.filter(b => b.status === "Confirmed").length
                 };
@@ -4361,7 +4464,7 @@ function App() {
                 return {
                   d: i + 1, day,
                   count: bs.length,
-                  revenue: bs.reduce((s, b) => s + (b.amountPaidOnline || b.depositPaid || 0), 0),
+                  revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
                   projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
                   confirmed: bs.filter(b => b.status === "Confirmed").length
                 };
@@ -4721,54 +4824,70 @@ function App() {
             {/* TAB 1: BOOKINGS & PAYMENT VERIFICATION */}
             {adminTab === "bookings" && (
               <div className="space-y-4">
-                {/* Filter Pills */}
-                <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-zinc-100">
-                  <div className="flex gap-2">
-                    {[
-                      { id: "all", label: `All Orders (${adminBookings.length})` },
-                      { id: "pending", label: `Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})` },
-                      { id: "confirmed", label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})` }
-                    ].map(f => (
-                      <button
-                        key={f.id}
-                        type="button"
-                        onClick={() => setAdminBookingsFilter(f.id)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                          adminBookingsFilter === f.id
-                            ? "bg-zinc-900 text-white shadow-xs"
-                            : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
-                        }`}>
-                        {f.label}
-                      </button>
-                    ))}
-                  </div>
+                {/* Filter Pills & Search */}
+                <div className="flex flex-col gap-3 pb-3 border-b border-zinc-100">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <div className="flex gap-2 flex-wrap">
+                      {[
+                        { id: "all", label: `All Orders (${adminBookings.length})` },
+                        { id: "pending", label: `Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})` },
+                        { id: "confirmed", label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})` },
+                        { id: "balance_due", label: `Balance Due (${adminBookings.filter(b => b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid).length})` }
+                      ].map(f => (
+                        <button
+                          key={f.id}
+                          type="button"
+                          onClick={() => setAdminBookingsFilter(f.id)}
+                          className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                            adminBookingsFilter === f.id
+                              ? "bg-zinc-900 text-white shadow-xs"
+                              : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
+                          }`}>
+                          {f.label}
+                        </button>
+                      ))}
+                    </div>
 
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <p className="text-[11px] text-zinc-400">
-                       <em>Tap "I Have Seen The Money" once funds hit your account to confirm the client schedule!</em>
-                    </p>
-                    {adminBookings.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
-                            persistBookings([]);
-                            showToast("All orders cleared. Fresh start!", "info");
-                          }
-                        }}
-                        className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1 ml-auto">
-                        <span>Clear All Orders</span>
-                      </button>
-                    )}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <input
+                        type="search"
+                        value={adminSearchQuery}
+                        onChange={(e) => setAdminSearchQuery(e.target.value)}
+                        placeholder="Search name, phone, or #ID..."
+                        className="px-3 py-1.5 rounded-full border border-zinc-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-300 w-52"
+                      />
+                      {adminBookings.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
+                              persistBookings([]);
+                              showToast("All orders cleared. Fresh start!", "info");
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1">
+                          <span>Clear All Orders</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
+                  <p className="text-[11px] text-zinc-400">
+                    <em>Tap "I Have Seen The Money" once funds hit your account, and confirm Cash or Transfer when the remaining balance is paid at pickup.</em>
+                  </p>
                 </div>
 
                 {/* Orders List */}
                 <div className="space-y-3">
                   {adminBookings
                     .filter(b => {
-                      if (adminBookingsFilter === "pending") return b.status === "Pending Verification";
-                      if (adminBookingsFilter === "confirmed") return b.status === "Confirmed";
+                      if (adminBookingsFilter === "pending" && b.status !== "Pending Verification") return false;
+                      if (adminBookingsFilter === "confirmed" && b.status !== "Confirmed") return false;
+                      if (adminBookingsFilter === "balance_due" && !(b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid)) return false;
+                      const q = adminSearchQuery.trim().toLowerCase();
+                      if (q) {
+                        const hay = `${b.id || ""} ${b.clientName || ""} ${b.clientPhone || ""} ${b.serviceName || ""}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                      }
                       return true;
                     })
                     .map(b => {
@@ -4836,8 +4955,8 @@ function App() {
                                 <span>{formatNaira(b.amountPaidOnline || b.depositPaid || 0)}</span>
                               </div>
                               {b.dueAtSalon > 0 && (
-                                <div className="flex sm:justify-end gap-2 text-amber-800 font-semibold text-[11px]">
-                                  <span>Balance Due at Pickup:</span>
+                                <div className={`flex sm:justify-end gap-2 font-semibold text-[11px] ${b.balancePaid ? "text-emerald-700" : "text-amber-800"}`}>
+                                  <span>{b.balancePaid ? `Balance Paid (${b.balanceMethod}):` : "Balance Due at Pickup:"}</span>
                                   <span>{formatNaira(b.dueAtSalon)}</span>
                                 </div>
                               )}
@@ -4846,6 +4965,56 @@ function App() {
                               )}
                             </div>
                           </div>
+
+                          {/* Balance Collection Confirmation (Cash or Transfer) */}
+                          {!isDeclined && b.dueAtSalon > 0 && (
+                            <div className={`mt-2 px-3 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
+                              b.balancePaid
+                                ? "bg-emerald-50/70 border-emerald-200 text-emerald-900"
+                                : "bg-stone-50 border-stone-200 text-zinc-800"
+                            }`}>
+                              {b.balancePaid ? (
+                                <>
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <span className="font-bold text-emerald-800">
+                                      Balance of {formatNaira(b.dueAtSalon)} received via {b.balanceMethod} ✓
+                                    </span>
+                                    {b.balancePaidAt && (
+                                      <span className="text-[10px] text-zinc-500">
+                                        ({new Date(b.balancePaidAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleResetBalance(b.id)}
+                                    className="text-[11px] font-bold text-zinc-500 hover:text-rose-600 underline cursor-pointer">
+                                    Undo
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <span>
+                                    <strong>Balance Due ({formatNaira(b.dueAtSalon)}):</strong> Confirm how you received it:
+                                  </span>
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleConfirmBalance(b.id, "Cash")}
+                                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-[11px] transition cursor-pointer">
+                                      Confirm Cash
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleConfirmBalance(b.id, "Transfer")}
+                                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition cursor-pointer">
+                                      Confirm Transfer
+                                    </button>
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                          )}
 
                           {/* Action Area based on Verification State */}
                           {isPending && (
@@ -4895,7 +5064,18 @@ function App() {
                                 {b.verifiedAt && <span className="text-[10px] text-zinc-500">({new Date(b.verifiedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>}
                               </span>
 
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleServiceCompleted(b.id)}
+                                  className={`px-3 py-1.5 rounded-xl font-bold text-xs border transition cursor-pointer ${
+                                    b.serviceCompleted
+                                      ? "bg-zinc-900 text-white border-zinc-900"
+                                      : "bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-300"
+                                  }`}>
+                                  {b.serviceCompleted ? "Service Completed ✓" : "Mark Completed"}
+                                </button>
+
                                 <button
                                   type="button"
                                   onClick={() => handleOpenPrintReceipt(b)}
@@ -5527,8 +5707,12 @@ function App() {
                       <td className="p-3 text-right font-black text-sm">{formatNaira(receiptToPrint.amountPaidOnline || receiptToPrint.depositPaid || 0)}</td>
                     </tr>
                     {receiptToPrint.dueAtSalon > 0 && (
-                      <tr className="text-amber-800">
-                        <td className="p-3">Balance Due at Studio / Delivery:</td>
+                      <tr className={receiptToPrint.balancePaid ? "text-emerald-700" : "text-amber-800"}>
+                        <td className="p-3">
+                          {receiptToPrint.balancePaid
+                            ? `Balance Paid (${receiptToPrint.balanceMethod || "Studio"}):`
+                            : "Balance Due at Studio / Delivery:"}
+                        </td>
                         <td className="p-3 text-right font-black text-sm">{formatNaira(receiptToPrint.dueAtSalon)}</td>
                       </tr>
                     )}
@@ -5542,6 +5726,12 @@ function App() {
                   <span className="text-zinc-600">Payment Channel:</span>
                   <strong className="text-zinc-900">{receiptToPrint.paymentMethod === 'bank_transfer' ? 'Direct Nigerian Bank Transfer' : 'Paystack Online (Card/Transfer/USSD)'}</strong>
                 </div>
+                {receiptToPrint.balancePaid && (
+                  <div className="flex justify-between">
+                    <span className="text-zinc-600">Balance Payment Method:</span>
+                    <strong className="text-emerald-700">{receiptToPrint.balanceMethod} (Settled)</strong>
+                  </div>
+                )}
                 {receiptToPrint.paymentReference && (
                   <div className="flex justify-between font-mono">
                     <span className="text-zinc-600">Transaction Reference:</span>
@@ -5552,6 +5742,9 @@ function App() {
                   <span className="text-zinc-600">Studio Phone / WhatsApp:</span>
                   <strong className="text-emerald-700">+234 810 002 4096</strong>
                 </div>
+                <p className="pt-2 mt-2 border-t border-rose-200/70 text-[11px] text-amber-900 font-semibold">
+                  Policy Notice: Lateness attracts a fine. Please arrive on time for your scheduled appointment.
+                </p>
               </div>
 
               {/* Studio Policy Note */}
