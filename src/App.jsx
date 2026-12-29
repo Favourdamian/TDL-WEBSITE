@@ -1,4 +1,4 @@
-const { useState, useEffect, useMemo, useRef } = React;
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 
 // ==========================================
 // 1. BRAND DATA - THE DAMIAN LABEL (LAGOS, NIGERIA)
@@ -549,15 +549,16 @@ function App() {
   const [aftercareTab, setAftercareTab] = useState("wigs"); // "wigs" | "nails"
 
   // Admin & Storage
-  const [adminBookings, setAdminBookings] = useState([]);
-  const [emailSettings, setEmailSettings] = useState({
-    enabled: false,
-    ownerEmail: "",
-    serviceId: "",
+  const DEFAULT_EMAIL_SETTINGS = {
+    enabled: true,
+    ownerEmail: SALON_INFO.email,
+    serviceId: "service_h2la93h",
     templateId: "",
     ownerTemplateId: "",
-    publicKey: ""
-  });
+    publicKey: "V_APj_IAAyDq-Rv-J"
+  };
+  const [adminBookings, setAdminBookings] = useState([]);
+  const [emailSettings, setEmailSettings] = useState(DEFAULT_EMAIL_SETTINGS);
   const [isSendingTestEmail, setIsSendingTestEmail] = useState(false);
 
   // Custom Order & Multi-Photo Upload State (Nails & Wigs)
@@ -808,6 +809,9 @@ function App() {
       if (typeof window === "undefined" || !window.emailjs || !emailSettings || !emailSettings.enabled || !emailSettings.publicKey || !emailSettings.serviceId) {
         return;
       }
+      if (typeof window.emailjs.init === "function") {
+        window.emailjs.init(emailSettings.publicKey.trim());
+      }
 
       const commonParams = {
         booking_id: booking.id,
@@ -876,6 +880,9 @@ function App() {
       return;
     }
     setIsSendingTestEmail(true);
+    if (typeof window.emailjs.init === "function") {
+      window.emailjs.init(emailSettings.publicKey.trim());
+    }
     const tpl = (emailSettings.ownerTemplateId || emailSettings.templateId).trim();
     window.emailjs.send(
       emailSettings.serviceId.trim(),
@@ -1500,7 +1507,18 @@ function App() {
     }
 
     const emailConf = localStorage.getItem("tdl_emailjs");
-    if (emailConf) setEmailSettings(JSON.parse(emailConf));
+    if (emailConf) {
+      try {
+        const parsed = JSON.parse(emailConf);
+        setEmailSettings({
+          ...DEFAULT_EMAIL_SETTINGS,
+          ...parsed,
+          serviceId: parsed.serviceId || DEFAULT_EMAIL_SETTINGS.serviceId,
+          publicKey: parsed.publicKey || DEFAULT_EMAIL_SETTINGS.publicKey,
+          ownerEmail: parsed.ownerEmail || DEFAULT_EMAIL_SETTINGS.ownerEmail
+        });
+      } catch (e) {}
+    }
 
     const storedKey = localStorage.getItem("tdl_paystack_key");
     if (storedKey) setPaystackKey(storedKey);
@@ -2834,7 +2852,7 @@ function App() {
                   },
                   {
                     q: "Can I send my wig via a dispatch rider in Lagos?",
-                    a: "Yes. You can drop off at our Ago Palace Way studio or send your wig via Gokada, Kwik, Chowdeck, or any trusted rider. Just message us on WhatsApp with the rider's contact details when dispatching."
+                    a: "Yes. You can drop off at our Ago Palace Way studio or send your wig via Chowdeck, or any trusted rider. Just message us on WhatsApp with the rider's contact details when dispatching."
                   },
                   {
                     q: "How do I lock in my appointment slot?",
@@ -6177,14 +6195,5 @@ function App() {
   );
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = App;
-}
-
-// Render with error boundary wrapper
-if (typeof ReactDOM !== 'undefined' && document.getElementById('root')) {
-  const WrappedApp = function() {
-    return React.createElement(AppErrorBoundary, null, React.createElement(App));
-  };
-  window.__TDL_APP_MOUNTED__ = true;
-}
+export { AppErrorBoundary };
+export default App;

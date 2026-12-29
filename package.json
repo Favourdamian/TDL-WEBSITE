@@ -2,14 +2,19 @@
   "name": "the-damian-label",
   "private": true,
   "version": "1.0.0",
+  "type": "module",
   "description": "THE DAMIAN LABEL - Luxury Wig Revamping, Wigging & Nails Studio - Lagos Nigeria",
   "scripts": {
-    "build": "echo 'Static site - no build needed'",
-    "dev": "echo 'Open index.html directly'",
-    "start": "echo 'Open index.html in browser'"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-react": "^7.29.7"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.14"
   }
 }
