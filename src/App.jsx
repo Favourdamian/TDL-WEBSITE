@@ -2173,8 +2173,14 @@ function App() {
               </button>
             </div>
 
-            {/* Mobile View: ONLY Hamburger Button on Right (Everything else hidden inside menu) */}
-            <div className="flex md:hidden items-center">
+            {/* Mobile View: Compact Spin Pill (< sm) + Hamburger Button on Right */}
+            <div className="flex md:hidden items-center gap-2">
+              <button
+                type="button"
+                onClick={() => { playCuteBubblePop(); setIsSpinWheelOpen(true); }}
+                className="sm:hidden px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold whitespace-nowrap transition active:scale-95 cursor-pointer flex-shrink-0">
+                {spinCount >= 2 ? "2/2 Used" : spinCount === 1 ? "1 Spin Left" : "Spin"}
+              </button>
               <button 
                 type="button"
                 onClick={() => { playCuteBubblePop(); setIsMobileMenuOpen(!isMobileMenuOpen); }}
@@ -2200,23 +2206,35 @@ function App() {
           {isMobileMenuOpen && (
             <div className="md:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer">
               {/* Primary Mobile CTA */}
-              <button 
-                type="button"
-                onClick={() => { 
-                  setIsMobileMenuOpen(false);
-                  playCuteGirlySound(); 
-                  bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); 
-                }}
-                style={{
-                  backgroundColor: '#e11d48',
-                  background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
-                  color: '#ffffff',
-                  boxShadow: '0 6px 20px rgba(225, 29, 72, 0.45)',
-                  border: '1.5px solid rgba(255, 255, 255, 0.8)'
-                }}
-                className="w-full py-3.5 rounded-full text-white font-black text-sm shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
-                <span>Book Appointment</span>
-              </button>
+              <div className="space-y-2">
+                <button 
+                  type="button"
+                  onClick={() => { 
+                    setIsMobileMenuOpen(false);
+                    playCuteGirlySound(); 
+                    bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); 
+                  }}
+                  style={{
+                    backgroundColor: '#e11d48',
+                    background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 50%, #be123c 100%)',
+                    color: '#ffffff',
+                    boxShadow: '0 6px 20px rgba(225, 29, 72, 0.45)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.8)'
+                  }}
+                  className="w-full py-3.5 rounded-full text-white font-black text-sm shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Book Appointment</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    playCuteBubblePop();
+                    setIsSpinWheelOpen(true);
+                  }}
+                  className="w-full py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition flex items-center justify-center cursor-pointer">
+                  {spinCount >= 2 ? "Spin Wheel (2/2 Used Today)" : spinCount === 1 ? "Spin for Discount (1 Spin Left)" : "Spin for Discount"}
+                </button>
+              </div>
 
               {/* Navigation Links */}
               <div className="space-y-1 text-sm font-bold text-zinc-800">
@@ -4051,20 +4069,20 @@ function App() {
       </section>
 
       {/* 10. FOOTER */}
-      <footer className="relative bg-zinc-950 text-zinc-400 pt-12 sm:pt-14 pb-24 md:pb-8 border-t border-zinc-800/80 overflow-hidden">
+      <footer className="relative bg-zinc-950 text-zinc-400 pt-12 sm:pt-14 pb-20 md:pb-8 border-t border-zinc-800/80 overflow-hidden">
         {/* Subtle ambient rose glow at top edge */}
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-px bg-gradient-to-r from-transparent via-rose-500/45 to-transparent" />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8 pb-9 sm:pb-10">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 md:gap-x-12 md:gap-y-10 lg:gap-x-12 xl:gap-x-16 pb-9 sm:pb-10">
 
             {/* Brand */}
-            <div className="col-span-2 lg:col-span-4 flex items-center justify-between lg:justify-start pb-6 lg:pb-0 border-b border-zinc-900 lg:border-b-0">
+            <div className="col-span-2 md:col-span-1 flex items-center justify-between md:justify-center pb-6 md:pb-0 border-b border-zinc-900 md:border-b-0">
               <div className="flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg shadow-rose-950/50 flex-shrink-0">
                   TDL
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col items-start md:items-center justify-center text-left md:text-center gap-1">
                   <span className="text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap">
                     THE DAMIAN LABEL
                   </span>
@@ -4075,15 +4093,15 @@ function App() {
               </div>
               <a
                 href="#booking"
-                className="lg:hidden px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold tracking-wide whitespace-nowrap transition shadow-md shadow-rose-950/40">
+                className="md:hidden px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold tracking-wide whitespace-nowrap transition shadow-md shadow-rose-950/40">
                 Book Now
               </a>
             </div>
 
             {/* Explore */}
-            <div className="col-span-1 lg:col-span-2 space-y-3">
+            <div className="col-span-1 space-y-3.5">
               <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Explore</h4>
-              <ul className="space-y-2.5 text-xs">
+              <ul className="space-y-3 text-xs leading-relaxed">
                 <li><a href="#services" className="text-zinc-300 hover:text-white transition">Services &amp; Pricing</a></li>
                 <li><a href="#transformations" className="text-zinc-300 hover:text-white transition">Before &amp; After</a></li>
                 <li><a href="#faq" className="text-zinc-300 hover:text-white transition">FAQ &amp; Care</a></li>
@@ -4094,25 +4112,25 @@ function App() {
             </div>
 
             {/* Visit the Studio */}
-            <div className="col-span-1 lg:col-span-3 space-y-3">
+            <div className="col-span-1 space-y-3.5">
               <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Visit the Studio</h4>
-              <div className="space-y-2.5 text-xs leading-relaxed">
-                <p>
+              <div className="space-y-3.5 text-xs leading-loose">
+                <p className="leading-relaxed">
                   <span className="text-zinc-100 font-semibold block">Ago Palace Way</span>
                   <span className="text-zinc-500">Lagos, Nigeria</span>
                 </p>
-                <div className="space-y-1 text-zinc-300">
+                <div className="space-y-2 text-zinc-300 leading-relaxed">
                   <p><span className="text-zinc-500">Mon – Sat:</span> 9:00 AM – 6:30 PM</p>
                   <p><span className="text-zinc-500">Sunday:</span> Closed</p>
                 </div>
-                <p className="text-zinc-500 text-[11px] leading-snug">
+                <p className="text-zinc-500 text-[11px] leading-relaxed">
                   Walk-in drop-off &amp; Lagos dispatch delivery available.
                 </p>
               </div>
             </div>
 
             {/* Direct Concierge / Contact */}
-            <div className="col-span-2 lg:col-span-3">
+            <div className="col-span-2 md:col-span-1">
               <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-4 sm:p-5 space-y-3">
                 <h4 className="text-[10px] font-bold text-rose-400 uppercase tracking-[0.22em]">Studio Concierge</h4>
                 <p className="text-xs text-zinc-400 leading-relaxed">
@@ -5850,7 +5868,7 @@ function App() {
         ))}
       </div>
 
-      {/* 15. FLOATING LUCKY SLAY WHEEL TRIGGER BUTTON (bottom-left music widget removed for a cleaner layout) */}
+      {/* 15. FLOATING LUCKY SLAY WHEEL TRIGGER BUTTON (Tablet & PC only; mobile uses header/menu so nothing is covered) */}
       <button 
         type="button"
         onClick={() => { playCuteBubblePop(); setIsSpinWheelOpen(true); }}
@@ -5860,7 +5878,7 @@ function App() {
           color: '#ffffff',
           border: '1px solid rgba(255, 255, 255, 0.5)'
         }}
-        className={`fixed ${showMobileStickyBar ? "bottom-20 sm:bottom-6" : "bottom-6"} right-3.5 sm:right-6 z-40 px-4 py-2.5 rounded-full flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-bold text-xs tracking-wide`}>
+        className="hidden sm:flex fixed bottom-6 right-6 z-40 px-4 py-2.5 rounded-full items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xl font-bold text-xs tracking-wide">
         <span>
           {spinCount >= 2 ? "Wheel Used (2/2)" : spinCount === 1 ? "1 Spin Left" : "Spin for Discount"}
         </span>
@@ -5881,13 +5899,13 @@ function App() {
 
         return (
           <div
-            className="fixed inset-0 z-[100] bg-zinc-950/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-zinc-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 overflow-y-auto"
             onClick={() => setLightboxIndex(null)}>
             <button
               type="button"
               aria-label="Close gallery viewer"
               onClick={() => setLightboxIndex(null)}
-              className="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-base font-bold cursor-pointer transition z-20">
+              className="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-sm sm:text-base font-bold cursor-pointer transition z-20">
               ✕
             </button>
 
@@ -5895,7 +5913,7 @@ function App() {
               type="button"
               aria-label="Previous look"
               onClick={prev}
-              className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20">
+              className="fixed left-2 sm:left-6 top-[25dvh] md:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/55 sm:bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition z-20">
               ‹
             </button>
 
@@ -5903,47 +5921,50 @@ function App() {
               type="button"
               aria-label="Next look"
               onClick={next}
-              className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-2xl cursor-pointer transition z-20">
+              className="fixed right-2 sm:right-6 top-[25dvh] md:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/55 sm:bg-white/15 hover:bg-white/30 text-white border border-white/25 flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition z-20">
               ›
             </button>
 
             <div
-              className="max-w-4xl w-full my-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-zinc-900/60 border border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl"
+              className="max-w-4xl w-full my-auto grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-center bg-zinc-900/70 border border-white/10 rounded-3xl p-3.5 sm:p-7 shadow-2xl"
               onClick={(e) => e.stopPropagation()}>
               <div className="md:col-span-7 flex items-center justify-center">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="max-h-[60vh] md:max-h-[76vh] w-auto rounded-2xl shadow-2xl object-contain"
+                  className="max-h-[40dvh] sm:max-h-[52vh] md:max-h-[76vh] w-auto rounded-2xl shadow-2xl object-contain"
                 />
               </div>
-              <div className="md:col-span-5 text-white space-y-4 text-center md:text-left">
-                <p className="text-[11px] font-mono tracking-[0.2em] text-zinc-400">
-                  {String(lightboxIndex + 1).padStart(2, "0")} / {String(STUDIO_WORK_SLIDES.length).padStart(2, "0")}
-                </p>
-                <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-rose-300">
-                  {item.category}
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-serif-lux font-semibold leading-tight">
+              <div className="md:col-span-5 text-white space-y-2 sm:space-y-4 text-center md:text-left">
+                <div className="flex items-center justify-center md:justify-start gap-2.5 flex-wrap">
+                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-zinc-400">
+                    {String(lightboxIndex + 1).padStart(2, "0")} / {String(STUDIO_WORK_SLIDES.length).padStart(2, "0")}
+                  </span>
+                  <span className="text-zinc-600">·</span>
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-rose-300">
+                    {item.category}
+                  </span>
+                </div>
+                <h3 className="text-lg sm:text-3xl font-serif-lux font-semibold leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-sm text-zinc-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-300 leading-snug sm:leading-relaxed">
                   {item.caption}
                 </p>
-                <div className="pt-3 flex flex-col sm:flex-row md:flex-col gap-2.5">
+                <div className="pt-2 sm:pt-3 grid grid-cols-2 md:grid-cols-1 gap-2 sm:gap-2.5">
                   <button
                     type="button"
                     onClick={() => handleUseGalleryLook(item)}
-                    className="w-full py-3 px-6 rounded-full gradient-babe text-white text-xs sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer">
-                    Book / Customize This Look
+                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full gradient-babe text-white text-[11px] sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer whitespace-nowrap">
+                    Book / Customize
                   </button>
                   <a
                     href={`https://wa.me/2348100024096?text=${waText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-                    <WhatsAppIcon className="w-4 h-4 fill-current" />
-                    <span>Ask About This Style</span>
+                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap">
+                    <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current flex-shrink-0" />
+                    <span>Ask on WhatsApp</span>
                   </a>
                 </div>
               </div>
