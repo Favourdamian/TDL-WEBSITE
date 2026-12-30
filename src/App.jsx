@@ -248,18 +248,17 @@ const PROMO_CODES = {
   "SILKDROPS": { type: "fixed", value: 1500, name: "Free Silk Steam Drops" }
 };
 
-// 8-Sector Fortune Wheel with realistic weighted odds:
-// Discounts are rare (~10% total chance), so winning feels truly special!
-// The 15% Jackpot is ultra-rare (~0.05% odds with gatekeeper) - very hard to get!
+// 8-Sector Fortune Wheel with strict weighted odds:
+// Very few visitors win a discount (~1.5% per spin); 15% Jackpot is ultra-rare!
 const WHEEL_PRIZES = [
-  { id: "close1", label: "So Close", line1: "SO CLOSE", line2: "", desc: "Aw, so close! No discount this time — thank you for visiting TDL.", color: "#ec4899", text: "#ffffff", isDiscount: false, weight: 40 },
-  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF", desc: "You won ₦1,000 OFF any revamp or nail service!", code: "SLAY1K", color: "#e11d48", text: "#ffffff", isDiscount: true, weight: 10 },
-  { id: "tryagain", label: "Try Tomorrow", line1: "TRY AGAIN", line2: "", desc: "Luck is saving up for you. Spin again on your next visit.", color: "#8b5cf6", text: "#ffffff", isDiscount: false, weight: 35 },
-  { id: "tip", label: "Hair Tip", line1: "HAIR TIP", line2: "", desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.", color: "#10b981", text: "#ffffff", isDiscount: false, weight: 20 },
-  { id: "almost", label: "Almost!", line1: "ALMOST!", line2: "", desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.", color: "#f43f5e", text: "#ffffff", isDiscount: false, weight: 35 },
-  { id: "slay2k", label: "₦2,000 OFF", line1: "₦2,000", line2: "OFF", desc: "Rare win: ₦2,000 OFF your revamp and styling.", code: "SLAY2K", color: "#d946ef", text: "#ffffff", isDiscount: true, weight: 6 },
-  { id: "perk", label: "VIP Perk", line1: "VIP PERK", line2: "", desc: "Complimentary cuticle oil and shine mist with your appointment.", color: "#f59e0b", text: "#ffffff", isDiscount: false, weight: 20 },
-  { id: "jackpot15", label: "15% JACKPOT", line1: "15% OFF", line2: "JACKPOT", desc: "JACKPOT WINNER: 15% OFF your entire appointment!", code: "LAGOSBABE", color: "#be123c", text: "#ffffff", isDiscount: true, weight: 0.1 }
+  { id: "close1", label: "So Close", line1: "SO CLOSE", line2: "", desc: "Aw, so close! No discount this time — thank you for visiting TDL.", color: "#ec4899", text: "#ffffff", isDiscount: false, weight: 50 },
+  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF", desc: "You won ₦1,000 OFF any revamp or nail service!", code: "SLAY1K", color: "#e11d48", text: "#ffffff", isDiscount: true, weight: 2 },
+  { id: "tryagain", label: "Try Tomorrow", line1: "TRY AGAIN", line2: "", desc: "Luck is saving up for you. Spin again on your next visit.", color: "#8b5cf6", text: "#ffffff", isDiscount: false, weight: 45 },
+  { id: "tip", label: "Hair Tip", line1: "HAIR TIP", line2: "", desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.", color: "#10b981", text: "#ffffff", isDiscount: false, weight: 25 },
+  { id: "almost", label: "Almost!", line1: "ALMOST!", line2: "", desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.", color: "#f43f5e", text: "#ffffff", isDiscount: false, weight: 45 },
+  { id: "slay2k", label: "₦2,000 OFF", line1: "₦2,000", line2: "OFF", desc: "Rare win: ₦2,000 OFF your revamp and styling.", code: "SLAY2K", color: "#d946ef", text: "#ffffff", isDiscount: true, weight: 0.8 },
+  { id: "perk", label: "VIP Perk", line1: "VIP PERK", line2: "", desc: "Complimentary cuticle oil and shine mist with your appointment.", color: "#f59e0b", text: "#ffffff", isDiscount: false, weight: 15 },
+  { id: "jackpot15", label: "15% JACKPOT", line1: "15% OFF", line2: "JACKPOT", desc: "JACKPOT WINNER: 15% OFF your entire appointment!", code: "LAGOSBABE", color: "#be123c", text: "#ffffff", isDiscount: true, weight: 0.05 }
 ];
 
 const TRANSFORMATIONS = [
@@ -663,6 +662,7 @@ function App() {
   const [transformationSlide, setTransformationSlide] = useState("after"); // 'before' | 'after'
   const touchStartXRef = useRef(null);
   const touchStartYRef = useRef(null);
+  const didSwipeRef = useRef(false);
 
   // 3. LIVE SOCIAL PROOF TICKER
   const [socialProofIndex, setSocialProofIndex] = useState(0);
@@ -1314,7 +1314,7 @@ function App() {
     setWonWheelPrize(null);
     playCuteBubblePop();
 
-    // Weighted random selection: discounts are rare (~10% total chance)
+    // Weighted random selection: very few visitors win a discount (~1.5% per spin)
     const totalWeight = WHEEL_PRIZES.reduce((sum, p) => sum + (p.weight || 10), 0);
     let rand = Math.random() * totalWeight;
     let prizeIndex = 0;
@@ -1327,6 +1327,15 @@ function App() {
       rand -= w;
     }
 
+    // Prevent winning multiple discounts on the same day
+    try {
+      const today = new Date().toDateString();
+      const wonToday = localStorage.getItem("tdl_wheel_won_date") === today;
+      if (wonToday && WHEEL_PRIZES[prizeIndex]?.isDiscount) {
+        prizeIndex = 0; // "So Close"
+      }
+    } catch(e) {}
+
     // ULTRA-RARE JACKPOT GATE: 15% discount is extremely hard to get!
     // Even if initial weighted RNG lands on it, requires passing a secondary 1-in-50 lucky roll
     if (prizeIndex === 7 || WHEEL_PRIZES[prizeIndex]?.id === "jackpot15") {
@@ -1338,6 +1347,11 @@ function App() {
     }
 
     const prize = WHEEL_PRIZES[prizeIndex];
+    if (prize?.isDiscount) {
+      try {
+        localStorage.setItem("tdl_wheel_won_date", new Date().toDateString());
+      } catch(e) {}
+    }
     const numSlices = WHEEL_PRIZES.length;
     const sectorAngle = 360 / numSlices; // 45 deg
     // Center of chosen slice in unrotated wheel (measured clockwise from top / 12 o'clock)
@@ -2164,10 +2178,19 @@ function App() {
               <button 
                 type="button"
                 onClick={() => { playCuteBubblePop(); setIsMobileMenuOpen(!isMobileMenuOpen); }}
-                className="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center text-xl shadow-xs transition active:scale-95 cursor-pointer flex-shrink-0"
+                className="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center shadow-xs transition active:scale-95 cursor-pointer flex-shrink-0"
                 aria-label="Toggle mobile menu"
+                aria-expanded={isMobileMenuOpen}
                 title="Open Studio Menu">
-                {isMobileMenuOpen ? "✕" : ""}
+                {isMobileMenuOpen ? (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                )}
               </button>
             </div>
 
@@ -2711,40 +2734,52 @@ function App() {
 
                 {/* Grand Un-Caged Image Canvas */}
                 <div 
-                  className="relative h-[420px] sm:h-[540px] md:h-[620px] lg:h-[660px] w-full rounded-[28px] sm:rounded-[36px] overflow-hidden select-none shadow-2xl bg-zinc-950 cursor-pointer group border border-rose-100/60"
+                  style={{ touchAction: "pan-y" }}
+                  className="relative h-[420px] sm:h-[540px] md:h-[620px] lg:h-[660px] w-full rounded-[28px] sm:rounded-[36px] overflow-hidden select-none shadow-2xl bg-zinc-950 cursor-grab active:cursor-grabbing group border border-rose-100/60"
                   onClick={() => {
+                    if (didSwipeRef.current) {
+                      didSwipeRef.current = false;
+                      return;
+                    }
                     playCuteBubblePop();
                     setTransformationSlide(prev => prev === "after" ? "before" : "after");
                   }}
-                  onTouchStart={(e) => {
-                    touchStartXRef.current = e.touches[0].clientX;
-                    touchStartYRef.current = e.touches[0].clientY;
+                  onPointerDown={(e) => {
+                    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+                    didSwipeRef.current = false;
+                    touchStartXRef.current = e.clientX;
+                    touchStartYRef.current = e.clientY;
                   }}
-                  onTouchEnd={(e) => {
+                  onPointerUp={(e) => {
                     if (touchStartXRef.current === null) return;
-                    const diffX = e.changedTouches[0].clientX - touchStartXRef.current;
-                    const diffY = e.changedTouches[0].clientY - (touchStartYRef.current || 0);
+                    const diffX = e.clientX - touchStartXRef.current;
+                    const diffY = e.clientY - (touchStartYRef.current || 0);
                     touchStartXRef.current = null;
                     touchStartYRef.current = null;
-                    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 30) {
+                    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 28) {
+                      didSwipeRef.current = true;
+                      playCuteBubblePop();
                       if (diffX < 0) {
                         setTransformationSlide("after");
-                        playCuteBubblePop();
                       } else {
                         setTransformationSlide("before");
-                        playCuteBubblePop();
                       }
                     }
+                  }}
+                  onPointerCancel={() => {
+                    touchStartXRef.current = null;
+                    touchStartYRef.current = null;
                   }}>
 
                   {/* Before Image */}
                   <img 
                     src={activeTrans.beforeImage} 
                     alt={`${activeTrans.title} - Before`} 
-                    className={`absolute inset-0 w-full h-full ${activeTrans.beforeImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
+                    draggable={false}
+                    className={`absolute inset-0 w-full h-full pointer-events-none ${activeTrans.beforeImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
                       !isAfter 
                         ? "opacity-100 scale-100" 
-                        : "opacity-0 scale-95 pointer-events-none"
+                        : "opacity-0 scale-95"
                     }`}
                   />
 
@@ -2752,10 +2787,11 @@ function App() {
                   <img 
                     src={activeTrans.afterImage} 
                     alt={`${activeTrans.title} - After Slay`} 
-                    className={`absolute inset-0 w-full h-full ${activeTrans.afterImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
+                    draggable={false}
+                    className={`absolute inset-0 w-full h-full pointer-events-none ${activeTrans.afterImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
                       isAfter 
                         ? "opacity-100 scale-100" 
-                        : "opacity-0 scale-95 pointer-events-none"
+                        : "opacity-0 scale-95"
                     }`}
                   />
 
@@ -4015,93 +4051,122 @@ function App() {
       </section>
 
       {/* 10. FOOTER */}
-      <footer className="bg-zinc-950 text-zinc-400 pt-10 pb-6 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-7">
+      <footer className="relative bg-zinc-950 text-zinc-400 pt-12 sm:pt-14 pb-24 md:pb-8 border-t border-zinc-800/80 overflow-hidden">
+        {/* Subtle ambient rose glow at top edge */}
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-px bg-gradient-to-r from-transparent via-rose-500/45 to-transparent" />
 
-            {/* Column 1: Brand */}
-            <div className="sm:col-span-2 lg:col-span-4 flex items-center justify-center">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8 pb-9 sm:pb-10">
+
+            {/* Brand */}
+            <div className="col-span-2 lg:col-span-4 flex items-center justify-between lg:justify-start pb-6 lg:pb-0 border-b border-zinc-900 lg:border-b-0">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg flex-shrink-0">
+                <div className="w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg shadow-rose-950/50 flex-shrink-0">
                   TDL
                 </div>
-                <div className="flex flex-col items-center justify-center text-center gap-1">
+                <div className="flex flex-col gap-1">
                   <span className="text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap">
                     THE DAMIAN LABEL
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-zinc-400 leading-none whitespace-nowrap">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-400 leading-none whitespace-nowrap">
                     Lagos Hair &amp; Nail Atelier
                   </span>
                 </div>
               </div>
+              <a
+                href="#booking"
+                className="lg:hidden px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold tracking-wide whitespace-nowrap transition shadow-md shadow-rose-950/40">
+                Book Now
+              </a>
             </div>
 
-            {/* Column 2: Explore */}
-            <div className="lg:col-span-2 space-y-3">
-              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Explore</h4>
-              <ul className="space-y-2 text-xs">
-                <li><a href="#services" className="hover:text-white transition">Services &amp; Pricing</a></li>
-                <li><a href="#transformations" className="hover:text-white transition">Before &amp; After</a></li>
-                <li><a href="#faq" className="hover:text-white transition">FAQ &amp; Care</a></li>
-                <li><a href="#nail-inspo" className="hover:text-white transition">Send Nail Inspo</a></li>
-                <li><a href="#booking" className="hover:text-white transition">Book Online</a></li>
-                <li><a href="#reviews" className="hover:text-white transition">Client Reviews</a></li>
+            {/* Explore */}
+            <div className="col-span-1 lg:col-span-2 space-y-3">
+              <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Explore</h4>
+              <ul className="space-y-2.5 text-xs">
+                <li><a href="#services" className="text-zinc-300 hover:text-white transition">Services &amp; Pricing</a></li>
+                <li><a href="#transformations" className="text-zinc-300 hover:text-white transition">Before &amp; After</a></li>
+                <li><a href="#faq" className="text-zinc-300 hover:text-white transition">FAQ &amp; Care</a></li>
+                <li><a href="#nail-inspo" className="text-zinc-300 hover:text-white transition">Send Nail Inspo</a></li>
+                <li><a href="#booking" className="text-zinc-300 hover:text-white transition">Book Online</a></li>
+                <li><a href="#reviews" className="text-zinc-300 hover:text-white transition">Client Reviews</a></li>
               </ul>
             </div>
 
-            {/* Column 3: Studio Hours & Location */}
-            <div className="lg:col-span-3 space-y-3">
-              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Visit the Studio</h4>
+            {/* Visit the Studio */}
+            <div className="col-span-1 lg:col-span-3 space-y-3">
+              <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Visit the Studio</h4>
               <div className="space-y-2.5 text-xs leading-relaxed">
                 <p>
-                  <span className="text-zinc-200 font-medium block">Ago Palace Way</span>
+                  <span className="text-zinc-100 font-semibold block">Ago Palace Way</span>
                   <span className="text-zinc-500">Lagos, Nigeria</span>
                 </p>
-                <div className="space-y-1">
-                  <p><span className="text-zinc-200 font-medium">Mon – Sat:</span> 9:00 AM – 6:30 PM</p>
-                  <p><span className="text-zinc-200 font-medium">Sunday:</span> Closed</p>
+                <div className="space-y-1 text-zinc-300">
+                  <p><span className="text-zinc-500">Mon – Sat:</span> 9:00 AM – 6:30 PM</p>
+                  <p><span className="text-zinc-500">Sunday:</span> Closed</p>
                 </div>
-                <p className="text-zinc-500 text-[11px]">
+                <p className="text-zinc-500 text-[11px] leading-snug">
                   Walk-in drop-off &amp; Lagos dispatch delivery available.
                 </p>
               </div>
             </div>
 
-            {/* Column 4: Contact */}
-            <div className="lg:col-span-3 space-y-3">
-              <h4 className="text-[11px] font-bold text-white uppercase tracking-[0.2em]">Contact</h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <a href="tel:+2348100024096" className="hover:text-white transition">
-                    <span className="text-zinc-500">Phone:</span> <span className="text-zinc-200 font-medium">{SALON_INFO.phoneFormatted}</span>
+            {/* Direct Concierge / Contact */}
+            <div className="col-span-2 lg:col-span-3">
+              <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-4 sm:p-5 space-y-3">
+                <h4 className="text-[10px] font-bold text-rose-400 uppercase tracking-[0.22em]">Studio Concierge</h4>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  Have a custom wig request or dispatch rider on the way? Reach us directly.
+                </p>
+                <div className="space-y-2 pt-0.5 text-xs">
+                  <a
+                    href="tel:+2348100024096"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-200 transition">
+                    <span className="font-medium">{SALON_INFO.phoneFormatted}</span>
+                    <span className="text-zinc-500">Call →</span>
                   </a>
-                </li>
-                <li>
-                  <a href={SALON_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition inline-flex items-center gap-2">
-                    <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400 fill-current" />
-                    <span>WhatsApp Chat</span>
+                  <a
+                    href={SALON_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-950/80 hover:bg-emerald-950/40 border border-zinc-800 hover:border-emerald-500/40 text-zinc-200 transition">
+                    <span className="inline-flex items-center gap-2 font-medium">
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400 fill-current" />
+                      <span>WhatsApp Studio</span>
+                    </span>
+                    <span className="text-zinc-500">→</span>
                   </a>
-                </li>
-                <li>
-                  <a href={SALON_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pink-400 transition inline-flex items-center gap-2">
-                    <InstagramIcon className="w-3.5 h-3.5 text-pink-400 fill-current" />
-                    <span>{SALON_INFO.instagram}</span>
+                  <a
+                    href={SALON_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-950/80 hover:bg-pink-950/40 border border-zinc-800 hover:border-pink-500/40 text-zinc-200 transition">
+                    <span className="inline-flex items-center gap-2 font-medium">
+                      <InstagramIcon className="w-3.5 h-3.5 text-pink-400 fill-current" />
+                      <span>{SALON_INFO.instagram}</span>
+                    </span>
+                    <span className="text-zinc-500">→</span>
                   </a>
-                </li>
-                <li>
-                  <a href={SALON_INFO.tiktokUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition inline-flex items-center gap-2">
-                    <TikTokIcon className="w-3.5 h-3.5 text-zinc-300 fill-current" />
-                    <span>{SALON_INFO.tiktok}</span>
+                  <a
+                    href={SALON_INFO.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-zinc-600 text-zinc-200 transition">
+                    <span className="inline-flex items-center gap-2 font-medium">
+                      <TikTokIcon className="w-3.5 h-3.5 text-zinc-300 fill-current" />
+                      <span>{SALON_INFO.tiktok}</span>
+                    </span>
+                    <span className="text-zinc-500">→</span>
                   </a>
-                </li>
-              </ul>
+                </div>
+              </div>
             </div>
 
           </div>
 
           {/* Subtle Divider & Bottom Bar */}
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-700/70 to-transparent" />
-          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-zinc-500 text-center sm:text-left">
             <p>© {new Date().getFullYear()} The Damian Label. All rights reserved.</p>
             <p>Ago Palace Way, Lagos, Nigeria</p>
           </div>
