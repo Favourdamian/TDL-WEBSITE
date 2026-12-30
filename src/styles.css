@@ -2,8 +2,6 @@
    THE DAMIAN LABEL (TDL) — Custom Styles, Animations & Transitions
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-
 :root {
   --font-serif: 'Italiana', 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -418,29 +416,52 @@ Sparkle Cursor Particles
 }
 
 /* Printable Receipt & Print Rules */
+/* While any pop-up is open (receipt, gallery, booking, portal), the page behind stays still */
+@media screen {
+  html:has(.fixed.inset-0) {
+    overflow: hidden;
+  }
+  html:has(.fixed.inset-0) .tdl-reel-track {
+    animation-play-state: paused !important;
+  }
+  .fixed.inset-0 {
+    overscroll-behavior: contain;
+  }
+}
+
+@page {
+  margin: 10mm;
+}
+/* Prints only the open receipt, on one page. Everything else is removed, not just hidden,
+   so it leaves no blank pages. */
 @media print {
-  body {
+  html:has(#printable-receipt-modal), body:has(#printable-receipt-modal) {
     background: white !important;
-    color: black !important;
   }
-  body * {
-    visibility: hidden;
+  body:has(#printable-receipt-modal) *:not(:has(#printable-receipt-modal)):not(#printable-receipt-modal):not(#printable-receipt-modal *) {
+    display: none !important;
   }
-  #printable-receipt-modal, #printable-receipt-modal * {
-    visibility: visible;
+  body *:has(#printable-receipt-modal) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    backdrop-filter: none !important;
   }
   #printable-receipt-modal {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 24px !important;
-    background: white !important;
+    padding: 0 !important;
     box-shadow: none !important;
     border: none !important;
-    z-index: 999999 !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .no-print {
     display: none !important;
@@ -451,14 +472,14 @@ Sparkle Cursor Particles
 .watermark-stamp-verified {
   border: 3px dashed #059669;
   color: #059669;
-  transform: rotate(-3deg);
+  transform: rotate(-1deg);
   text-shadow: 0 0 1px rgba(5, 150, 105, 0.2);
 }
 
 .watermark-stamp-pending {
   border: 3px dashed #d97706;
   color: #d97706;
-  transform: rotate(-3deg);
+  transform: rotate(-1deg);
   text-shadow: 0 0 1px rgba(217, 119, 6, 0.2);
 }
 

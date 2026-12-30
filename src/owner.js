@@ -32,6 +32,12 @@ export async function hasOwnerSession() {
   return Boolean(data.session) && check(await db.rpc("is_admin")) === true;
 }
 
+// Downloads the portal code and connects while the owner is still typing, so logging in is quicker
+export async function prepareSignIn() {
+  await getClient();
+  await fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY } });
+}
+
 export async function signIn(email, password) {
   const db = await getClient();
   const { error } = await db.auth.signInWithPassword({ email, password });

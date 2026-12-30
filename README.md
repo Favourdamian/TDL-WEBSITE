@@ -4,7 +4,7 @@ Website, booking system and owner portal for **The Damian Label**, a hair and na
 
 | Part | Built with |
 | --- | --- |
-| Website | React 18, Vite, Tailwind CSS (CDN) |
+| Website | React 18, Vite, Tailwind CSS |
 | Server functions | Vercel Functions (`api/`) |
 | Database and owner login | Supabase |
 | Online payments | Paystack |

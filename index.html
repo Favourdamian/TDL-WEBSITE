@@ -6,11 +6,24 @@
   <title>THE DAMIAN LABEL (TDL) | Luxury Wig Revamping, Wigging & Nails Studio</title>
   <meta name="description" content="The Damian Label: Ago Palace Way, Lagos. Premier Nigerian beauty studio for Hair Revamping, Wigging, Hair Ventilation, Glueless Wigs and Acrylic Nails." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://www.thedamianlabel.com/" />
 
-  <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Logo in browser tabs, Google results and phone home screens -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#4a0823" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "The Damian Label", "url": "https://www.thedamianlabel.com/", "logo": "https://www.thedamianlabel.com/logo-1024.png", "image": "https://www.thedamianlabel.com/logo-1024.png", "telephone": "+2348100024096", "address": {"@type": "PostalAddress", "streetAddress": "Ago Palace Way", "addressLocality": "Lagos", "addressCountry": "NG"}, "sameAs": ["https://www.instagram.com/the_damian_label", "https://www.tiktok.com/@thedamianslabel"]}</script>
+
+  <!-- Main banner: fetched early, small version for phones. Keep in step with the banner image in src/App.jsx -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+    imagesrcset="/images/hero-inspo-collage-600.webp 600w, /images/hero-inspo-collage-864.webp 864w"
+    imagesizes="(min-width: 640px) 500px, 92vw" />
+
+  <!-- The two main fonts, fetched early -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/fonts/plus-jakarta-sans-latin.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/fonts/italiana-latin.woff2" />
 
   <style>
     /* REFINED PRIMARY BOOKING BUTTON */
@@ -47,45 +60,19 @@
     .eq-bar-4 { animation: eqBar 0.55s ease-in-out infinite 0.1s; }
   </style>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            rose: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              200: '#fecdd3',
-              300: '#fda4af',
-              400: '#fb7185',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
-              800: '#9f1239',
-              900: '#881337',
-            }
-          }
-        }
-      }
-    }
-  </script>
 </head>
 <body class="bg-[#faf5f5] text-zinc-800 antialiased selection:bg-rose-500 selection:text-white">
   <!-- React Mount Point -->
   <div id="root">
     <div class="min-h-screen flex items-center justify-center bg-[#faf5f5]" id="tdl-loading-screen">
       <div class="text-center space-y-4">
-        <div class="w-16 h-16 mx-auto rounded-2xl gradient-babe flex items-center justify-center text-lg font-black text-white shadow-lg tracking-wider">
-          TDL
-        </div>
+        <img src="/logo.webp" alt="" width="96" height="96" class="mx-auto rounded-[25%] shadow-lg" />
         <h2 class="text-xl font-black text-zinc-900 font-serif-lux">THE DAMIAN LABEL</h2>
         <p class="text-xs text-rose-500 font-bold uppercase tracking-widest" id="tdl-loading-text">Opening Lagos Studio...</p>
       </div>
     </div>
   </div>
 
-  <!-- Studio Fairy Chime Audio Source -->
-  <audio id="bg-cute-chime" src="cute-chime.wav" preload="auto"></audio>
   <script>
     (function() {
       // ---- Error safety net: if React crashes, show a reload button ----
@@ -116,27 +103,6 @@
         }
       });
       observer.observe(document.getElementById('root'), { childList: true, subtree: false });
-
-      // ---- Sound on open ----
-      function playGirlyWelcomeSound() {
-        try {
-          var audio = document.getElementById('bg-cute-chime');
-          if (audio) {
-            audio.volume = 0.08;
-            var p = audio.play();
-            if (p && p.catch) p.catch(function() {});
-          }
-        } catch(e) {}
-      }
-      // Attempt play on load
-      window.addEventListener('DOMContentLoaded', playGirlyWelcomeSound);
-      // Play on first user touch/click/scroll in case browser requires gesture
-      var events = ['click', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
-      function onFirstUserGesture() {
-        playGirlyWelcomeSound();
-        events.forEach(function(e) { window.removeEventListener(e, onFirstUserGesture); });
-      }
-      events.forEach(function(e) { window.addEventListener(e, onFirstUserGesture, { once: true, passive: true }); });
     })();
   </script>
 

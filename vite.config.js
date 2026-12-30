@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from 'tailwindcss';
 
 // Vercel runs the files in api/ in production. This runs the same files under `npm run dev`.
 const localApi = () => ({
@@ -38,6 +39,7 @@ export default defineConfig(({ mode }) => {
   process.env = { ...loadEnv(mode, process.cwd(), ''), ...original };
   return {
     plugins: [react(), localApi()],
+    css: { postcss: { plugins: [tailwindcss()] } },
     optimizeDeps: { include: ['@supabase/supabase-js'] }, // loaded on demand by the owner portal
     server: {
       port: 3000,

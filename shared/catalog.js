@@ -27,7 +27,7 @@ export const SERVICES = [
     name: "Revamping & Styling",
     price: 12000,
     duration: "72 hrs turnaround",
-    image: "images/tdl-revamp-after.jpg"
+    image: "images/tdl-revamp-after.webp"
   },
   {
     id: "hair-stretching",
@@ -35,7 +35,7 @@ export const SERVICES = [
     name: "Stretching (from ₦6,000)",
     price: 6000,
     duration: "24 – 48 hrs",
-    image: "images/tdl-honey-highlight-bob.jpg"
+    image: "images/tdl-honey-highlight-bob.webp"
   },
   {
     id: "hair-tiwa-wig",
@@ -43,7 +43,7 @@ export const SERVICES = [
     name: "Tiwa Wig",
     price: 15000,
     duration: "72 hrs turnaround",
-    image: "images/tdl-brown-pin-curls.jpg"
+    image: "images/tdl-brown-pin-curls.webp"
   },
   {
     id: "hair-filling",
@@ -51,7 +51,7 @@ export const SERVICES = [
     name: "Filling (from ₦6,000)",
     price: 6000,
     duration: "2 – 4 days",
-    image: "images/tdl-lace-after-v2.jpg"
+    image: "images/tdl-lace-after-v2.webp"
   },
   {
     id: "hair-wigging",
@@ -59,7 +59,7 @@ export const SERVICES = [
     name: "Wigging",
     price: 10000,
     duration: "3 – 5 days",
-    image: "images/tdl-melt-band-curls.jpg"
+    image: "images/tdl-melt-band-curls.webp"
   },
   {
     id: "hair-glueless",
@@ -67,7 +67,7 @@ export const SERVICES = [
     name: "Glueless",
     price: 10000,
     duration: "72 hrs turnaround",
-    image: "images/tdl-black-glueless-curls.jpg"
+    image: "images/tdl-black-glueless-curls.webp"
   },
 
   // 2. NAILS — ACRYLIC (from Official Pricelist)
@@ -77,7 +77,7 @@ export const SERVICES = [
     name: "Acrylic — Short",
     price: 8000,
     duration: "60 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
+    image: "images/tdl-ruby-almond-nails.webp"
   },
   {
     id: "nail-acrylic-medium",
@@ -85,7 +85,7 @@ export const SERVICES = [
     name: "Acrylic — Medium",
     price: 11000,
     duration: "75 mins",
-    image: "images/tdl-gold-french-chrome-nails.jpg"
+    image: "images/tdl-gold-french-chrome-nails.webp"
   },
   {
     id: "nail-acrylic-long",
@@ -93,7 +93,7 @@ export const SERVICES = [
     name: "Acrylic — Long",
     price: 13000,
     duration: "90 mins",
-    image: "images/tdl-pink-leopard-stiletto.jpg"
+    image: "images/tdl-pink-leopard-stiletto.webp"
   },
   {
     id: "nail-acrylic-xlong",
@@ -101,7 +101,7 @@ export const SERVICES = [
     name: "Acrylic — X-long",
     price: 16000,
     duration: "105 mins",
-    image: "images/tdl-red-stiletto-nails.jpg"
+    image: "images/tdl-red-stiletto-nails.webp"
   },
 
   // 3. NAILS — GEL-X (from Official Pricelist)
@@ -111,7 +111,7 @@ export const SERVICES = [
     name: "Gel-X — Short",
     price: 6000,
     duration: "45 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
+    image: "images/tdl-ruby-almond-nails.webp"
   },
   {
     id: "nail-gelx-medium",
@@ -119,7 +119,7 @@ export const SERVICES = [
     name: "Gel-X — Medium",
     price: 8000,
     duration: "60 mins",
-    image: "images/tdl-pink-polkadot-french.jpg"
+    image: "images/tdl-pink-polkadot-french.webp"
   },
   {
     id: "nail-gelx-long",
@@ -127,7 +127,7 @@ export const SERVICES = [
     name: "Gel-X — Long",
     price: 11000,
     duration: "75 mins",
-    image: "images/tdl-silver-cateye-french.jpg"
+    image: "images/tdl-silver-cateye-french.webp"
   },
   {
     id: "nail-gelx-xlong",
@@ -135,7 +135,7 @@ export const SERVICES = [
     name: "Gel-X — X-long",
     price: 12000,
     duration: "90 mins",
-    image: "images/tdl-red-white-swirl-stiletto.jpg"
+    image: "images/tdl-red-white-swirl-stiletto.webp"
   },
 
   // 4. TOE (from Official Pricelist)
@@ -145,7 +145,7 @@ export const SERVICES = [
     name: "Toe — Big toe",
     price: 4000,
     duration: "30 mins",
-    image: "images/tdl-polkadot-nail-art.jpg"
+    image: "images/tdl-polkadot-nail-art.webp"
   },
   {
     id: "toe-painting",
@@ -153,7 +153,7 @@ export const SERVICES = [
     name: "Toe — Painting",
     price: 3000,
     duration: "30 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
+    image: "images/tdl-ruby-almond-nails.webp"
   },
   {
     id: "toe-acrylic",
@@ -161,7 +161,7 @@ export const SERVICES = [
     name: "Toe — Acrylic",
     price: 10000,
     duration: "60 mins",
-    image: "images/tdl-3d-floral-mix-nails.jpg"
+    image: "images/tdl-3d-floral-mix-nails.webp"
   }
 ];
 

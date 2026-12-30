@@ -86,8 +86,8 @@ const TRANSFORMATIONS = [
     id: "revamp",
     title: "Wig Revamp & Bouncy Pin Curls",
     tag: "Frizzy → Glossy Pin Curls",
-    beforeImage: "images/tdl-revamp-before.jpg?v=2",
-    afterImage: "images/tdl-revamp-after.jpg",
+    beforeImage: "images/tdl-revamp-before.webp",
+    afterImage: "images/tdl-revamp-after.webp",
     beforeDesc: "Dry, puffy, frizzy, unstyled wig with tangled waves and dull texture.",
     afterDesc: "Deep steam washed, silky smooth, customized hairline and pinned into glossy, bouncy barrel curls.",
     price: 12000,
@@ -97,8 +97,8 @@ const TRANSFORMATIONS = [
     id: "ventilation",
     title: "HD Frontal Ventilation & Lace Customization",
     tag: "Frizzy & Raw → Sleek Hairline",
-    beforeImage: "images/tdl-lace-after-v2.jpg",
-    afterImage: "images/tdl-lace-before-v2.jpg",
+    beforeImage: "images/tdl-lace-after-v2.webp",
+    afterImage: "images/tdl-lace-before-v2.webp",
     beforeDesc: "Dry, puffy, frizzy wig with an unstyled, bulky hairline and rough edges.",
     afterDesc: "Smoothly laid, pre-plucked natural lace hairline with sleek defined curls and a seamless melt.",
     price: 18000,
@@ -108,8 +108,8 @@ const TRANSFORMATIONS = [
     id: "nails",
     title: "Sculpted Acrylic Stiletto & French Swirl",
     tag: "Raw Tips → Red & White French Swirl",
-    beforeImage: "images/tdl-nails-before.jpg",
-    afterImage: "images/tdl-nails-after.jpg",
+    beforeImage: "images/tdl-nails-before.webp",
+    afterImage: "images/tdl-nails-after.webp",
     beforeDesc: "Raw prepped nail tips prior to acrylic sculpting, shaping, and gel artistry.",
     afterDesc: "Smooth sculpted long stiletto acrylics with blush nude base, red & white swirl French tips, and high-gloss topcoat.",
     price: 13000,
@@ -121,42 +121,42 @@ const STUDIO_WORK_SLIDES = [
   // ── HAIR & WIGS (ROW 1) ─────────────────────────────
   {
     group: "hair",
-    image: "images/tdl-black-glueless-curls.jpg",
+    image: "images/tdl-black-glueless-curls.webp",
     category: "Glueless Wigging",
     title: "Customized Lace Hairline & Pin Curls",
     caption: "Seamless lace customization, elastic band install, and glossy barrel pin curls ready to wear."
   },
   {
     group: "hair",
-    image: "images/tdl-brown-pin-curls.jpg",
+    image: "images/tdl-brown-pin-curls.webp",
     category: "Hair Revamping",
     title: "Honey-Brown Bouncy Pin Curls",
     caption: "Deep steam revamp and structured pin curls set for lasting shine and fluid volume."
   },
   {
     group: "hair",
-    image: "images/tdl-honey-highlight-bob.jpg",
+    image: "images/tdl-honey-highlight-bob.webp",
     category: "Silk Press Bob",
     title: "Honey-Highlighted Blunt Bob",
     caption: "Mirror-smooth silk press finish with warm honey highlights and a crisp blunt bob trim."
   },
   {
     group: "hair",
-    image: "images/tdl-melt-band-curls.jpg",
+    image: "images/tdl-melt-band-curls.webp",
     category: "Lace Customization",
     title: "Middle-Part Melt Band & Curls",
     caption: "Customized natural part, invisible bleached knots, elastic melt band, and soft curls."
   },
   {
     group: "hair",
-    image: "images/tdl-revamp-after.jpg",
+    image: "images/tdl-revamp-after.webp",
     category: "Wig Revamp",
     title: "Glossy Steam Revamp & Pin Curls",
     caption: "Restored silky texture and glossy barrel pin curls pinned to hold all week."
   },
   {
     group: "hair",
-    image: "images/tdl-deep-wave-curls.jpg",
+    image: "images/tdl-deep-wave-curls.webp",
     fit: "contain",
     category: "Pixie Curls",
     title: "Side-Part Pixie Curl Lace Wig",
@@ -166,70 +166,70 @@ const STUDIO_WORK_SLIDES = [
   // ── NAILS & NAIL ART (ROW 2) ────────────────────────
   {
     group: "nails",
-    image: "images/tdl-3d-floral-mix-nails.jpg",
+    image: "images/tdl-3d-floral-mix-nails.webp",
     category: "3D Nail Art",
     title: "3D Floral, Leopard & Zebra French Mix",
     caption: "Sculpted 3D pink blooms, animal print French tips, and textured hot-pink acrylic accents."
   },
   {
     group: "nails",
-    image: "images/tdl-pink-leopard-stiletto.jpg",
+    image: "images/tdl-pink-leopard-stiletto.webp",
     category: "French Stiletto",
     title: "Hot-Pink Leopard French Stiletto",
     caption: "Sharp nude stiletto base finished with playful hot-pink leopard print French tips."
   },
   {
     group: "nails",
-    image: "images/tdl-red-white-swirl-stiletto.jpg",
+    image: "images/tdl-red-white-swirl-stiletto.webp",
     category: "Swirl French",
     title: "Red & White Swirl French Stiletto",
     caption: "Sleek stiletto extensions with hand-painted crimson and milky-white abstract French swirls."
   },
   {
     group: "nails",
-    image: "images/tdl-gold-french-chrome-nails.jpg",
+    image: "images/tdl-gold-french-chrome-nails.webp",
     category: "Chrome French",
     title: "Ruby & Gold Chrome French Tips",
     caption: "Soft blush almond base finished with deep ruby shimmer tips and raised gold chrome accents."
   },
   {
     group: "nails",
-    image: "images/tdl-silver-cateye-french.jpg",
+    image: "images/tdl-silver-cateye-french.webp",
     category: "Cat-Eye French",
     title: "Velvet Silver Cat-Eye Almond Tips",
     caption: "Magnetic shimmer cat-eye finish paired with crisp white French tips."
   },
   {
     group: "nails",
-    image: "images/tdl-pastel-polkadot-stiletto.jpg",
+    image: "images/tdl-pastel-polkadot-stiletto.webp",
     category: "Custom Art",
     title: "Pastel Polka-Dot Stiletto Set",
     caption: "Trendy mismatched butter-yellow, baby-blue, and espresso polka-dot stiletto tips."
   },
   {
     group: "nails",
-    image: "images/tdl-red-stiletto-nails.jpg",
+    image: "images/tdl-red-stiletto-nails.webp",
     category: "Sculpted Acrylics",
     title: "Crimson Stiletto Full Set",
     caption: "Long sculpted stiletto extensions with mirror-gloss crimson gel finish."
   },
   {
     group: "nails",
-    image: "images/tdl-ruby-almond-nails.jpg",
+    image: "images/tdl-ruby-almond-nails.webp",
     category: "Gel & BIAB",
     title: "Velvet Ruby Almond Overlay",
     caption: "Rich burgundy shimmer almond nails with clean cuticle work and high-gloss top coat."
   },
   {
     group: "nails",
-    image: "images/tdl-pink-polkadot-french.jpg",
+    image: "images/tdl-pink-polkadot-french.webp",
     category: "French Art",
     title: "Matte Blush & Red Polka-Dot Almond",
     caption: "Soft matte pink base topped with clean white French tips and dainty red polka dots."
   },
   {
     group: "nails",
-    image: "images/tdl-polkadot-nail-art.jpg",
+    image: "images/tdl-polkadot-nail-art.webp",
     category: "Custom Nail Art",
     title: "Multi-Color Polka-Dot Square Set",
     caption: "Hand-painted graphic polka-dot acrylics with crisp square shaping."
@@ -389,7 +389,7 @@ function App() {
 
   // Studio Background Music State - plays very faintly as subtle ambient sound (no bottom-left widget)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-  const [musicVolume, setMusicVolume] = useState(0.05);
+  const [musicVolume, setMusicVolume] = useState(0.02);
   const [isMusicMinimized, setIsMusicMinimized] = useState(() => {
     try {
       return typeof window !== "undefined" ? window.innerWidth < 768 : true;
@@ -417,6 +417,7 @@ function App() {
     return "Jorja Smith - The One (Instrumental)";
   });
   const musicAudioRef = useRef(null);
+  const chimeAudioRef = useRef(null);
   const musicFileInputRef = useRef(null);
 
   // Studio Work Gallery Lightbox State
@@ -472,11 +473,12 @@ function App() {
   // GIRLY SOUND ENGINE (CUTE FAIRY CHIMES & BUBBLE POPS)
   // ==========================================
   const playCuteGirlySound = () => {
-    // 1. Play HTML5 Audio file cute-chime.wav
+    // 1. Play the chime file (one shared player, so it downloads once)
     try {
       if (typeof window !== "undefined") {
-        const audio = new Audio("cute-chime.wav");
+        const audio = (chimeAudioRef.current ||= new Audio("cute-chime.mp3"));
         audio.volume = 0.08;
+        audio.currentTime = 0;
         const p = audio.play();
         if (p && p.catch) p.catch(() => {});
       }
@@ -563,7 +565,7 @@ function App() {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         new Notification("New Appointment Submitted!", {
           body: `${booking.clientName} booked ${booking.serviceName} (${booking.date} @ ${booking.time}). Amount: ₦${booking.amountPaidOnline || booking.depositPaid || 0}`,
-          icon: "flier.jpg"
+          icon: "/icon-192.png"
         });
       }
     } catch (e) {}
@@ -903,67 +905,28 @@ function App() {
   // INTERACTIVE SPARKLE CURSOR TRAIL & SOUND ON OPEN
   // ==========================================
   useEffect(() => {
-    // 1. Play cute girly sound on initial open
-    // 1. Initialize and play Background Music
-    let audio = musicAudioRef.current;
-    if (!audio) {
-      audio = new Audio(musicTrack);
-      musicAudioRef.current = audio;
-    } else {
-      audio.src = musicTrack;
-    }
+    const audio = (musicAudioRef.current ||= new Audio());
+    audio.preload = "none"; // nothing downloads until the visitor interacts
+    audio.src = musicTrack;
     audio.loop = true;
     audio.volume = musicVolume;
 
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          setIsPlayingMusic(true);
-        })
-        .catch(() => {
-          // Autoplay blocked by browser policy: unlock on first gesture
-          const startMusicOnGesture = () => {
-            if (audio && audio.paused) {
-              audio.play().then(() => {
-                setIsPlayingMusic(true);
-              }).catch(() => {});
-            }
-            ['click', 'touchstart', 'scroll', 'pointerdown'].forEach(ev => {
-              window.removeEventListener(ev, startMusicOnGesture);
-            });
-          };
-
-          ['click', 'touchstart', 'scroll', 'pointerdown'].forEach(ev => {
-            window.addEventListener(ev, startMusicOnGesture, { once: true, passive: true });
-          });
-        });
-    }
-
-    // 2. Play cute chime sound on initial open
-    playCuteGirlySound();
-
-    // 2. Browser autoplay gesture fallback (plays on first tap/click/scroll)
-    let playedGestureSound = false;
-    const handleFirstGesture = () => {
-      if (!playedGestureSound) {
-        playedGestureSound = true;
-        playCuteGirlySound();
-      }
-      window.removeEventListener("click", handleFirstGesture);
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("scroll", handleFirstGesture);
+    // Browsers only allow sound after a tap, click or key press. Keep trying until it starts.
+    const events = ["click", "touchend", "keydown", "scroll"];
+    const stopListening = () => events.forEach(ev => window.removeEventListener(ev, startSound));
+    let starting = false;
+    const startSound = () => {
+      if (starting || navigator.userActivation?.hasBeenActive === false) return;
+      starting = true;
+      const wasPaused = audio.paused; // false if the visitor just pressed Play
+      (wasPaused ? audio.play() : Promise.resolve()).then(() => {
+        stopListening();
+        setIsPlayingMusic(!audio.paused);
+        if (wasPaused) playCuteGirlySound();
+      }).catch(() => { starting = false; });
     };
-
-    window.addEventListener("click", handleFirstGesture, { once: true, passive: true });
-    window.addEventListener("touchstart", handleFirstGesture, { once: true, passive: true });
-    window.addEventListener("scroll", handleFirstGesture, { once: true, passive: true });
-
-    return () => {
-      window.removeEventListener("click", handleFirstGesture);
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("scroll", handleFirstGesture);
-    };
+    events.forEach(ev => window.addEventListener(ev, startSound, { passive: true }));
+    return stopListening;
   }, []);
 
   // ==========================================
@@ -1169,6 +1132,7 @@ function App() {
     setIsAdminOpen(signedIn);
     setOwnerLoginError("");
     setIsOwnerLoginOpen(!signedIn);
+    if (!signedIn) owner.prepareSignIn().catch(() => {}); // logging in reports any real problem
   };
 
   const closeOwnerLogin = () => {
@@ -1574,10 +1538,11 @@ function App() {
   };
 
   const triggerConfetti = () => {
-    if (typeof window.confetti === "function") {
-      window.confetti({ particleCount: 90, spread: 80, origin: { y: 0.6, x: 0.2 }, colors: ["#f43f5e", "#fb7185", "#ffd1dc", "#d4af37"] });
-      window.confetti({ particleCount: 90, spread: 80, origin: { y: 0.6, x: 0.8 }, colors: ["#f43f5e", "#fb7185", "#ffd1dc", "#d4af37"] });
-    }
+    // Downloaded only when there is something to celebrate
+    import("canvas-confetti").then(({ default: confetti }) => {
+      confetti({ particleCount: 90, spread: 80, origin: { y: 0.6, x: 0.2 }, colors: ["#f43f5e", "#fb7185", "#ffd1dc", "#d4af37"] });
+      confetti({ particleCount: 90, spread: 80, origin: { y: 0.6, x: 0.8 }, colors: ["#f43f5e", "#fb7185", "#ffd1dc", "#d4af37"] });
+    }).catch(() => {});
   };
 
   // COMPLETE BOOKING & PROCESS PAYMENT
@@ -1756,9 +1721,7 @@ function App() {
               onClick={(e) => { e.preventDefault(); handleLogoClick(); }}
               className="flex items-center gap-2 flex-shrink-0 group cursor-pointer"
               title="The Damian Label — Ago Palace Way, Lagos">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl gradient-babe flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-sm flex-shrink-0">
-                TDL
-              </div>
+              <img src="/logo-mark.webp" alt="" className="w-9 h-9 sm:w-10 sm:h-10 rounded-[25%] shadow-sm flex-shrink-0" />
               <div className="flex items-center gap-1.5">
                 <span className="text-base sm:text-xl font-black tracking-wider text-zinc-900 font-serif-lux whitespace-nowrap block">
                   THE DAMIAN LABEL
@@ -2067,7 +2030,9 @@ function App() {
               <div className="relative mx-auto max-w-[500px] lg:max-w-[520px] rounded-[32px] bg-white/95 border border-rose-100 p-3 sm:p-3.5 shadow-[0_28px_70px_-18px_rgba(190,18,60,0.24)]">
                 <div className="rounded-[22px] overflow-hidden bg-[#faf3f1]">
                   <img
-                    src="images/hero-inspo-collage.jpg?v=2"
+                    src="/images/hero-inspo-collage-864.webp"
+                    srcSet="/images/hero-inspo-collage-600.webp 600w, /images/hero-inspo-collage-864.webp 864w"
+                    sizes="(min-width: 640px) 500px, 92vw"
                     alt="The Damian Label — Cute Hair & Nail Inspiration Collage"
                     className="w-full h-auto aspect-[3/4] object-cover block"
                   />
@@ -2469,6 +2434,7 @@ function App() {
                   {/* Before Image */}
                   <img 
                     src={activeTrans.beforeImage} 
+                    loading="lazy"
                     alt={`${activeTrans.title} - Before`} 
                     draggable={false}
                     className={`absolute inset-0 w-full h-full pointer-events-none ${activeTrans.beforeImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
@@ -2481,6 +2447,7 @@ function App() {
                   {/* After Image */}
                   <img 
                     src={activeTrans.afterImage} 
+                    loading="lazy"
                     alt={`${activeTrans.title} - After Slay`} 
                     draggable={false}
                     className={`absolute inset-0 w-full h-full pointer-events-none ${activeTrans.afterImage.startsWith("images/") ? "object-contain" : "object-cover object-top sm:object-center"} transition-all duration-500 ease-out ${
@@ -3605,7 +3572,7 @@ function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 text-center">
               <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-rose-200 inline-block max-w-sm">
-                <img src="flier.jpg" alt="TDL Official Flier" className="w-full h-auto" />
+                <img src="flier.webp" width="646" height="808" loading="lazy" alt="TDL Official Flier" className="w-full h-auto" />
               </div>
             </div>
 
@@ -3764,9 +3731,7 @@ function App() {
             {/* Brand */}
             <div className="col-span-2 md:col-span-1 flex items-center justify-between md:justify-center pb-6 md:pb-0 border-b border-zinc-900 md:border-b-0">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl gradient-babe flex items-center justify-center text-white font-black text-xs tracking-wider leading-none shadow-lg shadow-rose-950/50 flex-shrink-0">
-                  TDL
-                </div>
+                <img src="/logo-mark.webp" alt="" className="w-11 h-11 rounded-[25%] shadow-lg shadow-rose-950/50 flex-shrink-0" />
                 <div className="flex flex-col items-start md:items-center justify-center text-left md:text-center gap-1">
                   <span className="text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap">
                     THE DAMIAN LABEL
@@ -5216,9 +5181,7 @@ function App() {
               ✕
             </button>
 
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-sm font-black tracking-wider shadow-lg mb-3">
-              TDL
-            </div>
+            <img src="/logo.webp" alt="" className="w-20 h-20 mx-auto rounded-[25%] shadow-lg mb-3" />
 
             <h3 className="text-xl font-black text-zinc-900 font-serif-lux mb-1">
               Owner Security Check
@@ -5276,10 +5239,10 @@ function App() {
 
       {/* 14. DEDICATED PRINTABLE RECEIPT MODAL */}
       {receiptToPrint && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop overflow-y-auto">
-          <div id="printable-receipt-modal" className="bg-white rounded-[32px] max-w-xl w-full p-8 shadow-2xl relative text-left border border-zinc-200 my-8">
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-2 sm:p-4 modal-backdrop overflow-y-auto">
+          <div id="printable-receipt-modal" className="bg-white rounded-2xl sm:rounded-[32px] max-w-xl w-full p-4 sm:p-6 shadow-2xl relative text-left border border-zinc-200 my-auto">
             {/* Top Controls (Hidden on Print) */}
-            <div className="flex justify-between items-center pb-4 mb-4 border-b border-zinc-200 no-print">
+            <div className="flex justify-between items-center gap-2 pb-3 mb-3 border-b border-zinc-200 no-print">
               <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Official Studio Receipt</span>
               <div className="flex items-center gap-2">
                 <button
@@ -5298,41 +5261,41 @@ function App() {
             </div>
 
             {/* Receipt Content */}
-            <div className="space-y-5 text-zinc-800">
+            <div className="space-y-3 text-zinc-800 break-words">
               {/* Header */}
-              <div className="flex justify-between items-start border-b-2 border-zinc-900 pb-4">
+              <div className="flex justify-between items-start gap-3 border-b-2 border-zinc-900 pb-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <div className="w-8 h-8 rounded-lg gradient-babe text-white font-black flex items-center justify-center text-xs">TDL</div>
-                    <h2 className="text-xl font-black text-zinc-900 font-serif-lux tracking-wide">THE DAMIAN LABEL</h2>
+                    <img src="/logo-mark.webp" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
+                    <h2 className="text-base sm:text-xl font-black text-zinc-900 font-serif-lux tracking-wide">THE DAMIAN LABEL</h2>
                   </div>
                   <p className="text-xs text-zinc-600 font-medium">Luxury Wig Revamping, Wigging, Ventilation &amp; Nails</p>
                   <p className="text-[11px] text-zinc-500">Ago Palace Way, Lagos, Nigeria • +234 810 002 4096</p>
                   <p className="text-[11px] text-zinc-500">IG: @the_damian_label • TikTok: @thedamianslabel</p>
                 </div>
-                <div className="text-right">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block">Receipt / Booking ID</span>
-                  <span className="text-lg font-mono font-black text-rose-600">#{receiptToPrint.id}</span>
+                <div className="text-right shrink-0">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block">Booking ID</span>
+                  <span className="text-base sm:text-lg font-mono font-black text-rose-600">#{receiptToPrint.id}</span>
                   <p className="text-[10px] text-zinc-400 mt-1">{new Date(receiptToPrint.createdAt || Date.now()).toLocaleDateString("en-NG", { dateStyle: "medium" })}</p>
                 </div>
               </div>
 
               {/* Watermark Status Stamp */}
-              <div className="py-2 text-center">
+              <div className="py-1.5 text-center">
                 {receiptToPrint.status === "Confirmed" ? (
-                  <div className="inline-block px-5 py-2 rounded-xl watermark-stamp-verified font-black text-xs uppercase tracking-widest bg-emerald-50">
+                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-verified font-black text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-emerald-50">
                     ✓ OFFICIAL RECEIPT — PAYMENT VERIFIED &amp; SCHEDULE CONFIRMED
                   </div>
                 ) : (
-                  <div className="inline-block px-5 py-2 rounded-xl watermark-stamp-pending font-black text-xs uppercase tracking-widest bg-amber-50">
+                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-pending font-black text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-amber-50">
                     PROVISIONAL RECEIPT — AWAITING STUDIO BANK CREDIT CHECK
                   </div>
                 )}
               </div>
 
               {/* Client & Booking Schedule Info */}
-              <div className="grid grid-cols-2 gap-4 bg-zinc-50 p-4 rounded-2xl border border-zinc-200 text-xs">
-                <div>
+              <div className="grid grid-cols-2 gap-3 bg-zinc-50 p-3 rounded-2xl border border-zinc-200 text-xs">
+                <div className="min-w-0">
                   <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Billed To (Client):</span>
                   <p className="font-bold text-zinc-900 text-sm">{receiptToPrint.clientName}</p>
                   <p className="text-zinc-600">{receiptToPrint.clientPhone}</p>
@@ -5341,7 +5304,7 @@ function App() {
                     <p className="text-pink-600 font-semibold">{receiptToPrint.clientInstagram}</p>
                   )}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Appointment Schedule:</span>
                   <p className="font-bold text-rose-600 text-sm">{formatReadableDate(receiptToPrint.date)}</p>
                   <p className="font-semibold text-zinc-800">Time: {receiptToPrint.time}</p>
@@ -5354,21 +5317,21 @@ function App() {
                 <table className="w-full text-left">
                   <thead className="bg-zinc-100 text-zinc-700 text-[11px] font-bold uppercase">
                     <tr>
-                      <th className="p-3">Description</th>
-                      <th className="p-3 text-right">Amount</th>
+                      <th className="px-3 py-2">Description</th>
+                      <th className="px-3 py-2 text-right">Amount</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-200">
                     <tr>
-                      <td className="p-3 font-semibold text-zinc-900">
+                      <td className="px-3 py-2 font-semibold text-zinc-900">
                         {receiptToPrint.serviceName}
                         <span className="block text-[10px] text-zinc-500 font-normal">Primary Salon Service</span>
                       </td>
-                      <td className="p-3 text-right font-bold text-zinc-900">{formatNaira(receiptToPrint.servicePrice)}</td>
+                      <td className="px-3 py-2 text-right font-bold text-zinc-900">{formatNaira(receiptToPrint.servicePrice)}</td>
                     </tr>
                     {receiptToPrint.addons && receiptToPrint.addons.length > 0 && (
                       <tr>
-                        <td className="p-3 text-zinc-700">
+                        <td className="px-3 py-2 text-zinc-700">
                           <span className="font-semibold">Custom Add-ons:</span>
                           <ul className="list-disc list-inside text-[11px] text-zinc-500 mt-0.5">
                             {receiptToPrint.addons.map((a, idx) => (
@@ -5376,33 +5339,33 @@ function App() {
                             ))}
                           </ul>
                         </td>
-                        <td className="p-3 text-right font-semibold text-zinc-800">+{formatNaira(receiptToPrint.addonsTotal || 0)}</td>
+                        <td className="px-3 py-2 text-right font-semibold text-zinc-800">+{formatNaira(receiptToPrint.addonsTotal || 0)}</td>
                       </tr>
                     )}
                     {receiptToPrint.discountTotal > 0 && (
                       <tr className="bg-emerald-50/50">
-                        <td className="p-3 font-semibold text-emerald-800">VIP Promo Discount</td>
-                        <td className="p-3 text-right font-bold text-emerald-700">-{formatNaira(receiptToPrint.discountTotal)}</td>
+                        <td className="px-3 py-2 font-semibold text-emerald-800">VIP Promo Discount</td>
+                        <td className="px-3 py-2 text-right font-bold text-emerald-700">-{formatNaira(receiptToPrint.discountTotal)}</td>
                       </tr>
                     )}
                   </tbody>
                   <tfoot className="bg-zinc-50 font-bold border-t-2 border-zinc-200">
                     <tr>
-                      <td className="p-3 text-zinc-900">Total Value:</td>
-                      <td className="p-3 text-right text-base font-black text-zinc-900">{formatNaira(receiptToPrint.finalTotal)}</td>
+                      <td className="px-3 py-2 text-zinc-900">Total Value:</td>
+                      <td className="px-3 py-2 text-right text-base font-black text-zinc-900">{formatNaira(receiptToPrint.finalTotal)}</td>
                     </tr>
                     <tr className="text-emerald-700">
-                      <td className="p-3">Amount Paid Online:</td>
-                      <td className="p-3 text-right font-black text-sm">{formatNaira(receiptToPrint.amountPaidOnline || receiptToPrint.depositPaid || 0)}</td>
+                      <td className="px-3 py-2">Amount Paid Online:</td>
+                      <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.amountPaidOnline || receiptToPrint.depositPaid || 0)}</td>
                     </tr>
                     {receiptToPrint.dueAtSalon > 0 && (
                       <tr className={receiptToPrint.balancePaid ? "text-emerald-700" : "text-amber-800"}>
-                        <td className="p-3">
+                        <td className="px-3 py-2">
                           {receiptToPrint.balancePaid
                             ? `Balance Paid (${receiptToPrint.balanceMethod || "Studio"}):`
                             : "Balance Due at Studio / Delivery:"}
                         </td>
-                        <td className="p-3 text-right font-black text-sm">{formatNaira(receiptToPrint.dueAtSalon)}</td>
+                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.dueAtSalon)}</td>
                       </tr>
                     )}
                   </tfoot>
@@ -5410,26 +5373,26 @@ function App() {
               </div>
 
               {/* Payment & Verification Footer */}
-              <div className="bg-rose-50/60 p-4 rounded-2xl border border-rose-200 text-xs space-y-1">
-                <div className="flex justify-between">
+              <div className="bg-rose-50/60 p-3 rounded-2xl border border-rose-200 text-xs space-y-1">
+                <div className="flex justify-between gap-3">
                   <span className="text-zinc-600">Payment Channel:</span>
-                  <strong className="text-zinc-900">{receiptToPrint.paymentMethod === 'bank_transfer' ? 'Direct Nigerian Bank Transfer' : 'Paystack Online (Card/Transfer/USSD)'}</strong>
+                  <strong className="text-zinc-900 text-right">{receiptToPrint.paymentMethod === 'bank_transfer' ? 'Direct Nigerian Bank Transfer' : 'Paystack Online (Card/Transfer/USSD)'}</strong>
                 </div>
                 {receiptToPrint.balancePaid && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-zinc-600">Balance Payment Method:</span>
-                    <strong className="text-emerald-700">{receiptToPrint.balanceMethod} (Settled)</strong>
+                    <strong className="text-emerald-700 text-right">{receiptToPrint.balanceMethod} (Settled)</strong>
                   </div>
                 )}
                 {receiptToPrint.paymentReference && (
-                  <div className="flex justify-between font-mono">
+                  <div className="flex justify-between gap-3">
                     <span className="text-zinc-600">Transaction Reference:</span>
-                    <strong className="text-rose-600">{receiptToPrint.paymentReference}</strong>
+                    <strong className="text-rose-600 font-mono text-[10px] text-right break-all">{receiptToPrint.paymentReference}</strong>
                   </div>
                 )}
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-3">
                   <span className="text-zinc-600">Studio Phone / WhatsApp:</span>
-                  <strong className="text-emerald-700">+234 810 002 4096</strong>
+                  <strong className="text-emerald-700 text-right">+234 810 002 4096</strong>
                 </div>
                 <p className="pt-2 mt-2 border-t border-rose-200/70 text-[11px] text-amber-900 font-semibold">
                   Policy Notice: Lateness attracts a fine. Please arrive on time for your scheduled appointment.
@@ -5487,7 +5450,7 @@ function App() {
 
         return (
           <div
-            className="fixed inset-0 z-[100] bg-zinc-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-zinc-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 overflow-y-auto"
             onClick={() => setLightboxIndex(null)}>
             <button
               type="button"
@@ -5677,8 +5640,8 @@ function App() {
                 </svg>
 
                 {/* Center Hub */}
-                <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center font-black text-zinc-900 text-xs sm:text-sm tracking-wider">
-                  TDL
+                <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center">
+                  <img src="/logo-mark.webp" alt="" className="w-9 h-9 sm:w-10 sm:h-10" />
                 </div>
               </div>
             </div>
@@ -5842,9 +5805,7 @@ function App() {
           }}
           className="mobile-booking-bar fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-rose-200 px-4 py-2 flex items-center justify-between transition-all">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl gradient-babe text-white font-black text-xs flex items-center justify-center shadow-xs">
-              TDL
-            </div>
+            <img src="/logo-mark.webp" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
             <div>
               <p className="text-xs font-black text-zinc-900 leading-tight">The Damian Label</p>
               <p className="text-[10px] text-rose-500 font-bold">Ago Palace Way, Lagos</p>
