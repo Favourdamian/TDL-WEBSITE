@@ -1,0 +1,311 @@
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { after, before, beforeEach, test } from "node:test";
+import { drawSlice, newPromoCode } from "../server/wheel.js";
+import { toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
+import { OWNER, PUBLISHABLE, SECRET, STRANGER, startFakeSupabase, tokenFor } from "./fake-supabase.js";
+
+const realFetch = globalThis.fetch;
+let supabase, emails, paystack, api;
+
+before(async () => {
+  supabase = await startFakeSupabase();
+  Object.assign(process.env, {
+    VITE_SUPABASE_URL: supabase.url,
+    VITE_SUPABASE_PUBLISHABLE_KEY: PUBLISHABLE,
+    SUPABASE_SECRET_KEY: SECRET,
+    EMAILJS_SERVICE_ID: "s", EMAILJS_TEMPLATE_ID: "t", EMAILJS_PUBLIC_KEY: "p", EMAILJS_PRIVATE_KEY: "private"
+  });
+  // Paystack and EmailJS are simulated; nothing leaves this computer
+  globalThis.fetch = async (url, init) => {
+    const target = String(url);
+    if (target.startsWith("https://api.emailjs.com")) {
+      emails.push(JSON.parse(init.body));
+      return new Response("OK");
+    }
+    if (target.endsWith("/transaction/initialize")) {
+      const body = JSON.parse(init.body);
+      paystack[body.reference] = { status: "abandoned", currency: "NGN", reference: body.reference, amount: body.amount, callback: body.callback_url };
+      return Response.json({ status: true, data: { authorization_url: `https://checkout.paystack.com/${body.reference}` } });
+    }
+    if (target.includes("/transaction/verify/")) return Response.json({ status: true, data: paystack[target.split("/").pop()] });
+    assert.ok(target.startsWith(supabase.url), `unexpected request to ${target}`);
+    return realFetch(url, init);
+  };
+  api = {
+    bookings: (await import("../api/bookings.js")).POST,
+    settings: (await import("../api/settings.js")).GET,
+    verify: (await import("../api/verify-payment.js")).POST,
+    webhook: (await import("../api/paystack-webhook.js")).POST,
+    spin: (await import("../api/spin.js")).POST,
+    promo: (await import("../api/promo.js")).POST,
+    sheet: (await import("../api/sheet-export.js")).GET,
+    testEmail: (await import("../api/test-email.js")).POST
+  };
+});
+after(async () => {
+  globalThis.fetch = realFetch;
+  await supabase.close();
+});
+beforeEach(async () => {
+  emails = [];
+  paystack = {};
+  process.env.PAYSTACK_SECRET_KEY = "sk_test_x";
+  await supabase.db.exec("delete from public.bookings; delete from public.promo_codes; insert into public.promo_codes (code, type, value, name, single_use) values ('TDL10', 'percent', 10, 'Ten', false); delete from public.rate_limits; update public.studio_settings set owner_email = ''");
+});
+
+const post = async (handler, body, headers = {}) => {
+  const res = await handler(new Request("https://tdl.test/api/x", {
+    method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body)
+  }));
+  return { status: res.status, body: await res.json() };
+};
+
+const openDay = (() => {
+  const d = new Date(Date.now() + 3 * 86400_000);
+  if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+})();
+
+const order = (changes = {}) => ({
+  name: "Amaka", email: "amaka@test.dev", phone: "08030000000", deliveryMode: "Drop-off",
+  serviceId: "nail-acrylic-short", addons: [{ id: "design-chrome", qty: 10 }], promoCode: "TDL10",
+  paymentOption: "deposit", paymentMethod: "bank_transfer", date: openDay, time: "11:00 AM", ...changes
+});
+
+const startPaystackOrder = async (changes) => {
+  const { body } = await post(api.bookings, order({ paymentMethod: "paystack", ...changes }));
+  return body.paymentUrl.split("/").pop();
+};
+const rows = async () => (await supabase.db.query("select * from public.bookings")).rows;
+const denied = (promise) => assert.rejects(promise, { code: "42501" });
+
+test("bank transfer order is saved with prices worked out by the server", async () => {
+  const { status, body } = await post(api.bookings, order({ finalTotal: 1, price: 1, depositPaid: 1, status: "Confirmed", id: "HACK" }));
+  assert.equal(status, 201);
+  // 8,000 + 10 x 250 = 10,500, less 10% = 9,450
+  assert.equal(body.booking.finalTotal, 9450);
+  assert.equal(body.booking.depositPaid, 5000);
+  assert.equal(body.booking.dueAtSalon, 4450);
+  assert.equal(body.booking.status, "Pending Verification");
+  assert.match(body.booking.id, /^TDL-\d{6}$/);
+  assert.equal((await rows()).length, 1);
+});
+
+test("bad orders are rejected and never saved", async () => {
+  const bad = [
+    { serviceId: "free" }, { addons: [{ id: "design-chrome", qty: -10 }] }, { addons: [{ id: "design-chrome", qty: 1.5 }] },
+    { promoCode: "FAKE" }, { promoCode: "constructor" }, { paymentOption: "none" }, { paymentMethod: "cash" },
+    { name: "" }, { name: { a: 1 } }, { email: "nope" }, { phone: "1" }, { notes: "x".repeat(1001) },
+    { date: "2020-01-01" }, { date: "2999-01-01" }, { date: "2027-02-31" }, { date: "junk" }, { time: "03:00 AM" }
+  ];
+  for (const changes of bad) assert.equal((await post(api.bookings, order(changes))).status, 400, JSON.stringify(changes));
+  assert.equal((await post(api.bookings, "not json")).status, 400);
+  assert.equal((await rows()).length, 0);
+});
+
+test("closed days, blocked dates and paused bookings are enforced", async () => {
+  const set = (changes) => supabase.db.query("update public.studio_settings set availability = availability || $1::jsonb", [JSON.stringify(changes)]);
+  for (const changes of [{ blockedDates: [openDay] }, { workingDays: [] }, { acceptingOrders: false }]) {
+    await set(changes);
+    assert.equal((await post(api.bookings, order())).status, 409);
+    await set({ blockedDates: [], workingDays: [1, 2, 3, 4, 5, 6], acceptingOrders: true });
+  }
+  assert.equal((await post(api.bookings, order())).status, 201);
+});
+
+test("Paystack order counts only after Paystack confirms it, and only once", async () => {
+  const reference = await startPaystackOrder();
+  assert.equal(paystack[reference].amount, 500000);
+  assert.equal(paystack[reference].callback, "https://tdl.test/");
+  assert.deepEqual((await post(api.verify, { reference })).body, { paid: false, paymentState: "abandoned" });
+  assert.equal((await rows())[0].status, "Awaiting Payment");
+  assert.equal((await rows())[0].amount_paid_online, 0);
+
+  paystack[reference].status = "success";
+  const [a, b] = await Promise.all([post(api.verify, { reference }), post(api.verify, { reference })]);
+  assert.equal(a.body.paid && b.body.paid, true);
+  assert.equal(a.body.booking.amountPaidOnline, 5000);
+  assert.equal(emails.length, 1);
+});
+
+test("an underpaid or wrong-currency payment is not accepted", async () => {
+  for (const change of [{ amount: 100 }, { currency: "USD" }]) {
+    const reference = await startPaystackOrder();
+    Object.assign(paystack[reference], { status: "success" }, change);
+    assert.equal((await post(api.verify, { reference })).body.paid, false);
+  }
+  assert.ok((await rows()).every((r) => r.status === "Awaiting Payment"));
+});
+
+test("webhook needs a genuine Paystack signature", async () => {
+  const reference = await startPaystackOrder();
+  paystack[reference].status = "success";
+  const raw = JSON.stringify({ event: "charge.success", data: { reference } });
+  const sign = (key) => createHmac("sha512", key).update(raw).digest("hex");
+  assert.equal((await post(api.webhook, raw)).status, 401);
+  assert.equal((await post(api.webhook, raw, { "x-paystack-signature": sign("wrong") })).status, 401);
+  assert.equal((await rows())[0].status, "Awaiting Payment");
+  assert.equal((await post(api.webhook, raw, { "x-paystack-signature": sign("sk_test_x") })).status, 200);
+  assert.equal((await rows())[0].status, "Pending Verification");
+});
+
+test("without a Paystack key, online payment is refused instead of faked", async () => {
+  delete process.env.PAYSTACK_SECRET_KEY;
+  assert.equal((await post(api.bookings, order({ paymentMethod: "paystack" }))).status, 503);
+  assert.equal((await rows()).length, 0);
+});
+
+test("too many orders from one address are blocked", async () => {
+  const headers = { "x-real-ip": "1.2.3.4" };
+  for (let i = 0; i < 20; i++) assert.equal((await post(api.bookings, order(), headers)).status, 201);
+  assert.equal((await post(api.bookings, order(), headers)).status, 429);
+  assert.equal((await post(api.bookings, order(), { "x-real-ip": "5.6.7.8" })).status, 201);
+});
+
+test("public settings do not reveal the owner's email or any key", async () => {
+  await supabase.db.exec("update public.studio_settings set owner_email = 'private@test.dev'");
+  const res = await api.settings(new Request("https://tdl.test/api/settings"));
+  assert.deepEqual(Object.keys(await res.json()).sort(), ["availability", "bankDetails", "paystackEnabled"]);
+});
+
+test("only the owner can send a test email", async () => {
+  await supabase.db.exec("update public.studio_settings set owner_email = 'private@test.dev'");
+  for (const authorization of [undefined, "Bearer junk", `Bearer ${tokenFor(STRANGER)}`]) {
+    assert.equal((await post(api.testEmail, {}, authorization ? { authorization } : {})).status, 401);
+  }
+  assert.equal(emails.length, 0);
+  assert.equal((await post(api.testEmail, {}, { authorization: `Bearer ${tokenFor(OWNER)}` })).status, 200);
+  assert.equal(emails[0].template_params.to_email, "private@test.dev");
+});
+
+test("the Google Sheet export needs its own key and leaves out unpaid Paystack orders", async () => {
+  const get = (key) => api.sheet(new Request("https://tdl.test/api/sheet-export", { headers: key ? { authorization: `Bearer ${key}` } : {} }));
+  const { body } = await post(api.bookings, order({ phone: "08030000000" }));
+  await startPaystackOrder();
+
+  delete process.env.GOOGLE_SHEET_KEY;
+  assert.equal((await get()).status, 401);
+  assert.equal((await get("undefined")).status, 401);
+  process.env.GOOGLE_SHEET_KEY = "k".repeat(40);
+  assert.equal((await get()).status, 401);
+  assert.equal((await get("wrong")).status, 401);
+
+  const res = await get("k".repeat(40));
+  assert.equal(res.status, 200);
+  const { headers, rows: exported } = await res.json();
+  assert.equal(exported.length, 1);
+  assert.equal(exported[0].length, headers.length);
+  assert.equal(exported[0][0], body.booking.id);
+  assert.equal(exported[0][headers.indexOf("Phone")], "08030000000");
+  assert.equal(exported[0][headers.indexOf("Total (NGN)")], 9450);
+  await denied(supabase.run("authenticated", STRANGER.id, "select public.api_export_bookings()"));
+  await denied(supabase.run("anon", null, "select public.api_export_bookings()"));
+});
+
+test("visitors cannot touch the database directly", async () => {
+  await post(api.bookings, order());
+  for (const table of ["promo_codes", "bookings", "studio_settings", "admins", "rate_limits"]) {
+    await denied(supabase.run("anon", null, `select * from public.${table}`));
+    await denied(supabase.run("anon", null, `delete from public.${table}`));
+  }
+  await denied(supabase.run("anon", null, "select public.api_get_settings()"));
+  await denied(supabase.run("anon", null, "select public.api_mark_paid('x', 1)"));
+});
+
+test("a logged-in non-owner sees nothing and cannot promote themselves", async () => {
+  await post(api.bookings, order());
+  const as = (sql) => supabase.run("authenticated", STRANGER.id, sql);
+  assert.equal((await as("select * from public.bookings")).length, 0);
+  assert.equal((await as("select * from public.studio_settings")).length, 0);
+  assert.equal((await as("update public.bookings set status = 'Confirmed' returning id")).length, 0);
+  await as("delete from public.bookings");
+  assert.equal((await rows()).length, 1);
+  await denied(as("insert into public.bookings (id, client_name, service_name, date, time) values ('x', 'x', 'x', now(), 'x')"));
+  await denied(as(`insert into public.admins (user_id) values ('${STRANGER.id}')`));
+  await denied(as("select public.api_get_booking('x')"));
+});
+
+test("the owner can manage orders but not rewrite prices", async () => {
+  await post(api.bookings, order());
+  const as = (sql) => supabase.run("authenticated", OWNER.id, sql);
+  assert.equal((await as("select * from public.bookings")).length, 1);
+  assert.equal((await as("update public.bookings set status = 'Confirmed' returning id")).length, 1);
+  await denied(as("update public.bookings set final_total = 1"));
+  await denied(as("select * from public.admins"));
+});
+
+test("phone numbers and appointment times are converted correctly", () => {
+  for (const phone of ["+234 810 002 4096", "2348100024096", "0810 002 4096", "8100024096", "+234 0810 002 4096", "002348100024096"]) {
+    assert.equal(toWhatsAppNumber(phone), "2348100024096", phone);
+  }
+  assert.equal(toCalendarRange("2027-01-05", "09:30 AM"), "20270105T083000Z/20270105T103000Z");
+  assert.equal(toCalendarRange("2027-01-05", "12:30 PM"), "20270105T113000Z/20270105T133000Z");
+  assert.equal(toCalendarRange("2027-01-05", "05:00 PM"), "20270105T160000Z/20270105T180000Z");
+});
+
+const addCode = (code, extra = "") =>
+  supabase.db.exec(`insert into public.promo_codes (code, type, value, name) values ('${code}', 'fixed', 1000, 'Prize'); ${extra}`);
+
+test("wheel odds: about 1.5% of spins win", () => {
+  const total = 182851;
+  const counts = {};
+  for (let roll = 0; roll < total; roll++) {
+    const { id } = drawSlice(roll);
+    counts[id] = (counts[id] || 0) + 1;
+  }
+  assert.deepEqual(counts, { close1: 50000, tryagain: 45000, almost: 45050, tip: 25000, perk: 15000, slay1k: 2000, slay2k: 800, jackpot15: 1 });
+  assert.match(newPromoCode(), /^SPIN-[A-HJKMNP-Z2-9]{10}$/);
+});
+
+test("spins are chosen by the server and limited per address", async () => {
+  const headers = { "x-real-ip": "9.9.9.9" };
+  for (let i = 0; i < 30; i++) {
+    const { status, body } = await post(api.spin, { prizeId: "jackpot15" }, headers);
+    assert.equal(status, 200);
+    assert.equal(Boolean(body.promo), ["slay1k", "slay2k", "jackpot15"].includes(body.prizeId));
+  }
+  assert.equal((await post(api.spin, {}, headers)).status, 429);
+});
+
+test("a wheel code works for exactly one booking, even with simultaneous attempts", async () => {
+  await addCode("SPIN-A");
+  assert.equal((await post(api.promo, { code: " spin-a " })).body.promo.value, 1000);
+  const results = await Promise.all([1, 2, 3].map(() => post(api.bookings, order({ promoCode: "SPIN-A" }))));
+  assert.equal(results.filter((r) => r.status === 201).length, 1);
+  assert.equal(results.find((r) => r.status === 201).body.booking.discountTotal, 1000);
+  assert.equal((await post(api.promo, { code: "SPIN-A" })).status, 400);
+});
+
+test("the database itself refuses a code that is already used", async () => {
+  await addCode("SPIN-B");
+  await post(api.bookings, order({ promoCode: "SPIN-B" }));
+  const copy = { ...(await rows())[0], id: "TDL-COPY", payment_reference: "other", date: openDay };
+  await assert.rejects(supabase.run("service_role", null, "select public.api_create_booking($1)", [JSON.stringify(copy)]), { code: "TDL01" });
+});
+
+test("a declined or abandoned booking gives the code back, an expired code does not work", async () => {
+  await addCode("SPIN-C");
+  await startPaystackOrder({ promoCode: "SPIN-C" });
+  assert.equal((await post(api.promo, { code: "SPIN-C" })).status, 400);
+  await supabase.db.exec("update public.bookings set created_at = now() - interval '31 minutes'");
+  assert.equal((await post(api.promo, { code: "SPIN-C" })).status, 200);
+  await post(api.bookings, order({ promoCode: "SPIN-C" }));
+  assert.equal((await post(api.promo, { code: "SPIN-C" })).status, 400);
+  await supabase.db.exec("update public.bookings set status = 'Declined'");
+  assert.equal((await post(api.promo, { code: "SPIN-C" })).status, 200);
+  await addCode("SPIN-D", "update public.promo_codes set expires_at = now() - interval '1 minute' where code = 'SPIN-D'");
+  assert.equal((await post(api.promo, { code: "SPIN-D" })).status, 400);
+});
+
+test("before the database is connected, visitors get a clear message", async () => {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  delete process.env.SUPABASE_SECRET_KEY;
+  try {
+    const { status, body } = await post(api.spin, {});
+    assert.equal(status, 503);
+    assert.match(body.error, /not connected yet/);
+  } finally {
+    process.env.SUPABASE_SECRET_KEY = key;
+  }
+});

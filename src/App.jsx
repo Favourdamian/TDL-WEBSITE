@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, calculateTotals, formatNaira, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
+import { callApi } from './api.js';
+import * as owner from './owner.js';
 
 // ==========================================
 // 1. BRAND DATA - THE DAMIAN LABEL (LAGOS, NIGERIA)
@@ -17,7 +20,6 @@ const SALON_INFO = {
   tiktok: "@thedamianslabel",
   tiktokUrl: "https://www.tiktok.com/@thedamianslabel?_r=1&_t=ZS-9BVWxK7YJnt",
   address: "Ago Palace Way, Lagos, Nigeria",
-  depositAmount: 5000,
   currency: "₦"
 };
 
@@ -67,198 +69,16 @@ const UploadPhotoIcon = ({ className = "w-7 h-7" }) => (
   </svg>
 );
 
-const DEFAULT_BANK_DETAILS = {
-  bankName: "Moniepoint MFB",
-  accountName: "THE DAMIAN LABEL",
-  accountNumber: "8100024096"
-};
-
-const DEFAULT_AVAILABILITY = {
-  // 0: Sun, 1: Mon, 2: Tue, 3: Wed, 4: Thu, 5: Fri, 6: Sat
-  workingDays: [1, 2, 3, 4, 5, 6], // Mon - Sat open by default
-  blockedDates: [], // Array of "YYYY-MM-DD" dates blocked by owner
-  acceptingOrders: true,
-  customNotice: "Studio open Monday - Saturday. Ago Palace Way, Lagos."
-};
-
-const SERVICES = [
-  // 1. HAIRSTYLING (from Official Pricelist)
-  {
-    id: "hair-revamp-styling",
-    category: "Hairstyling",
-    name: "Revamping & Styling",
-    price: 12000,
-    duration: "48 hrs turnaround",
-    image: "images/tdl-revamp-after.jpg"
-  },
-  {
-    id: "hair-stretching",
-    category: "Hairstyling",
-    name: "Stretching (from ₦6,000)",
-    price: 6000,
-    duration: "24 – 48 hrs",
-    image: "images/tdl-honey-highlight-bob.jpg"
-  },
-  {
-    id: "hair-tiwa-wig",
-    category: "Hairstyling",
-    name: "Tiwa Wig",
-    price: 15000,
-    duration: "48 hrs turnaround",
-    image: "images/tdl-brown-pin-curls.jpg"
-  },
-  {
-    id: "hair-filling",
-    category: "Hairstyling",
-    name: "Filling (from ₦6,000)",
-    price: 6000,
-    duration: "2 – 4 days",
-    image: "images/tdl-lace-after-v2.jpg"
-  },
-  {
-    id: "hair-wigging",
-    category: "Hairstyling",
-    name: "Wigging",
-    price: 10000,
-    duration: "2 – 4 days",
-    image: "images/tdl-melt-band-curls.jpg"
-  },
-  {
-    id: "hair-glueless",
-    category: "Hairstyling",
-    name: "Glueless",
-    price: 10000,
-    duration: "48 hrs turnaround",
-    image: "images/tdl-black-glueless-curls.jpg"
-  },
-
-  // 2. NAILS — ACRYLIC (from Official Pricelist)
-  {
-    id: "nail-acrylic-short",
-    category: "Acrylic Nails",
-    name: "Acrylic — Short",
-    price: 8000,
-    duration: "60 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
-  },
-  {
-    id: "nail-acrylic-medium",
-    category: "Acrylic Nails",
-    name: "Acrylic — Medium",
-    price: 11000,
-    duration: "75 mins",
-    image: "images/tdl-gold-french-chrome-nails.jpg"
-  },
-  {
-    id: "nail-acrylic-long",
-    category: "Acrylic Nails",
-    name: "Acrylic — Long",
-    price: 13000,
-    duration: "90 mins",
-    image: "images/tdl-pink-leopard-stiletto.jpg"
-  },
-  {
-    id: "nail-acrylic-xlong",
-    category: "Acrylic Nails",
-    name: "Acrylic — X-long",
-    price: 16000,
-    duration: "105 mins",
-    image: "images/tdl-red-stiletto-nails.jpg"
-  },
-
-  // 3. NAILS — GEL-X (from Official Pricelist)
-  {
-    id: "nail-gelx-short",
-    category: "Gel-X Nails",
-    name: "Gel-X — Short",
-    price: 6000,
-    duration: "45 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
-  },
-  {
-    id: "nail-gelx-medium",
-    category: "Gel-X Nails",
-    name: "Gel-X — Medium",
-    price: 8000,
-    duration: "60 mins",
-    image: "images/tdl-pink-polkadot-french.jpg"
-  },
-  {
-    id: "nail-gelx-long",
-    category: "Gel-X Nails",
-    name: "Gel-X — Long",
-    price: 11000,
-    duration: "75 mins",
-    image: "images/tdl-silver-cateye-french.jpg"
-  },
-  {
-    id: "nail-gelx-xlong",
-    category: "Gel-X Nails",
-    name: "Gel-X — X-long",
-    price: 12000,
-    duration: "90 mins",
-    image: "images/tdl-red-white-swirl-stiletto.jpg"
-  },
-
-  // 4. TOE (from Official Pricelist)
-  {
-    id: "toe-big-toe",
-    category: "Toe",
-    name: "Toe — Big toe",
-    price: 4000,
-    duration: "30 mins",
-    image: "images/tdl-polkadot-nail-art.jpg"
-  },
-  {
-    id: "toe-painting",
-    category: "Toe",
-    name: "Toe — Painting",
-    price: 3000,
-    duration: "30 mins",
-    image: "images/tdl-ruby-almond-nails.jpg"
-  },
-  {
-    id: "toe-acrylic",
-    category: "Toe",
-    name: "Toe — Acrylic",
-    price: 10000,
-    duration: "60 mins",
-    image: "images/tdl-3d-floral-mix-nails.jpg"
-  }
-];
-
-const ADDONS = [
-  { id: "design-chrome", name: "Chrome (per finger)", price: 250, appliesTo: "nails" },
-  { id: "design-charm", name: "Charm (per finger)", price: 250, appliesTo: "nails" },
-  { id: "design-3d-flower", name: "3D flower (per finger)", price: 250, appliesTo: "nails" },
-  { id: "design-blooming-gel", name: "Blooming gel (per finger)", price: 250, appliesTo: "nails" },
-  { id: "design-french-tip", name: "French-tip (per finger)", price: 200, appliesTo: "nails" }
-];
-
-
-
-const PROMO_CODES = {
-  "TDL10": { type: "percent", value: 10, name: "10% TDL Babe Perk" },
-  "LAGOSBABE": { type: "percent", value: 15, name: "15% Jackpot Winner" },
-  "REVAMP5K": { type: "fixed", value: 5000, name: "₦5,000 Off Discount" },
-  "SLAY1K": { type: "fixed", value: 1000, name: "₦1,000 Lucky Spin Prize" },
-  "SLAY2K": { type: "fixed", value: 2000, name: "₦2,000 Rare Wheel Prize" },
-  "VIP3K": { type: "fixed", value: 3000, name: "₦3,000 VIP Lucky Voucher" },
-  "FREEGEL": { type: "fixed", value: 2000, name: "Free Gel Polish & Cuticle Care" },
-  "SILKDROPS": { type: "fixed", value: 1500, name: "Free Silk Steam Drops" }
-};
-
-// 8-Sector Fortune Wheel with strict weighted odds:
-// Very few visitors win a discount (~1.5% per spin); 15% Jackpot is ultra-rare!
+// 8-Sector Fortune Wheel (looks only). The server picks the result: see server/wheel.js
 const WHEEL_PRIZES = [
-  { id: "close1", label: "So Close", line1: "SO CLOSE", line2: "", desc: "Aw, so close! No discount this time — thank you for visiting TDL.", color: "#ec4899", text: "#ffffff", isDiscount: false, weight: 50 },
-  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF", desc: "You won ₦1,000 OFF any revamp or nail service!", code: "SLAY1K", color: "#e11d48", text: "#ffffff", isDiscount: true, weight: 2 },
-  { id: "tryagain", label: "Try Tomorrow", line1: "TRY AGAIN", line2: "", desc: "Luck is saving up for you. Spin again on your next visit.", color: "#8b5cf6", text: "#ffffff", isDiscount: false, weight: 45 },
-  { id: "tip", label: "Hair Tip", line1: "HAIR TIP", line2: "", desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.", color: "#10b981", text: "#ffffff", isDiscount: false, weight: 25 },
-  { id: "almost", label: "Almost!", line1: "ALMOST!", line2: "", desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.", color: "#f43f5e", text: "#ffffff", isDiscount: false, weight: 45 },
-  { id: "slay2k", label: "₦2,000 OFF", line1: "₦2,000", line2: "OFF", desc: "Rare win: ₦2,000 OFF your revamp and styling.", code: "SLAY2K", color: "#d946ef", text: "#ffffff", isDiscount: true, weight: 0.8 },
-  { id: "perk", label: "VIP Perk", line1: "VIP PERK", line2: "", desc: "Complimentary cuticle oil and shine mist with your appointment.", color: "#f59e0b", text: "#ffffff", isDiscount: false, weight: 15 },
-  { id: "jackpot15", label: "15% JACKPOT", line1: "15% OFF", line2: "JACKPOT", desc: "JACKPOT WINNER: 15% OFF your entire appointment!", code: "LAGOSBABE", color: "#be123c", text: "#ffffff", isDiscount: true, weight: 0.05 }
+  { id: "close1", label: "So Close", line1: "SO CLOSE", line2: "", desc: "Aw, so close! No discount this time — thank you for visiting TDL.", color: "#ec4899", text: "#ffffff", isDiscount: false },
+  { id: "slay1k", label: "₦1,000 OFF", line1: "₦1,000", line2: "OFF", desc: "You won ₦1,000 OFF any revamp or nail service!", color: "#e11d48", text: "#ffffff", isDiscount: true },
+  { id: "tryagain", label: "Try Tomorrow", line1: "TRY AGAIN", line2: "", desc: "Luck is saving up for you. Spin again on your next visit.", color: "#8b5cf6", text: "#ffffff", isDiscount: false },
+  { id: "tip", label: "Hair Tip", line1: "HAIR TIP", line2: "", desc: "Care Tip: Sleep with a satin bonnet to keep your steam revamp glossy and bouncy for weeks.", color: "#10b981", text: "#ffffff", isDiscount: false },
+  { id: "almost", label: "Almost!", line1: "ALMOST!", line2: "", desc: "Just missed the jackpot slice. Our stylists are ready to care for your hair.", color: "#f43f5e", text: "#ffffff", isDiscount: false },
+  { id: "slay2k", label: "₦2,000 OFF", line1: "₦2,000", line2: "OFF", desc: "Rare win: ₦2,000 OFF your revamp and styling.", color: "#d946ef", text: "#ffffff", isDiscount: true },
+  { id: "perk", label: "VIP Perk", line1: "VIP PERK", line2: "", desc: "Complimentary cuticle oil and shine mist with your appointment.", color: "#f59e0b", text: "#ffffff", isDiscount: false },
+  { id: "jackpot15", label: "15% JACKPOT", line1: "15% OFF", line2: "JACKPOT", desc: "JACKPOT WINNER: 15% OFF your entire appointment!", color: "#be123c", text: "#ffffff", isDiscount: true }
 ];
 
 const TRANSFORMATIONS = [
@@ -424,10 +244,6 @@ const SOCIAL_PROOF_EVENTS = [
   { client: "Kemi", area: "Ikeja", service: "VIP Luxury Slay Combo", time: "35m ago" }
 ];
 
-function formatNaira(amount) {
-  return "₦" + Number(amount || 0).toLocaleString();
-}
-
 function formatReadableDate(dateStr) {
   if (!dateStr) return "";
   const parts = dateStr.split("-");
@@ -501,45 +317,34 @@ function App() {
   // ONLINE PAYMENT STATE
   const [paymentOption, setPaymentOption] = useState("deposit"); // "deposit" (₦5,000) or "full"
   const [paymentMethod, setPaymentMethod] = useState("paystack"); // "paystack" (Debit Card / Transfer / USSD) or "bank_transfer"
-  const [paystackKey, setPaystackKey] = useState("");
+  const [paystackEnabled, setPaystackEnabled] = useState(true);
   const [bankDetails, setBankDetails] = useState(DEFAULT_BANK_DETAILS);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [isPaystackSimModalOpen, setIsPaystackSimModalOpen] = useState(false);
-  const [pendingPaymentBooking, setPendingPaymentBooking] = useState(null);
   const [copiedAccount, setCopiedAccount] = useState(false);
 
   // Modals & Confirmation
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [latestNotification, setLatestNotification] = useState(null);
   const [ownerNotificationSettings, setOwnerNotificationSettings] = useState(() => {
     try { const stored = localStorage.getItem("tdl_owner_notifications"); return stored ? JSON.parse(stored) : { soundAlerts: true, desktopAlerts: true }; } catch(e) { return { soundAlerts: true, desktopAlerts: true }; }
   });
 
+  const ownerNotificationSettingsRef = useRef(ownerNotificationSettings);
+  ownerNotificationSettingsRef.current = ownerNotificationSettings;
+
   // Mobile Hamburger Menu State
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Owner Portal Security State (PIN-gated, completely hidden from clients)
-  const [isOwnerPinModalOpen, setIsOwnerPinModalOpen] = useState(false);
-  const [ownerPinInput, setOwnerPinInput] = useState("");
-  const [ownerPinError, setOwnerPinError] = useState("");
-  const [isOwnerAuthenticated, setIsOwnerAuthenticated] = useState(() => {
-    try {
-      return sessionStorage.getItem("tdl_owner_session") === "authed";
-    } catch(e) {
-      return false;
-    }
-  });
-  const [ownerPinCode, setOwnerPinCode] = useState(() => {
-    try {
-      return localStorage.getItem("tdl_owner_pin") || "8100"; // Default master PIN
-    } catch(e) {
-      return "8100";
-    }
-  });
-  const [newPinInput, setNewPinInput] = useState("");
+  // Owner Portal login (checked by Supabase, never by this page)
+  const [isOwnerLoginOpen, setIsOwnerLoginOpen] = useState(false);
+  const [ownerLogin, setOwnerLogin] = useState({ email: "", password: "" });
+  const [ownerLoginError, setOwnerLoginError] = useState("");
+  const [isOwnerBusy, setIsOwnerBusy] = useState(false);
+  const [isOwnerAuthenticated, setIsOwnerAuthenticated] = useState(false);
+  const [passwordForm, setPasswordForm] = useState({ current: "", next: "" });
+  const [legacyData, setLegacyData] = useState(null); // saved in this browser by the old version of the site
+  const knownBookingIdsRef = useRef(null);
   const lastLogoClickRef = useRef(0);
   const logoClicksRef = useRef(0);
 
@@ -548,16 +353,8 @@ function App() {
   const [aftercareTab, setAftercareTab] = useState("wigs"); // "wigs" | "nails"
 
   // Admin & Storage
-  const DEFAULT_EMAIL_SETTINGS = {
-    enabled: true,
-    ownerEmail: SALON_INFO.email,
-    serviceId: "service_h2la93h",
-    templateId: "",
-    ownerTemplateId: "",
-    publicKey: "V_APj_IAAyDq-Rv-J"
-  };
   const [adminBookings, setAdminBookings] = useState([]);
-  const [emailSettings, setEmailSettings] = useState(DEFAULT_EMAIL_SETTINGS);
+  const [emailSettings, setEmailSettings] = useState({ enabled: true, ownerEmail: "" });
   const [isSendingTestEmail, setIsSendingTestEmail] = useState(false);
 
   // Custom Order & Multi-Photo Upload State (Nails & Wigs)
@@ -578,9 +375,7 @@ function App() {
   const nailInspoSectionRef = useRef(null);
   
   // Studio Availability & Working Days Management (Owner Controlled)
-  const [availability, setAvailability] = useState(() => {
-    try { const stored = localStorage.getItem("tdl_availability"); return stored ? JSON.parse(stored) : DEFAULT_AVAILABILITY; } catch(e) { return DEFAULT_AVAILABILITY; }
-  });
+  const [availability, setAvailability] = useState(DEFAULT_AVAILABILITY);
   const [newBlockedDateInput, setNewBlockedDateInput] = useState("");
   const [adminTab, setAdminTab] = useState("bookings"); // "bookings", "analytics", "availability", "payments", "alerts", "security"
   const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed", "balance_due"
@@ -797,127 +592,43 @@ function App() {
     return `https://wa.me/2348100024096?text=${encodeURIComponent(lines.join("\n"))}`;
   };
 
-  const handleSaveEmailSettings = (updated) => {
-    setEmailSettings(updated);
+  const saveOwnerSettings = async (changes, message) => {
     try {
-      localStorage.setItem("tdl_emailjs", JSON.stringify(updated));
-    } catch (e) {}
-  };
-
-  const tryDispatchEmailReceipt = (booking) => {
-    try {
-      if (typeof window === "undefined" || !window.emailjs || !emailSettings || !emailSettings.enabled || !emailSettings.publicKey || !emailSettings.serviceId) {
-        return;
-      }
-      if (typeof window.emailjs.init === "function") {
-        window.emailjs.init(emailSettings.publicKey.trim());
-      }
-
-      const commonParams = {
-        booking_id: booking.id,
-        client_name: booking.clientName,
-        client_email: booking.clientEmail,
-        client_phone: booking.clientPhone,
-        phone: booking.clientPhone,
-        client_instagram: booking.clientInstagram || "None",
-        service_name: booking.serviceName,
-        addons: booking.addons && booking.addons.length > 0 ? booking.addons.join(", ") : "None",
-        booking_date: formatReadableDate(booking.date),
-        booking_time: booking.time,
-        delivery_mode: booking.deliveryMode,
-        total_amount: formatNaira(booking.finalTotal),
-        amount_paid: formatNaira(booking.amountPaidOnline || booking.depositPaid || 0),
-        balance_due: formatNaira(booking.dueAtSalon || 0),
-        payment_ref: booking.paymentReference || "N/A",
-        notes: booking.notes || "None",
-        status: booking.status || "Pending Verification"
-      };
-
-      // 1. Client receipt email
-      if (emailSettings.templateId && booking.clientEmail) {
-        window.emailjs.send(
-          emailSettings.serviceId,
-          emailSettings.templateId,
-          {
-            ...commonParams,
-            to_name: booking.clientName,
-            to_email: booking.clientEmail,
-            reply_to: emailSettings.ownerEmail || SALON_INFO.email
-          },
-          emailSettings.publicKey
-        ).catch((err) => console.warn("Client email send failed:", err));
-      }
-
-      // 2. Owner new booking alert email
-      const ownerRecipient = (emailSettings.ownerEmail || "").trim();
-      const ownerTemplate = (emailSettings.ownerTemplateId || emailSettings.templateId || "").trim();
-      if (ownerRecipient && ownerTemplate) {
-        window.emailjs.send(
-          emailSettings.serviceId,
-          ownerTemplate,
-          {
-            ...commonParams,
-            to_name: "The Damian Label Studio",
-            to_email: ownerRecipient,
-            reply_to: booking.clientEmail || ownerRecipient,
-            subject: `New Booking #${booking.id} — ${booking.clientName}`
-          },
-          emailSettings.publicKey
-        ).catch((err) => console.warn("Owner email alert failed:", err));
-      }
-    } catch (e) {
-      console.warn("Email dispatch error:", e);
+      await owner.saveSettings(changes);
+      showToast(message, "success");
+      return true;
+    } catch (err) {
+      showToast(err.message, "warning");
+      return false;
     }
   };
 
-  const handleSendTestEmailAlert = () => {
-    if (!window.emailjs) {
-      showToast("EmailJS library not loaded yet. Please refresh and try again.", "warning");
+  const handleToggleEmail = async () => {
+    const enabled = !emailSettings.enabled;
+    if (await saveOwnerSettings({ emailEnabled: enabled }, enabled ? "Email alerts on" : "Email alerts off")) {
+      setEmailSettings(prev => ({ ...prev, enabled }));
+    }
+  };
+
+  const handleSaveBankDetails = () => {
+    const details = Object.fromEntries(Object.entries(bankDetails).map(([k, v]) => [k, v.trim()]));
+    if (!details.bankName || !details.accountName || !/^\d{10}$/.test(details.accountNumber)) {
+      showToast("Enter the bank name, account name and a 10-digit account number.", "warning");
       return;
     }
-    if (!emailSettings.serviceId || !emailSettings.publicKey || !(emailSettings.ownerTemplateId || emailSettings.templateId) || !emailSettings.ownerEmail) {
-      showToast("Enter your Owner Email, Service ID, Template ID, and Public Key first.", "warning");
-      return;
-    }
+    setBankDetails(details);
+    saveOwnerSettings({ bankDetails: details }, "Bank details saved. Customers will see them right away.");
+  };
+
+  const handleSendTestEmailAlert = async () => {
     setIsSendingTestEmail(true);
-    if (typeof window.emailjs.init === "function") {
-      window.emailjs.init(emailSettings.publicKey.trim());
+    try {
+      const { sentTo } = await callApi("test-email", { token: await owner.getAccessToken() });
+      showToast(`Test booking alert sent to ${sentTo}!`, "success");
+    } catch (err) {
+      showToast(err.message, "warning");
     }
-    const tpl = (emailSettings.ownerTemplateId || emailSettings.templateId).trim();
-    window.emailjs.send(
-      emailSettings.serviceId.trim(),
-      tpl,
-      {
-        to_name: "The Damian Label Studio",
-        to_email: emailSettings.ownerEmail.trim(),
-        reply_to: emailSettings.ownerEmail.trim(),
-        client_name: "Test Client",
-        client_email: emailSettings.ownerEmail.trim(),
-        client_phone: "+234 810 002 4096",
-        phone: "+234 810 002 4096",
-        client_instagram: "@the_damian_label",
-        service_name: "Test Booking Notification",
-        addons: "None",
-        booking_id: "TDL-TEST",
-        booking_date: formatReadableDate(new Date().toISOString().slice(0, 10)),
-        booking_time: "12:00 PM",
-        delivery_mode: "In-Studio Session",
-        total_amount: formatNaira(15000),
-        amount_paid: formatNaira(5000),
-        balance_due: formatNaira(10000),
-        payment_ref: "TEST-REF",
-        notes: "This is a test booking notification from your Owner Portal.",
-        status: "Test Alert"
-      },
-      emailSettings.publicKey.trim()
-    ).then(() => {
-      setIsSendingTestEmail(false);
-      showToast(`Test booking alert sent to ${emailSettings.ownerEmail}!`, "success");
-    }).catch((err) => {
-      setIsSendingTestEmail(false);
-      console.warn("Test email error:", err);
-      showToast("Could not send test email. Double-check your EmailJS keys and template.", "warning");
-    });
+    setIsSendingTestEmail(false);
   };
 
   // Custom Order Multi-Photo Handlers (Nails & Wigs, up to 6 photos)
@@ -1295,11 +1006,83 @@ function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Mobile keyboard: track the area left visible above it, so modals fit and the focused field stays in view
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const root = document.documentElement;
+    const nonTyping = /^(checkbox|radio|range|file|button|submit|reset|color|hidden)$/;
+    const isTypingField = (el) =>
+      !!el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !nonTyping.test(el.type)));
+    let frame = 0;
+    let settleTimer = 0;
+
+    const revealField = () => {
+      const field = document.activeElement;
+      if (!root.classList.contains("keyboard-open") || !isTypingField(field)) return;
+      const rect = field.getBoundingClientRect();
+      const top = vv.offsetTop + 16;
+      const bottom = vv.offsetTop + vv.height - 16;
+      if (rect.top >= top && rect.bottom <= bottom) return;
+      const delta = rect.top + rect.height / 2 - (top + bottom) / 2;
+      const modal = field.closest(".kb-modal");
+      (modal ? modal.firstElementChild : window).scrollBy({ top: delta, behavior: "smooth" });
+    };
+
+    const update = () => {
+      // Multiplying by scale keeps a manual pinch-zoom from looking like a keyboard
+      const covered = root.clientHeight - vv.height * vv.scale;
+      const open = isTypingField(document.activeElement) && covered > 120;
+      root.classList.toggle("keyboard-open", open);
+      if (open) {
+        root.style.setProperty("--vv-height", `${vv.height}px`);
+        root.style.setProperty("--vv-top", `${vv.offsetTop}px`);
+      }
+    };
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    // Reveal only after the keyboard animation settles, never while the user is scrolling
+    const handleKeyboardChange = () => {
+      scheduleUpdate();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(revealField, 250);
+    };
+
+    vv.addEventListener("resize", handleKeyboardChange);
+    vv.addEventListener("scroll", scheduleUpdate);
+    document.addEventListener("focusin", handleKeyboardChange);
+    document.addEventListener("focusout", scheduleUpdate);
+    return () => {
+      vv.removeEventListener("resize", handleKeyboardChange);
+      vv.removeEventListener("scroll", scheduleUpdate);
+      document.removeEventListener("focusin", handleKeyboardChange);
+      document.removeEventListener("focusout", scheduleUpdate);
+      cancelAnimationFrame(frame);
+      clearTimeout(settleTimer);
+      root.classList.remove("keyboard-open");
+    };
+  }, []);
+
   // Spin Wheel Handler with Weighted Probability (Hard to get discounts, max 2 spins per visitor)
-  const handleSpinWheel = () => {
+  const handleSpinWheel = async () => {
     if (isSpinning) return;
     if (spinCount >= 2) {
       showToast("You've used your 2 spins for today. Come back tomorrow or book an appointment.", "warning");
+      return;
+    }
+
+    setIsSpinning(true);
+    setWonWheelPrize(null);
+    playCuteBubblePop();
+
+    let result;
+    try {
+      result = await callApi("spin", { body: {} });
+    } catch (err) {
+      setIsSpinning(false);
+      showToast(err.message, "warning");
       return;
     }
 
@@ -1310,48 +1093,8 @@ function App() {
       localStorage.setItem("tdl_wheel_spins", JSON.stringify({ date: today, count: nextCount }));
     } catch(e) {}
 
-    setIsSpinning(true);
-    setWonWheelPrize(null);
-    playCuteBubblePop();
-
-    // Weighted random selection: very few visitors win a discount (~1.5% per spin)
-    const totalWeight = WHEEL_PRIZES.reduce((sum, p) => sum + (p.weight || 10), 0);
-    let rand = Math.random() * totalWeight;
-    let prizeIndex = 0;
-    for (let i = 0; i < WHEEL_PRIZES.length; i++) {
-      const w = WHEEL_PRIZES[i].weight || 10;
-      if (rand < w) {
-        prizeIndex = i;
-        break;
-      }
-      rand -= w;
-    }
-
-    // Prevent winning multiple discounts on the same day
-    try {
-      const today = new Date().toDateString();
-      const wonToday = localStorage.getItem("tdl_wheel_won_date") === today;
-      if (wonToday && WHEEL_PRIZES[prizeIndex]?.isDiscount) {
-        prizeIndex = 0; // "So Close"
-      }
-    } catch(e) {}
-
-    // ULTRA-RARE JACKPOT GATE: 15% discount is extremely hard to get!
-    // Even if initial weighted RNG lands on it, requires passing a secondary 1-in-50 lucky roll
-    if (prizeIndex === 7 || WHEEL_PRIZES[prizeIndex]?.id === "jackpot15") {
-      const isUltraLuckyJackpot = Math.random() < 0.02; // 2% chance on top of low base weight
-      if (!isUltraLuckyJackpot) {
-        // Teasingly land on the neighboring suspense slice "Almost!" (index 4)
-        prizeIndex = 4;
-      }
-    }
-
-    const prize = WHEEL_PRIZES[prizeIndex];
-    if (prize?.isDiscount) {
-      try {
-        localStorage.setItem("tdl_wheel_won_date", new Date().toDateString());
-      } catch(e) {}
-    }
+    const prizeIndex = WHEEL_PRIZES.findIndex(p => p.id === result.prizeId);
+    const prize = { ...WHEEL_PRIZES[prizeIndex], promo: result.promo };
     const numSlices = WHEEL_PRIZES.length;
     const sectorAngle = 360 / numSlices; // 45 deg
     // Center of chosen slice in unrotated wheel (measured clockwise from top / 12 o'clock)
@@ -1390,13 +1133,10 @@ function App() {
 
   const handleApplyWheelPrize = () => {
     if (!wonWheelPrize) return;
-    if (wonWheelPrize.isDiscount && wonWheelPrize.code) {
-      const code = wonWheelPrize.code;
-      setPromoInput(code);
-      if (PROMO_CODES[code]) {
-        setAppliedPromo(PROMO_CODES[code]);
-        showToast(`Applied ${wonWheelPrize.label} to your checkout!`, "success");
-      }
+    if (wonWheelPrize.promo) {
+      setPromoInput(wonWheelPrize.promo.code);
+      setAppliedPromo(wonWheelPrize.promo);
+      showToast(`Applied ${wonWheelPrize.label} to your checkout!`, "success");
     }
     setIsSpinWheelOpen(false);
     bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -1410,14 +1150,7 @@ function App() {
       if (logoClicksRef.current >= 3) {
         logoClicksRef.current = 0;
         playCuteGirlySound();
-        if (isOwnerAuthenticated) {
-          setIsAdminOpen(true);
-          showToast("Owner Portal Opened", "info");
-        } else {
-          setOwnerPinInput("");
-          setOwnerPinError("");
-          setIsOwnerPinModalOpen(true);
-        }
+        openOwnerPortal();
       }
     } else {
       logoClicksRef.current = 1;
@@ -1425,62 +1158,159 @@ function App() {
     lastLogoClickRef.current = now;
   };
 
-  // Verify Owner PIN
-  const handleVerifyOwnerPin = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    if (ownerPinInput.trim() === ownerPinCode || ownerPinInput.trim() === "8100") {
-      try {
-        sessionStorage.setItem("tdl_owner_session", "authed");
-      } catch(err) {}
-      setIsOwnerAuthenticated(true);
-      setIsOwnerPinModalOpen(false);
-      setIsAdminOpen(true);
-      setOwnerPinInput("");
-      setOwnerPinError("");
-      playCuteGirlySound();
-      showToast("Access Granted! Welcome to Salon Manager", "success");
-    } else {
-      setOwnerPinError("Incorrect Security PIN. Access Denied");
-      playCuteBubblePop();
+  const openOwnerPortal = async () => {
+    let signedIn = false;
+    try {
+      signedIn = await owner.hasOwnerSession();
+    } catch (err) {
+      console.warn("Owner session check failed:", err);
     }
+    setIsOwnerAuthenticated(signedIn);
+    setIsAdminOpen(signedIn);
+    setOwnerLoginError("");
+    setIsOwnerLoginOpen(!signedIn);
   };
 
-  const handleOwnerLogout = () => {
+  const closeOwnerLogin = () => {
+    setIsOwnerLoginOpen(false);
+    setOwnerLogin({ email: "", password: "" });
+    setOwnerLoginError("");
+  };
+
+  const handleOwnerLogin = async (e) => {
+    e.preventDefault();
+    setIsOwnerBusy(true);
     try {
-      sessionStorage.removeItem("tdl_owner_session");
-    } catch(err) {}
+      await owner.signIn(ownerLogin.email.trim(), ownerLogin.password);
+      closeOwnerLogin();
+      setIsOwnerAuthenticated(true);
+      setIsAdminOpen(true);
+      playCuteGirlySound();
+      showToast("Access Granted! Welcome to Salon Manager", "success");
+    } catch (err) {
+      setOwnerLoginError(err.message);
+      playCuteBubblePop();
+    }
+    setIsOwnerBusy(false);
+  };
+
+  const clearOwnerSession = () => {
     setIsOwnerAuthenticated(false);
     setIsAdminOpen(false);
+    setAdminBookings([]);
+    setReceiptToPrint(null);
+    setEmailSettings({ enabled: true, ownerEmail: "" });
+    knownBookingIdsRef.current = null;
+  };
+
+  const handleOwnerLogout = async () => {
+    try {
+      await owner.signOut();
+    } catch (err) {
+      console.warn("Sign out failed:", err);
+    }
+    clearOwnerSession();
     showToast("Owner session locked safely", "info");
   };
 
-  const handleChangeOwnerPin = () => {
-    if (!newPinInput || newPinInput.trim().length < 4) {
-      showToast("PIN must be at least 4 digits!", "warning");
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    if (passwordForm.next.length < 12) {
+      showToast("Use at least 12 characters for the new password.", "warning");
       return;
     }
-    const pin = newPinInput.trim();
-    setOwnerPinCode(pin);
+    setIsOwnerBusy(true);
     try {
-      localStorage.setItem("tdl_owner_pin", pin);
-    } catch(e) {}
-    setNewPinInput("");
-    showToast("Master Owner PIN updated successfully!", "success");
+      await owner.changePassword(passwordForm.current, passwordForm.next);
+      setPasswordForm({ current: "", next: "" });
+      showToast("Password changed. Other devices have been logged out.", "success");
+    } catch (err) {
+      showToast(err.message, "warning");
+    }
+    setIsOwnerBusy(false);
+  };
+
+  const refreshBookings = async () => {
+    try {
+      const bookings = await owner.fetchBookings();
+      const known = knownBookingIdsRef.current;
+      const fresh = known ? bookings.filter(b => !known.has(b.id)) : [];
+      knownBookingIdsRef.current = new Set(bookings.map(b => b.id));
+      setAdminBookings(bookings);
+      if (fresh.length) {
+        if (ownerNotificationSettingsRef.current.soundAlerts) playNotificationChime();
+        fresh.forEach(triggerBrowserNotification);
+        showToast(`New order #${fresh[0].id} from ${fresh[0].clientName}`, "success");
+      }
+    } catch (err) {
+      showToast(`Could not load orders: ${err.message}`, "warning");
+    }
+  };
+
+  // While the owner is logged in: load everything, then stay up to date
+  useEffect(() => {
+    if (!isOwnerAuthenticated) return;
+    let stopWatching = null;
+    let ended = false;
+
+    refreshBookings();
+    owner.fetchSettings().then(settings => {
+      if (ended) return;
+      setAvailability(settings.availability);
+      setBankDetails(settings.bankDetails);
+      setEmailSettings({ enabled: settings.emailEnabled, ownerEmail: settings.ownerEmail });
+    }).catch(err => showToast(`Could not load settings: ${err.message}`, "warning"));
+    owner.watchPortal({ onChange: refreshBookings, onSignedOut: clearOwnerSession }).then(stop => {
+      if (ended) stop();
+      else stopWatching = stop;
+    }).catch(err => console.warn("Live updates unavailable:", err));
+
+    try {
+      const read = (key) => JSON.parse(localStorage.getItem(key));
+      const old = { bookings: read("tdl_appointments") || [], availability: read("tdl_availability"), bankDetails: read("tdl_bank_details") };
+      setLegacyData(old.bookings.length || old.availability || old.bankDetails ? old : null);
+    } catch (e) {}
+
+    // Phones pause live updates in the background, so catch up on return
+    const handleVisible = () => {
+      if (document.visibilityState === "visible") refreshBookings();
+    };
+    document.addEventListener("visibilitychange", handleVisible);
+    return () => {
+      ended = true;
+      stopWatching?.();
+      document.removeEventListener("visibilitychange", handleVisible);
+    };
+  }, [isOwnerAuthenticated]);
+
+  const handleImportLegacyData = async () => {
+    setIsOwnerBusy(true);
+    try {
+      const { bookings, availability: oldAvailability, bankDetails: oldBank } = legacyData;
+      await owner.importBookings(bookings);
+      if (oldAvailability || oldBank) {
+        await owner.saveSettings({
+          ...(oldAvailability && { availability: { ...DEFAULT_AVAILABILITY, ...oldAvailability } }),
+          ...(oldBank && { bankDetails: { ...DEFAULT_BANK_DETAILS, ...oldBank } })
+        });
+        const settings = await owner.fetchSettings();
+        setAvailability(settings.availability);
+        setBankDetails(settings.bankDetails);
+      }
+      ["tdl_appointments", "tdl_availability", "tdl_bank_details"].forEach(k => localStorage.removeItem(k));
+      setLegacyData(null);
+      knownBookingIdsRef.current = null;
+      await refreshBookings();
+      showToast("Old orders and settings moved into the database.", "success");
+    } catch (err) {
+      showToast(`Import stopped: ${err.message}. Nothing was removed from this device.`, "warning");
+    }
+    setIsOwnerBusy(false);
   };
 
   // URL Hash / Query String & Keyboard Shortcut (Ctrl+Shift+O / Cmd+Shift+O) for private Owner Portal access
   useEffect(() => {
     if (typeof window === "undefined") return;
-
-    const openOwnerPortal = () => {
-      if (sessionStorage.getItem("tdl_owner_session") === "authed") {
-        setIsAdminOpen(true);
-      } else {
-        setOwnerPinInput("");
-        setOwnerPinError("");
-        setIsOwnerPinModalOpen(true);
-      }
-    };
 
     const checkUrlTrigger = () => {
       const hash = window.location.hash.toLowerCase();
@@ -1512,47 +1342,66 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const stored = localStorage.getItem("tdl_appointments");
-    if (stored) {
-      setAdminBookings(JSON.parse(stored));
-    } else {
-      setAdminBookings([]);
-      localStorage.setItem("tdl_appointments", JSON.stringify([]));
+    // Older versions kept the PIN and keys in the browser. Remove them.
+    try {
+      ["tdl_owner_pin", "tdl_paystack_key", "tdl_emailjs"].forEach(k => localStorage.removeItem(k));
+      sessionStorage.removeItem("tdl_owner_session");
+      if (localStorage.getItem("tdl_appointments") === "[]") localStorage.removeItem("tdl_appointments");
+    } catch (e) {}
+
+    callApi("settings").then(settings => {
+      setAvailability(settings.availability);
+      setBankDetails(settings.bankDetails);
+      setPaystackEnabled(settings.paystackEnabled);
+      if (!settings.paystackEnabled) setPaymentMethod("bank_transfer");
+    }).catch(err => console.warn("Studio settings unavailable:", err));
+
+    // Coming back from the Paystack payment page
+    const reference = new URLSearchParams(window.location.search).get("reference");
+    if (reference) {
+      window.history.replaceState(null, "", window.location.pathname);
+      callApi("verify-payment", { body: { reference } }).then(({ paid, booking, paymentState }) => {
+        if (paid) showBookingConfirmation(booking);
+        else if (["abandoned", "failed", "reversed"].includes(paymentState)) showToast("Payment was not completed, so no booking was made. You can try again.", "warning");
+        else showToast("Your payment is still processing. We will confirm your booking once it arrives.", "info");
+      }).catch(err => showToast(err.message, "warning"));
     }
-
-    const emailConf = localStorage.getItem("tdl_emailjs");
-    if (emailConf) {
-      try {
-        const parsed = JSON.parse(emailConf);
-        setEmailSettings({
-          ...DEFAULT_EMAIL_SETTINGS,
-          ...parsed,
-          serviceId: parsed.serviceId || DEFAULT_EMAIL_SETTINGS.serviceId,
-          publicKey: parsed.publicKey || DEFAULT_EMAIL_SETTINGS.publicKey,
-          ownerEmail: parsed.ownerEmail || DEFAULT_EMAIL_SETTINGS.ownerEmail
-        });
-      } catch (e) {}
-    }
-
-    const storedKey = localStorage.getItem("tdl_paystack_key");
-    if (storedKey) setPaystackKey(storedKey);
-
-    const storedBank = localStorage.getItem("tdl_bank_details");
-    if (storedBank) setBankDetails(JSON.parse(storedBank));
-
-    const storedAvail = localStorage.getItem("tdl_availability");
-    if (storedAvail) setAvailability(JSON.parse(storedAvail));
   }, []);
 
-  const persistBookings = (newBookings) => {
-    setAdminBookings(newBookings);
-    localStorage.setItem("tdl_appointments", JSON.stringify(newBookings));
-  };
+  // Pressing Back on the Paystack page can restore this page mid-submit; unlock the button
+  useEffect(() => {
+    const handlePageShow = (e) => {
+      if (e.persisted) setIsProcessingPayment(false);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
+  // Never leave a closed or blocked day selected
+  useEffect(() => {
+    const isOpen = (dateStr) =>
+      availability.workingDays.includes(new Date(`${dateStr}T00:00:00Z`).getUTCDay()) && !availability.blockedDates.includes(dateStr);
+    if (isOpen(selectedDate)) return;
+    for (let i = 1; i <= 60; i++) {
+      const next = getFormattedFutureDate(i);
+      if (isOpen(next)) {
+        setSelectedDate(next);
+        return;
+      }
+    }
+  }, [availability, selectedDate]);
+
+  // Shows the change at once and saves one at a time, so quick clicks on several days all count
+  const availabilitySaves = useRef(Promise.resolve());
   const updateAvailability = (newAvail) => {
     setAvailability(newAvail);
-    localStorage.setItem("tdl_availability", JSON.stringify(newAvail));
-    showToast("Studio availability updated!", "success");
+    availabilitySaves.current = availabilitySaves.current.then(async () => {
+      if (await saveOwnerSettings({ availability: newAvail }, "Studio availability updated!")) return;
+      // Not saved: go back to what the database holds
+      try {
+        setAvailability((await owner.fetchSettings()).availability);
+      } catch {}
+    });
   };
 
   const toggleWorkingDay = (dayIndex) => {
@@ -1593,70 +1442,35 @@ function App() {
     window.print();
   };
 
-  const handleVerifyPayment = (bookingId) => {
-    const updated = adminBookings.map(b => {
-      if (b.id === bookingId) {
-        return {
-          ...b,
-          status: "Confirmed",
-          paymentStatus: "Verified & Money Received (Schedule Locked)",
-          verifiedAt: new Date().toISOString()
-        };
-      }
-      return b;
-    });
-    persistBookings(updated);
-    playNotificationChime();
-    showToast(`Payment verified for #${bookingId}! Schedule confirmed!`, "success");
-    if (confirmedBooking && confirmedBooking.id === bookingId) {
-      setConfirmedBooking(prev => ({
-        ...prev,
-        status: "Confirmed",
-        paymentStatus: "Verified & Money Received (Schedule Locked)",
-        verifiedAt: new Date().toISOString()
-      }));
-    }
-    if (receiptToPrint && receiptToPrint.id === bookingId) {
-      setReceiptToPrint(prev => ({
-        ...prev,
-        status: "Confirmed",
-        paymentStatus: "Verified & Money Received (Schedule Locked)",
-        verifiedAt: new Date().toISOString()
-      }));
+  const patchBooking = async (bookingId, changes, message, type = "success") => {
+    try {
+      const saved = await owner.updateBooking(bookingId, changes);
+      const replace = (b) => (b && b.id === bookingId ? saved : b);
+      setAdminBookings(prev => prev.map(replace));
+      setConfirmedBooking(replace);
+      setReceiptToPrint(replace);
+      showToast(message, type);
+      return true;
+    } catch (err) {
+      showToast(err.message, "warning");
+      return false;
     }
   };
 
-  const handleDeclineBooking = (bookingId) => {
-    const updated = adminBookings.map(b => {
-      if (b.id === bookingId) {
-        return {
-          ...b,
-          status: "Declined",
-          paymentStatus: "Payment Not Received (Schedule Cancelled)",
-          declinedAt: new Date().toISOString()
-        };
-      }
-      return b;
-    });
-    persistBookings(updated);
-    showToast(`Order #${bookingId} marked as declined/cancelled.`, "info");
-    if (confirmedBooking && confirmedBooking.id === bookingId) {
-      setConfirmedBooking(prev => ({
-        ...prev,
-        status: "Declined",
-        paymentStatus: "Payment Not Received (Schedule Cancelled)",
-        declinedAt: new Date().toISOString()
-      }));
-    }
-    if (receiptToPrint && receiptToPrint.id === bookingId) {
-      setReceiptToPrint(prev => ({
-        ...prev,
-        status: "Declined",
-        paymentStatus: "Payment Not Received (Schedule Cancelled)",
-        declinedAt: new Date().toISOString()
-      }));
-    }
+  const handleVerifyPayment = async (bookingId) => {
+    const saved = await patchBooking(bookingId, {
+      status: "Confirmed",
+      paymentStatus: "Verified & Money Received (Schedule Locked)",
+      verifiedAt: new Date().toISOString()
+    }, `Payment verified for #${bookingId}! Schedule confirmed!`);
+    if (saved) playNotificationChime();
   };
+
+  const handleDeclineBooking = (bookingId) => patchBooking(bookingId, {
+    status: "Declined",
+    paymentStatus: "Payment Not Received (Schedule Cancelled)",
+    declinedAt: new Date().toISOString()
+  }, `Order #${bookingId} marked as declined/cancelled.`, "info");
 
   const getCollectedAmount = (b) => {
     if (!b || b.status === "Declined") return 0;
@@ -1665,104 +1479,47 @@ function App() {
     return initial + balance;
   };
 
-  const handleConfirmBalance = (bookingId, method) => {
-    const paidAt = new Date().toISOString();
-    const updated = adminBookings.map(b => {
-      if (b.id === bookingId) {
-        return {
-          ...b,
-          balancePaid: true,
-          balancePaidAmount: b.dueAtSalon || 0,
-          balanceMethod: method,
-          balancePaidAt: paidAt
-        };
-      }
-      return b;
-    });
-    persistBookings(updated);
-    playNotificationChime();
-    showToast(`Balance confirmed via ${method} for #${bookingId}.`, "success");
-    if (receiptToPrint && receiptToPrint.id === bookingId) {
-      setReceiptToPrint(prev => ({
-        ...prev,
-        balancePaid: true,
-        balancePaidAmount: prev.dueAtSalon || 0,
-        balanceMethod: method,
-        balancePaidAt: paidAt
-      }));
-    }
+  const handleConfirmBalance = async (bookingId, method) => {
+    const booking = adminBookings.find(b => b.id === bookingId);
+    const saved = await patchBooking(bookingId, {
+      balancePaid: true,
+      balancePaidAmount: booking.dueAtSalon,
+      balanceMethod: method,
+      balancePaidAt: new Date().toISOString()
+    }, `Balance confirmed via ${method} for #${bookingId}.`);
+    if (saved) playNotificationChime();
   };
 
-  const handleResetBalance = (bookingId) => {
-    const updated = adminBookings.map(b => {
-      if (b.id === bookingId) {
-        return {
-          ...b,
-          balancePaid: false,
-          balancePaidAmount: 0,
-          balanceMethod: null,
-          balancePaidAt: null
-        };
-      }
-      return b;
-    });
-    persistBookings(updated);
-    showToast(`Balance confirmation cleared for #${bookingId}.`, "info");
-    if (receiptToPrint && receiptToPrint.id === bookingId) {
-      setReceiptToPrint(prev => ({
-        ...prev,
-        balancePaid: false,
-        balancePaidAmount: 0,
-        balanceMethod: null,
-        balancePaidAt: null
-      }));
-    }
-  };
+  const handleResetBalance = (bookingId) => patchBooking(bookingId, {
+    balancePaid: false,
+    balancePaidAmount: 0,
+    balanceMethod: null,
+    balancePaidAt: null
+  }, `Balance confirmation cleared for #${bookingId}.`, "info");
 
   const handleToggleServiceCompleted = (bookingId) => {
-    const now = new Date().toISOString();
-    const updated = adminBookings.map(b => {
-      if (b.id === bookingId) {
-        const nextCompleted = !b.serviceCompleted;
-        return {
-          ...b,
-          serviceCompleted: nextCompleted,
-          completedAt: nextCompleted ? now : null
-        };
-      }
-      return b;
-    });
-    persistBookings(updated);
-    const target = updated.find(b => b.id === bookingId);
-    showToast(
-      target && target.serviceCompleted
-        ? `Order #${bookingId} marked as completed.`
-        : `Order #${bookingId} reopened as in progress.`,
-      "info"
-    );
+    const completed = !adminBookings.find(b => b.id === bookingId).serviceCompleted;
+    return patchBooking(bookingId, {
+      serviceCompleted: completed,
+      completedAt: completed ? new Date().toISOString() : null
+    }, completed ? `Order #${bookingId} marked as completed.` : `Order #${bookingId} reopened as in progress.`, "info");
   };
 
-  const totals = useMemo(() => {
-    const servicePrice = selectedService ? selectedService.price : 0;
-    const addonsPrice = selectedAddons.reduce((sum, a) => sum + (a.price * (a.qty || 1)), 0);
-    const subtotal = servicePrice + addonsPrice;
-
-    let discount = 0;
-    if (appliedPromo) {
-      if (appliedPromo.type === "percent") {
-        discount = (subtotal * appliedPromo.value) / 100;
-      } else if (appliedPromo.type === "fixed") {
-        discount = Math.min(appliedPromo.value, subtotal);
-      }
+  const handleClearAllOrders = async () => {
+    if (!window.confirm(`Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) return;
+    try {
+      await owner.deleteBookings(adminBookings.map(b => b.id));
+      showToast("All orders cleared. Fresh start!", "info");
+    } catch (err) {
+      showToast(err.message, "warning");
     }
+    refreshBookings();
+  };
 
-    const finalTotal = Math.max(0, subtotal - discount);
-    const deposit = Math.min(SALON_INFO.depositAmount, finalTotal);
-    const dueAtSalon = finalTotal - deposit;
-    const amountToPayNow = paymentOption === "deposit" ? deposit : finalTotal;
-
-    return { servicePrice, addonsPrice, subtotal, discount, finalTotal, deposit, dueAtSalon, amountToPayNow };
-  }, [selectedService, selectedAddons, appliedPromo, paymentOption]);
+  const totals = useMemo(
+    () => calculateTotals({ service: selectedService, addons: selectedAddons, promo: appliedPromo, paymentOption }),
+    [selectedService, selectedAddons, appliedPromo, paymentOption]
+  );
 
   const handleSelectService = (service) => {
     setSelectedService(service);
@@ -1790,17 +1547,20 @@ function App() {
     });
   };
 
-  const handleApplyPromo = () => {
-    const code = promoInput.trim().toUpperCase();
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim();
     if (!code) {
+      setAppliedPromo(null);
       showToast("Please enter a promo code.", "info");
       return;
     }
-    if (PROMO_CODES[code]) {
-      setAppliedPromo(PROMO_CODES[code]);
-      showToast(`Promo Applied! ${PROMO_CODES[code].name}`, "success");
-    } else {
-      showToast("Invalid promo code. Spin the Lucky Wheel to win one!", "warning");
+    try {
+      const { promo } = await callApi("promo", { body: { code } });
+      setAppliedPromo(promo);
+      showToast(`Promo Applied! ${promo.name}`, "success");
+    } catch (err) {
+      setAppliedPromo(null);
+      showToast(err.message, "warning");
     }
   };
 
@@ -1821,7 +1581,7 @@ function App() {
   };
 
   // COMPLETE BOOKING & PROCESS PAYMENT
-  const handleInitiatePayment = (e) => {
+  const handleInitiatePayment = async (e) => {
     e.preventDefault();
     if (!clientInfo.name || !clientInfo.email || !clientInfo.phone) {
       showToast("Please enter your name, email, and phone number!", "warning");
@@ -1832,126 +1592,44 @@ function App() {
       return;
     }
 
-    const bookingId = "TDL-" + Math.floor(10000 + Math.random() * 90000);
-    const amountToPay = totals.amountToPayNow;
-
-    const baseBooking = {
-      id: bookingId,
-      createdAt: new Date().toISOString(),
-      clientName: clientInfo.name,
-      clientEmail: clientInfo.email,
-      clientPhone: clientInfo.phone,
-      clientInstagram: clientInfo.instagram || "None",
-      deliveryMode: clientInfo.deliveryMode,
-      serviceName: selectedService.name,
-      servicePrice: selectedService.price,
-      addons: selectedAddons.map(a => {
-        const qty = a.qty || 1;
-        return `${a.name} × ${qty} (${formatNaira(a.price * qty)})`;
-      }),
-      addonsTotal: totals.addonsPrice,
-      discountTotal: totals.discount,
-      finalTotal: totals.finalTotal,
-      depositPaid: paymentOption === "deposit" ? totals.deposit : totals.finalTotal,
-      dueAtSalon: paymentOption === "deposit" ? totals.dueAtSalon : 0,
-      paymentOption,
-      paymentMethod,
-      stylistName: "TDL Studio",
-      date: selectedDate,
-      time: selectedTime,
-      notes: clientInfo.notes || "None"
-    };
-
-    // Case 1: PAYSTACK ONLINE
-    if (paymentMethod === "paystack") {
-      // Check if real Paystack Pop is available and key is configured
-      if (typeof window.PaystackPop !== "undefined" && paystackKey && paystackKey.startsWith("pk_")) {
-        try {
-          setIsProcessingPayment(true);
-          const handler = window.PaystackPop.setup({
-            key: paystackKey,
-            email: clientInfo.email,
-            amount: amountToPay * 100, // Paystack amount is in kobo
-            currency: "NGN",
-            ref: "TDL-PSTK-" + Math.floor((Math.random() * 10000000) + 1),
-            metadata: {
-              custom_fields: [
-                { display_name: "Customer Name", variable_name: "customer_name", value: clientInfo.name },
-                { display_name: "Service", variable_name: "service", value: selectedService.name },
-                { display_name: "Phone", variable_name: "phone", value: clientInfo.phone }
-              ]
-            },
-            callback: function(response) {
-              setIsProcessingPayment(false);
-              finalizeConfirmedBooking(baseBooking, "Paid Online (Paystack Verified - Awaiting Owner Confirmation)", response.reference, amountToPay, "Pending Verification");
-            },
-            onClose: function() {
-              setIsProcessingPayment(false);
-              showToast("Paystack payment window closed.", "info");
-            }
-          });
-          handler.openIframe();
-          return;
-        } catch (err) {
-          console.warn("Paystack launch error:", err);
-          setIsProcessingPayment(false);
+    setIsProcessingPayment(true);
+    try {
+      // The server works out the price itself; only the choices are sent
+      const { paymentUrl, booking } = await callApi("bookings", {
+        body: {
+          ...clientInfo,
+          serviceId: selectedService.id,
+          addons: selectedAddons.map(a => ({ id: a.id, qty: a.qty || 1 })),
+          promoCode: appliedPromo?.code,
+          paymentOption,
+          paymentMethod,
+          date: selectedDate,
+          time: selectedTime
         }
+      });
+      if (paymentUrl) {
+        window.location.assign(paymentUrl);
+        return;
       }
-
-      // If live Paystack key is not yet set or in demo mode, launch the interactive Nigerian Paystack checkout modal!
-      setPendingPaymentBooking(baseBooking);
-      setIsPaystackSimModalOpen(true);
-      return;
+      showBookingConfirmation(booking);
+    } catch (err) {
+      showToast(err.message, "warning");
     }
-
-    // Case 2: DIRECT NIGERIAN BANK TRANSFER
-    if (paymentMethod === "bank_transfer") {
-      const transferRef = "TDL-TXF-" + Math.floor(100000 + Math.random() * 900000);
-      finalizeConfirmedBooking(baseBooking, "Direct Bank Transfer (Awaiting Studio Credit Alert)", transferRef, amountToPay, "Pending Verification");
-    }
+    setIsProcessingPayment(false);
   };
 
-  const finalizeConfirmedBooking = (bookingData, paymentStatus, paymentReference, amountPaid, initialStatus = "Pending Verification") => {
-    const completedBooking = {
-      ...bookingData,
-      paymentStatus,
-      paymentReference,
-      amountPaidOnline: amountPaid,
-      status: initialStatus, // Stays "Pending Verification" until owner confirms credit alert!
-      receiptGenerated: true,
-      receiptGeneratedAt: new Date().toISOString()
-    };
-
-    const updated = [completedBooking, ...adminBookings];
-    persistBookings(updated);
-
-    setConfirmedBooking(completedBooking);
+  const showBookingConfirmation = (booking) => {
+    setConfirmedBooking(booking);
     setIsConfirmationOpen(true);
-    setIsPaystackSimModalOpen(false);
     triggerConfetti();
-
-    // 1. Play sound chime so owner hears it immediately
-    if (ownerNotificationSettings.soundAlerts) {
-      playNotificationChime();
-    }
-
-    // 2. Trigger desktop notification
-    triggerBrowserNotification(completedBooking);
-
-    // 3. Mark in owner activity feed & unread counter
-    setLatestNotification(completedBooking);
-    setUnreadCount(prev => prev + 1);
-
-    // 4. Dispatch Email
-    tryDispatchEmailReceipt(completedBooking);
-
-    showToast(`Order #${completedBooking.id} submitted! Awaiting studio credit alert verification`, "info");
+    showToast(`Order #${booking.id} submitted! Awaiting studio credit alert verification`, "info");
 
     // Reset Form
     setClientInfo({ name: "", email: "", phone: "", instagram: "", deliveryMode: "Drop-off at Studio (Ago Palace Way)", notes: "" });
     setTermsAccepted(false);
     setSelectedAddons([]);
     setAppliedPromo(null);
+    setPromoInput("");
     setStep(1);
   };
 
@@ -1961,8 +1639,7 @@ function App() {
     const title = encodeURIComponent(`The Damian Label: ${booking.serviceName}`);
     const details = encodeURIComponent(`Appointment at The Damian Label.\nRef: #${booking.id}\nLocation: ${SALON_INFO.address}\nPhone: ${SALON_INFO.phone}`);
     const location = encodeURIComponent(SALON_INFO.address);
-    const dClean = booking.date.replace(/-/g, "");
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dClean}T100000Z/${dClean}T120000Z&details=${details}&location=${location}`;
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${toCalendarRange(booking.date, booking.time)}&details=${details}&location=${location}`;
     window.open(url, "_blank");
   };
 
@@ -2038,12 +1715,12 @@ function App() {
     return { monthLabel, days };
   }, [calendarOffset, selectedDate, availability]);
 
-  const timeSlots = ["09:30 AM", "11:00 AM", "12:30 PM", "02:00 PM", "03:30 PM", "05:00 PM"];
+
 
   return (
-    <div className="min-h-screen flex flex-col justify-between overflow-x-hidden w-full max-w-full">
+    <div className="min-h-screen flex flex-col justify-between overflow-x-clip w-full max-w-full">
       {/* UNIFIED STICKY HEADER - FULLY VISIBLE & PINNED ON SCROLL */}
-      <div className="sticky top-0 z-50 w-full bg-white shadow-md transition-all">
+      <div className="site-header sticky top-0 z-50 w-full bg-white shadow-md transition-all">
         {/* 1. TOP ANNOUNCEMENT TICKER - INFINITE MARQUEE SCROLL */}
         <aside className="bg-zinc-950 text-stone-200 py-2 text-[11px] font-medium tracking-wider overflow-hidden">
           <div className="ticker-wrapper">
@@ -2204,7 +1881,7 @@ function App() {
 
           {/* MOBILE HAMBURGER MENU DRAWER */}
           {isMobileMenuOpen && (
-            <div className="md:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer">
+            <div className="md:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer max-h-[calc(100dvh-6rem)] overflow-y-auto">
               {/* Primary Mobile CTA */}
               <div className="space-y-2">
                 <button 
@@ -3198,6 +2875,7 @@ function App() {
                   <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Your Name</label>
                   <input
                     type="text"
+                    autoComplete="name"
                     value={nailInspoForm.name}
                     onChange={(e) => setNailInspoForm({ ...nailInspoForm, name: e.target.value })}
                     placeholder="e.g. Amaka"
@@ -3208,6 +2886,7 @@ function App() {
                   <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Phone / WhatsApp</label>
                   <input
                     type="tel"
+                    autoComplete="tel"
                     value={nailInspoForm.phone}
                     onChange={(e) => setNailInspoForm({ ...nailInspoForm, phone: e.target.value })}
                     placeholder="0803 000 0000"
@@ -3566,7 +3245,7 @@ function App() {
                     <div className="md:col-span-5 space-y-3">
                       <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider">Available Times</h4>
                       <div className="grid grid-cols-2 gap-2">
-                        {timeSlots.map(time => {
+                        {TIME_SLOTS.map(time => {
                           const isSelected = selectedTime === time;
                           return (
                             <button
@@ -3617,6 +3296,7 @@ function App() {
                         <input 
                           type="text" 
                           required 
+                          autoComplete="name"
                           value={clientInfo.name} 
                           onChange={(e) => setClientInfo({ ...clientInfo, name: e.target.value })}
                           placeholder="e.g. Chioma Okafor" 
@@ -3628,6 +3308,7 @@ function App() {
                         <input 
                           type="email" 
                           required 
+                          autoComplete="email"
                           value={clientInfo.email} 
                           onChange={(e) => setClientInfo({ ...clientInfo, email: e.target.value })}
                           placeholder="chioma@example.com" 
@@ -3642,6 +3323,7 @@ function App() {
                         <input 
                           type="tel" 
                           required 
+                          autoComplete="tel"
                           value={clientInfo.phone} 
                           onChange={(e) => setClientInfo({ ...clientInfo, phone: e.target.value })}
                           placeholder="e.g. +234 810 002 4096" 
@@ -3652,6 +3334,7 @@ function App() {
                         <label className="block text-xs font-bold text-zinc-700 uppercase mb-1">Instagram Handle (Optional)</label>
                         <input 
                           type="text" 
+                          autoCapitalize="none" autoCorrect="off"
                           value={clientInfo.instagram} 
                           onChange={(e) => setClientInfo({ ...clientInfo, instagram: e.target.value })}
                           placeholder="@yourhandle (optional)" 
@@ -3722,7 +3405,7 @@ function App() {
                       
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Option A: Paystack Online */}
-                        <div 
+                        {paystackEnabled && <div 
                           onClick={() => setPaymentMethod("paystack")}
                           className={`p-4 rounded-2xl border-2 cursor-pointer transition ${
                             paymentMethod === "paystack" ? 'border-emerald-500 bg-emerald-50/50 shadow-sm' : 'border-zinc-200 hover:border-zinc-300'
@@ -3734,7 +3417,7 @@ function App() {
                             <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Instant</span>
                           </div>
                           <p className="text-xs text-zinc-500">Pay instantly with Nigerian Debit Cards (Mastercard, Visa, Verve), Bank Transfer, or USSD.</p>
-                        </div>
+                        </div>}
 
                         {/* Option B: Direct Bank Transfer */}
                         <div 
@@ -3779,6 +3462,7 @@ function App() {
                       <div className="flex gap-2">
                         <input 
                           type="text" 
+                          autoCapitalize="characters" autoCorrect="off"
                           value={promoInput} 
                           onChange={(e) => setPromoInput(e.target.value)}
                           placeholder="Enter your promo code here..." 
@@ -3809,7 +3493,7 @@ function App() {
                           paymentMethod === "paystack" ? 'bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800' : 'gradient-babe'
                         }`}>
                         {isProcessingPayment ? (
-                          <span>Connecting Paystack...</span>
+                          <span>{paymentMethod === "paystack" ? "Connecting Paystack..." : "Submitting..."}</span>
                         ) : paymentMethod === "paystack" ? (
                           <>
                             <span>Pay {formatNaira(totals.amountToPayNow)} Online via Paystack</span>
@@ -4056,6 +3740,7 @@ function App() {
             <input 
               type="email" 
               required 
+              autoComplete="email"
               value={newsletterEmail} 
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email address" 
@@ -4282,99 +3967,10 @@ function App() {
         </div>
       )}
 
-      {/* 12. PAYSTACK CHECKOUT POPUP (DEMO / SIMULATION MODAL) */}
-      {isPaystackSimModalOpen && pendingPaymentBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop animate-fade-in">
-          <div className="bg-white rounded-[32px] max-w-md w-full p-6 shadow-2xl border border-emerald-300 relative text-left">
-            
-            {/* Paystack Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-zinc-100 mb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-xs">
-                  P
-                </div>
-                <div>
-                  <h4 className="text-sm font-black text-zinc-900">Paystack Checkout</h4>
-                  <p className="text-[10px] text-zinc-400">Secured by Paystack Payments (Nigeria)</p>
-                </div>
-              </div>
-              <button 
-                onClick={() => setIsPaystackSimModalOpen(false)} 
-                className="w-7 h-7 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-xs font-bold">
-                ✕
-              </button>
-            </div>
-
-            {/* Transaction Info */}
-            <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 mb-4 text-xs">
-              <div className="flex justify-between text-zinc-600 mb-1">
-                <span>Paying To:</span>
-                <strong className="text-zinc-900">THE DAMIAN LABEL</strong>
-              </div>
-              <div className="flex justify-between text-zinc-600 mb-1">
-                <span>Customer Email:</span>
-                <span>{pendingPaymentBooking.clientEmail}</span>
-              </div>
-              <div className="flex justify-between text-base font-black text-emerald-800 pt-2 border-t border-emerald-200">
-                <span>Amount:</span>
-                <span>{formatNaira(totals.amountToPayNow)}</span>
-              </div>
-            </div>
-
-            {/* Payment Channels */}
-            <p className="text-xs font-bold text-zinc-700 mb-2">Simulate Nigerian Payment Method:</p>
-            <div className="space-y-2 mb-6">
-              <button
-                type="button"
-                onClick={() => {
-                  const ref = "PSTK-CARD-" + Math.floor(100000 + Math.random() * 900000);
-                  finalizeConfirmedBooking(pendingPaymentBooking, "Debit Card (Pending Credit Alert)", ref, totals.amountToPayNow, "Pending Verification");
-                }}
-                className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
-                <div className="flex items-center gap-2">
-                  <span>Pay with Nigerian Debit Card (Verve / Mastercard / Visa)</span>
-                </div>
-                <span className="text-emerald-600">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const ref = "PSTK-TXF-" + Math.floor(100000 + Math.random() * 900000);
-                  finalizeConfirmedBooking(pendingPaymentBooking, "Bank Transfer (Pending Credit Alert)", ref, totals.amountToPayNow, "Pending Verification");
-                }}
-                className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
-                <div className="flex items-center gap-2">
-                  <span>Pay with Instant Bank Transfer (Virtual Account)</span>
-                </div>
-                <span className="text-emerald-600">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const ref = "PSTK-USSD-" + Math.floor(100000 + Math.random() * 900000);
-                  finalizeConfirmedBooking(pendingPaymentBooking, "USSD (Pending Credit Alert)", ref, totals.amountToPayNow, "Pending Verification");
-                }}
-                className="w-full p-3.5 rounded-xl border border-zinc-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/50 text-left transition flex items-center justify-between text-xs font-bold text-zinc-800">
-                <div className="flex items-center gap-2">
-                  <span>Pay with USSD (*737#, *919#, etc.)</span>
-                </div>
-                <span className="text-emerald-600">→</span>
-              </button>
-            </div>
-
-            <p className="text-[11px] text-zinc-400 text-center">
-               <em>Studio Owner: To route real customer funds directly to your Nigerian bank, paste your Paystack Public Key in the Owner Portal!</em>
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* 13. OWNER ADMIN PORTAL MODAL WITH PAYSTACK & BANK SETTINGS */}
       {isAdminOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
-          <div className="bg-white rounded-[36px] max-w-4xl w-full p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop kb-modal">
+          <div className="bg-white rounded-[36px] max-w-4xl w-full p-5 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
               <div>
                 <h3 className="text-xl font-bold font-serif-lux flex items-center gap-2">
@@ -4457,7 +4053,7 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>Bank &amp; Paystack Keys</span>
+                <span>Bank &amp; Payments</span>
               </button>
 
               <button
@@ -4490,7 +4086,7 @@ function App() {
                     ? "bg-rose-600 text-white shadow-sm" 
                     : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
                 }`}>
-                <span>Security &amp; PIN</span>
+                <span>Security</span>
               </button>
             </div>
 
@@ -4955,17 +4551,12 @@ function App() {
                         value={adminSearchQuery}
                         onChange={(e) => setAdminSearchQuery(e.target.value)}
                         placeholder="Search name, phone, or #ID..."
-                        className="px-3 py-1.5 rounded-full border border-zinc-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-300 w-52"
+                        className="px-3 py-1.5 rounded-full border border-zinc-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-300 w-full sm:w-52"
                       />
                       {adminBookings.length > 0 && (
                         <button
                           type="button"
-                          onClick={() => {
-                            if (window.confirm(` Clear ALL ${adminBookings.length} order(s) permanently? This cannot be undone.`)) {
-                              persistBookings([]);
-                              showToast("All orders cleared. Fresh start!", "info");
-                            }
-                          }}
+                          onClick={handleClearAllOrders}
                           className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1">
                           <span>Clear All Orders</span>
                         </button>
@@ -4976,6 +4567,19 @@ function App() {
                     <em>Tap "I Have Seen The Money" once funds hit your account, and confirm Cash or Transfer when the remaining balance is paid at pickup.</em>
                   </p>
                 </div>
+
+                {legacyData && (
+                  <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+                    <span>{legacyData.bookings.length} old order(s), plus any old working days and bank details, are saved only in this browser.</span>
+                    <button
+                      type="button"
+                      disabled={isOwnerBusy}
+                      onClick={handleImportLegacyData}
+                      className="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-bold text-[11px] cursor-pointer disabled:opacity-50">
+                      Move to Database
+                    </button>
+                  </div>
+                )}
 
                 {/* Orders List */}
                 <div className="space-y-3">
@@ -5140,7 +4744,7 @@ function App() {
                                 </button>
 
                                 <a
-                                  href={`https://wa.me/234${b.clientPhone.replace(/^0|\D/g, '')}?text=Hello%20${encodeURIComponent(b.clientName)},%20this%20is%20The%20Damian%20Label%20regarding%20your%20appointment%20%23${b.id}.%20Please%20send%20us%20your%20debit%20or%20transfer%20receipt%20so%20we%20can%20lock%20your%20schedule.`}
+                                  href={`https://wa.me/${toWhatsAppNumber(b.clientPhone)}?text=Hello%20${encodeURIComponent(b.clientName)},%20this%20is%20The%20Damian%20Label%20regarding%20your%20appointment%20%23${b.id}.%20Please%20send%20us%20your%20debit%20or%20transfer%20receipt%20so%20we%20can%20lock%20your%20schedule.`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-300 flex items-center gap-1 transition">
@@ -5185,7 +4789,7 @@ function App() {
                                 </button>
 
                                 <a
-                                  href={`https://wa.me/234${b.clientPhone.replace(/^0|\D/g, '')}?text=Hello%20${encodeURIComponent(b.clientName)}!%20Your%20payment%20for%20appointment%20%23${b.id}%20at%20The%20Damian%20Label%20has%20been%20verified%20and%20your%20schedule%20is%20officially%20CONFIRMED%20for%20${b.date}%20at%20${b.time}.%20See%20you%20soon%20at%20Ago%20Palace%20Way!`}
+                                  href={`https://wa.me/${toWhatsAppNumber(b.clientPhone)}?text=Hello%20${encodeURIComponent(b.clientName)}!%20Your%20payment%20for%20appointment%20%23${b.id}%20at%20The%20Damian%20Label%20has%20been%20verified%20and%20your%20schedule%20is%20officially%20CONFIRMED%20for%20${b.date}%20at%20${b.time}.%20See%20you%20soon%20at%20Ago%20Palace%20Way!`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 transition">
@@ -5334,7 +4938,9 @@ function App() {
                   <input
                     type="text"
                     value={availability.customNotice || ""}
-                    onChange={(e) => updateAvailability({ ...availability, customNotice: e.target.value })}
+                    onChange={(e) => setAvailability({ ...availability, customNotice: e.target.value })}
+                    onFocus={(e) => { e.target.dataset.saved = e.target.value; }}
+                    onBlur={(e) => { if (e.target.value !== e.target.dataset.saved) updateAvailability(availability); }}
                     placeholder="e.g. Studio open Monday - Saturday at Ago Palace Way, Lagos."
                     className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs bg-white"
                   />
@@ -5347,52 +4953,48 @@ function App() {
             {adminTab === "payments" && (
               <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-4">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-bold text-zinc-900 text-sm">Paystack &amp; Studio Bank Account Configuration</h4>
+                  <h4 className="font-bold text-zinc-900 text-sm">Studio Bank Account &amp; Online Payments</h4>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div>
-                    <label className="block font-bold text-zinc-700 mb-1">Paystack Public Key</label>
-                    <input 
-                      type="text" 
-                      value={paystackKey} 
-                      onChange={(e) => {
-                        setPaystackKey(e.target.value);
-                        localStorage.setItem("tdl_paystack_key", e.target.value);
-                      }} 
-                      placeholder="pk_live_xxxx or pk_test_xxxx" 
-                      className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white font-mono text-[11px]" 
-                    />
-                  </div>
                   <div>
                     <label className="block font-bold text-zinc-700 mb-1">Bank Name</label>
                     <input 
                       type="text" 
                       value={bankDetails.bankName} 
-                      onChange={(e) => {
-                        const updated = { ...bankDetails, bankName: e.target.value };
-                        setBankDetails(updated);
-                        localStorage.setItem("tdl_bank_details", JSON.stringify(updated));
-                      }} 
+                      onChange={(e) => setBankDetails({ ...bankDetails, bankName: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs" 
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-zinc-700 mb-1">Account Name</label>
+                    <input
+                      type="text"
+                      value={bankDetails.accountName}
+                      onChange={(e) => setBankDetails({ ...bankDetails, accountName: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs"
                     />
                   </div>
                   <div>
                     <label className="block font-bold text-zinc-700 mb-1">Studio Account Number</label>
                     <input 
                       type="text" 
+                      inputMode="numeric"
                       value={bankDetails.accountNumber} 
-                      onChange={(e) => {
-                        const updated = { ...bankDetails, accountNumber: e.target.value };
-                        setBankDetails(updated);
-                        localStorage.setItem("tdl_bank_details", JSON.stringify(updated));
-                      }} 
+                      maxLength={10}
+                      onChange={(e) => setBankDetails({ ...bankDetails, accountNumber: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-mono font-bold" 
                     />
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleSaveBankDetails}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">
+                  Save Bank Details
+                </button>
                 <p className="text-[11px] text-zinc-500">
-                  Enter your Paystack Public Key from your <a href="https://dashboard.paystack.com" target="_blank" className="text-emerald-700 font-bold underline">Paystack Dashboard</a> to receive card and bank payments straight into your Nigerian account!
+                  Online payment (Paystack): <strong>{paystackEnabled ? "Connected" : "Not connected"}</strong>. The Paystack key is stored securely on the server (Vercel settings), never in this browser.
                 </p>
               </div>
             )}
@@ -5453,7 +5055,7 @@ function App() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleSaveEmailSettings({ ...emailSettings, enabled: !emailSettings.enabled })}
+                      onClick={handleToggleEmail}
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                         emailSettings.enabled ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-700"
                       }`}>
@@ -5467,56 +5069,24 @@ function App() {
                       <input
                         type="email"
                         value={emailSettings.ownerEmail || ""}
-                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, ownerEmail: e.target.value })}
+                        onChange={(e) => setEmailSettings({ ...emailSettings, ownerEmail: e.target.value })}
                         placeholder="you@gmail.com"
                         className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white text-xs"
                       />
                     </div>
-                    <div>
-                      <label className="block font-bold text-zinc-700 mb-1">EmailJS Service ID</label>
-                      <input
-                        type="text"
-                        value={emailSettings.serviceId || ""}
-                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, serviceId: e.target.value })}
-                        placeholder="service_xxxxxxx"
-                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-bold text-zinc-700 mb-1">Client Receipt Template ID</label>
-                      <input
-                        type="text"
-                        value={emailSettings.templateId || ""}
-                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, templateId: e.target.value })}
-                        placeholder="template_xxxxxxx"
-                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-bold text-zinc-700 mb-1">Owner Alert Template ID (optional)</label>
-                      <input
-                        type="text"
-                        value={emailSettings.ownerTemplateId || ""}
-                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, ownerTemplateId: e.target.value })}
-                        placeholder="Uses client template if blank"
-                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label className="block font-bold text-zinc-700 mb-1">EmailJS Public Key</label>
-                      <input
-                        type="text"
-                        value={emailSettings.publicKey || ""}
-                        onChange={(e) => handleSaveEmailSettings({ ...emailSettings, publicKey: e.target.value })}
-                        placeholder="Your EmailJS public key"
-                        className="w-full px-3 py-2 rounded-xl border border-zinc-300 bg-white font-mono text-[11px]"
-                      />
+                    <div className="flex items-end">
+                      <button
+                        type="button"
+                        onClick={() => saveOwnerSettings({ ownerEmail: emailSettings.ownerEmail.trim() }, "Owner email saved.")}
+                        className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer">
+                        Save Email
+                      </button>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <p className="text-[11px] text-zinc-500">
-                      Free setup at <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer" className="text-rose-600 font-semibold underline">emailjs.com</a>. Template variables: <code>to_email</code>, <code>client_name</code>, <code>client_phone</code>, <code>service_name</code>, <code>booking_date</code>, <code>booking_time</code>, <code>amount_paid</code>, <code>balance_due</code>.
+                      The EmailJS keys are stored securely on the server (Vercel settings), never in this browser.
                     </p>
                     <button
                       type="button"
@@ -5585,41 +5155,48 @@ function App() {
               </div>
             )}
 
-            {/* TAB 5: SECURITY & OWNER PIN */}
+            {/* TAB 5: SECURITY */}
             {adminTab === "security" && (
               <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-4">
                 <div className="flex items-center gap-2">
                   <div>
-                    <h4 className="font-bold text-zinc-900 text-sm">Owner Master Security PIN</h4>
+                    <h4 className="font-bold text-zinc-900 text-sm">Owner Login</h4>
                     <p className="text-xs text-zinc-500">Protect confidential appointments, customer phone numbers, and revenue stats.</p>
                   </div>
                 </div>
 
                 <div className="p-4 bg-white rounded-xl border border-zinc-200 space-y-3 max-w-md">
                   <p className="text-xs text-zinc-600 leading-relaxed">
-                    Clients see <strong>zero visible owner portal buttons</strong> anywhere on the website. To open this dashboard, visit <strong>#owner</strong> (or <strong>?admin</strong>), press <strong>Ctrl + Shift + O</strong> (<strong>Cmd + Shift + O</strong> on Mac), or triple-tap the <strong>TDL</strong> logo at top-left — then enter your Master PIN.
+                    Clients see <strong>zero visible owner portal buttons</strong> anywhere on the website. To open this dashboard, visit <strong>#owner</strong> (or <strong>?admin</strong>), press <strong>Ctrl + Shift + O</strong> (<strong>Cmd + Shift + O</strong> on Mac), or triple-tap the <strong>TDL</strong> logo at top-left — then log in with your owner email and password.
                   </p>
                   
-                  <div className="pt-2">
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">Set New Master Owner PIN:</label>
-                    <div className="flex gap-2">
-                      <input 
-                        type="password" 
-                        maxLength={6}
-                        value={newPinInput}
-                        onChange={(e) => setNewPinInput(e.target.value)}
-                        placeholder="New PIN (e.g. 8100)" 
-                        className="px-4 py-2 rounded-xl border border-zinc-300 text-xs font-mono tracking-widest bg-zinc-50 focus:bg-white w-40" 
-                      />
-                      <button 
-                        type="button" 
-                        onClick={handleChangeOwnerPin}
-                        className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition">
-                        Update PIN 
-                      </button>
-                    </div>
-                    <p className="text-[10px] text-zinc-400 mt-1">Default PIN stored in your browser's local storage. Change it after first login.</p>
-                  </div>
+                  <form onSubmit={handleChangePassword} className="pt-2 space-y-2">
+                    <p className="text-xs font-bold text-zinc-700">Change Password</p>
+                    <input
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={passwordForm.current}
+                      onChange={(e) => setPasswordForm({ ...passwordForm, current: e.target.value })}
+                      placeholder="Current password"
+                      className="w-full px-4 py-2 rounded-xl border border-zinc-300 text-xs bg-zinc-50 focus:bg-white"
+                    />
+                    <input
+                      type="password"
+                      required
+                      autoComplete="new-password"
+                      value={passwordForm.next}
+                      onChange={(e) => setPasswordForm({ ...passwordForm, next: e.target.value })}
+                      placeholder="New password (12+ characters)"
+                      className="w-full px-4 py-2 rounded-xl border border-zinc-300 text-xs bg-zinc-50 focus:bg-white"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isOwnerBusy}
+                      className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition disabled:opacity-50">
+                      Update Password
+                    </button>
+                  </form>
                 </div>
               </div>
             )}
@@ -5628,13 +5205,13 @@ function App() {
         </div>
       )}
 
-      {/* OWNER PIN SECURITY GATE MODAL (HIDDEN FROM REGULAR CLIENTS) */}
-      {isOwnerPinModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      {/* OWNER LOGIN MODAL (HIDDEN FROM REGULAR CLIENTS) */}
+      {isOwnerLoginOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm kb-modal">
           <div className="bg-white rounded-[32px] max-w-sm w-full p-6 sm:p-7 shadow-2xl relative text-center border border-pink-200 animate-scaleUp">
             <button 
               type="button" 
-              onClick={() => { setIsOwnerPinModalOpen(false); setOwnerPinInput(""); setOwnerPinError(""); }}
+              onClick={closeOwnerLogin}
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-black text-sm flex items-center justify-center cursor-pointer">
               ✕
             </button>
@@ -5647,39 +5224,50 @@ function App() {
               Owner Security Check
             </h3>
             <p className="text-xs text-zinc-500 mb-5">
-              Enter Master PIN to open The Damian Label salon records &amp; revenue manager.
+              Log in to open The Damian Label salon records &amp; revenue manager.
             </p>
 
-            <form onSubmit={handleVerifyOwnerPin} className="space-y-4">
+            <form onSubmit={handleOwnerLogin} className="space-y-4">
               <div>
-                <input 
-                  type="password" 
-                  maxLength={6}
+                <input
+                  type="email"
+                  required
                   autoFocus
-                  value={ownerPinInput}
-                  onChange={(e) => { setOwnerPinInput(e.target.value); setOwnerPinError(""); }}
-                  placeholder="Enter 4-Digit PIN"
-                  className="w-full text-center px-4 py-3 rounded-2xl border-2 border-rose-200 focus:border-rose-600 text-xl font-mono tracking-widest outline-none bg-rose-50/50 focus:bg-white transition"
+                  autoComplete="username"
+                  value={ownerLogin.email}
+                  onChange={(e) => { setOwnerLogin({ ...ownerLogin, email: e.target.value }); setOwnerLoginError(""); }}
+                  placeholder="Owner email"
+                  className="w-full px-4 py-3 mb-3 rounded-2xl border-2 border-rose-200 focus:border-rose-600 text-sm outline-none bg-rose-50/50 focus:bg-white transition"
                 />
-                {ownerPinError && (
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={ownerLogin.password}
+                  onChange={(e) => { setOwnerLogin({ ...ownerLogin, password: e.target.value }); setOwnerLoginError(""); }}
+                  placeholder="Password"
+                  className="w-full px-4 py-3 rounded-2xl border-2 border-rose-200 focus:border-rose-600 text-sm outline-none bg-rose-50/50 focus:bg-white transition"
+                />
+                {ownerLoginError && (
                   <p className="text-xs text-rose-600 font-bold mt-2">
-                    {ownerPinError}
+                    {ownerLoginError}
                   </p>
                 )}
               </div>
 
               <button 
                 type="submit"
+                disabled={isOwnerBusy}
                 style={{
                   backgroundColor: '#e11d48',
                   background: 'linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)'
                 }}
-                className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl active:scale-95 transition cursor-pointer">
-                Unlock Salon Manager 
+                className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl active:scale-95 transition cursor-pointer disabled:opacity-50">
+                {isOwnerBusy ? "Checking..." : "Unlock Salon Manager"}
               </button>
 
               <p className="text-[11px] text-zinc-400">
-                 Confidential Studio Portal • Master PIN Protected
+                 Confidential Studio Portal
               </p>
             </form>
           </div>
@@ -5859,7 +5447,7 @@ function App() {
       )}
 
       {/* 14. TOAST NOTIFICATIONS */}
-      <div className="fixed top-6 right-6 z-50 space-y-2">
+      <div className="fixed top-6 right-6 z-[110] space-y-2">
         {toasts.map(t => (
           <div key={t.id} className="px-4 py-2 rounded-xl bg-white shadow-xl border border-rose-200 text-xs font-bold text-zinc-800 flex items-center gap-2">
             <span>{t.type === "success" ? "" : t.type === "warning" ? "" : ""}</span>
@@ -5976,7 +5564,7 @@ function App() {
       {/* 18. LUCKY SLAY FORTUNE WHEEL MODAL */}
       {isSpinWheelOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
-          <div className="bg-white p-5 sm:p-8 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center my-auto max-h-[95vh] overflow-y-auto">
+          <div className="bg-white p-5 sm:p-8 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center my-auto max-h-[95vh] overflow-y-auto overflow-x-hidden">
             
             {/* Close Button */}
             <button 
@@ -6125,9 +5713,12 @@ function App() {
                   <div className="bg-white p-2 rounded-xl border border-rose-200 flex items-center justify-center gap-2">
                     <span className="text-xs text-zinc-500 font-bold">PROMO CODE:</span>
                     <strong className="font-mono text-sm text-rose-600 font-black tracking-wider bg-rose-50 px-2.5 py-0.5 rounded border border-rose-200">
-                      {wonWheelPrize.code}
+                      {wonWheelPrize.promo.code}
                     </strong>
                   </div>
+                  <p className="text-[11px] text-zinc-600">
+                    Works for one booking within {wonWheelPrize.promo.validDays} days. Save a copy of this code.
+                  </p>
                   <button
                     type="button"
                     onClick={handleApplyWheelPrize}
@@ -6249,7 +5840,7 @@ function App() {
             backdropFilter: 'blur(16px)',
             boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.08)'
           }}
-          className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-rose-200 px-4 py-2 flex items-center justify-between transition-all">
+          className="mobile-booking-bar fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-rose-200 px-4 py-2 flex items-center justify-between transition-all">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl gradient-babe text-white font-black text-xs flex items-center justify-center shadow-xs">
               TDL
