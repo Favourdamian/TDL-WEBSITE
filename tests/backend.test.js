@@ -6,7 +6,10 @@ import { toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
 import { OWNER, PUBLISHABLE, SECRET, STRANGER, startFakeSupabase, tokenFor } from "./fake-supabase.js";
 
 const realFetch = globalThis.fetch;
-let supabase, emails, paystack, api;
+let supabase, emails, paystack, api, emailGate;
+const background = [];
+// Stands in for Vercel, which finishes background work after replying
+globalThis[Symbol.for("@vercel/request-context")] = { get: () => ({ waitUntil: (p) => background.push(p) }) };
 
 before(async () => {
   supabase = await startFakeSupabase();
@@ -20,6 +23,7 @@ before(async () => {
   globalThis.fetch = async (url, init) => {
     const target = String(url);
     if (target.startsWith("https://api.emailjs.com")) {
+      await emailGate;
       emails.push(JSON.parse(init.body));
       return new Response("OK");
     }
@@ -60,6 +64,7 @@ const post = async (handler, body, headers = {}) => {
   const res = await handler(new Request("https://tdl.test/api/x", {
     method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body)
   }));
+  if (!emailGate) await Promise.all(background.splice(0));
   return { status: res.status, body: await res.json() };
 };
 
@@ -92,6 +97,18 @@ test("bank transfer order is saved with prices worked out by the server", async 
   assert.equal(body.booking.status, "Pending Verification");
   assert.match(body.booking.id, /^TDL-\d{6}$/);
   assert.equal((await rows()).length, 1);
+});
+
+test("the customer does not wait for emails", async () => {
+  let release;
+  emailGate = new Promise((r) => { release = r; });
+  const { status } = await post(api.bookings, order());
+  assert.equal(status, 201);
+  assert.equal(emails.length, 0);
+  release();
+  await Promise.all(background.splice(0));
+  emailGate = undefined;
+  assert.equal(emails.length, 1);
 });
 
 test("bad orders are rejected and never saved", async () => {

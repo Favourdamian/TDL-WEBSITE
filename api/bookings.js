@@ -1,7 +1,7 @@
 import { fromRow, toRow } from "../shared/rows.js";
 import { buildBooking, newBookingId } from "../server/booking.js";
 import { rpc } from "../server/db.js";
-import { sendBookingEmails } from "../server/email.js";
+import { queueBookingEmails } from "../server/email.js";
 import { PublicError, handle, json, rateLimit, readJson } from "../server/http.js";
 import { paystackEnabled, startPayment } from "../server/paystack.js";
 
@@ -20,9 +20,7 @@ async function save(booking) {
 export const POST = handle(async (request) => {
   const input = await readJson(request);
   // Generous because many customers can share one mobile network address
-  await rateLimit(request, "booking", 20, 3600);
-
-  const settings = await rpc("api_get_settings");
+  const [settings] = await Promise.all([rpc("api_get_settings"), rateLimit(request, "booking", 20, 3600)]);
   const booking = await buildBooking(input, settings.availability);
 
   if (booking.paymentMethod === "paystack") {
@@ -39,6 +37,6 @@ export const POST = handle(async (request) => {
   }
 
   const saved = await save(booking);
-  await sendBookingEmails(saved);
+  queueBookingEmails(saved);
   return json({ booking: saved }, 201);
 });

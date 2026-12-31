@@ -1,3 +1,4 @@
+import { waitUntil } from "@vercel/functions";
 import { formatNaira } from "../shared/catalog.js";
 import { rpc } from "./db.js";
 
@@ -11,7 +12,7 @@ export const emailConfigured = () =>
 async function send(templateId, params) {
   const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
-    signal: AbortSignal.timeout(5000), // the customer is waiting for their confirmation
+    signal: AbortSignal.timeout(5000),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       service_id: env("EMAILJS_SERVICE_ID"),
@@ -73,7 +74,7 @@ export async function sendThankYouEmail(booking, ownerEmail) {
 }
 
 // A failed email must never fail the booking, so problems are only logged
-export async function sendBookingEmails(booking) {
+async function sendBookingEmails(booking) {
   if (!emailConfigured()) return;
   try {
     const settings = await rpc("api_get_settings");
@@ -98,3 +99,6 @@ export async function sendBookingEmails(booking) {
     console.error("Booking emails failed:", err);
   }
 }
+
+// The customer sees their confirmation straight away; Vercel keeps running until the emails are sent
+export const queueBookingEmails = (booking) => waitUntil(sendBookingEmails(booking));

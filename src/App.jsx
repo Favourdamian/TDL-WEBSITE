@@ -1505,6 +1505,7 @@ function App() {
     refreshBookings();
   };
 
+  const isWigService = selectedService?.category === "Hairstyling";
   const totals = useMemo(
     () => calculateTotals({ service: selectedService, addons: selectedAddons, promo: appliedPromo, paymentOption }),
     [selectedService, selectedAddons, appliedPromo, paymentOption]
@@ -1588,6 +1589,7 @@ function App() {
       const { paymentUrl, booking } = await callApi("bookings", {
         body: {
           ...clientInfo,
+          deliveryMode: isWigService ? clientInfo.deliveryMode : "At the studio (Ago Palace Way)",
           serviceId: selectedService.id,
           addons: selectedAddons.map(a => ({ id: a.id, qty: a.qty || 1 })),
           promoCode: appliedPromo?.code,
@@ -3339,17 +3341,18 @@ function App() {
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-bold text-zinc-700 uppercase mb-1">Wig Hand-off / Delivery Preference</label>
+                    {/* Nail clients come to the studio, so there is nothing to choose */}
+                    {isWigService && <div>
+                      <label htmlFor="wig-handoff" className="block text-xs font-bold text-zinc-700 uppercase mb-1">How will you send your wig?</label>
                       <select 
+                        id="wig-handoff"
                         value={clientInfo.deliveryMode} 
                         onChange={(e) => setClientInfo({ ...clientInfo, deliveryMode: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl border border-zinc-200 text-sm bg-white">
-                        <option value="Drop-off at Studio (Ago Palace Way)">Drop-off in person at Ago Palace Way Studio</option>
-                        <option value="Dispatch Rider Delivery">Sending via Dispatch Rider (Gokada / Chowdeck / Kwik)</option>
-                        <option value="Studio Appointment (Nails & Wig Fitting)">Studio Appointment (Nails & Wig Fitting on site)</option>
+                        <option value="Drop-off at Studio (Ago Palace Way)">Drop off at the studio</option>
+                        <option value="Dispatch Rider Delivery">Dispatch (Chowdeck or any other)</option>
                       </select>
-                    </div>
+                    </div>}
 
                     {/* PAYMENT AMOUNT SELECTOR */}
                     <div className="p-4 rounded-3xl bg-rose-50/60 border border-rose-200 space-y-3">
@@ -3468,8 +3471,8 @@ function App() {
                       </div>
                     </div>
 
-                    <label className="flex items-start gap-3 cursor-pointer text-xs text-zinc-600">
-                      <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-1" />
+                    <label className="flex items-start gap-3 cursor-pointer text-xs text-zinc-700 p-4 rounded-2xl bg-white border-2 border-rose-300">
+                      <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="w-6 h-6 flex-shrink-0 accent-rose-600 cursor-pointer" />
                       <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label, that <strong>lateness attracts a fine</strong>, and that there is <strong>no refund if I cancel less than 48 hours before my appointment</strong>. See how we use your details in our <a href="/privacy.html" target="_blank" className="underline font-semibold text-rose-700">privacy note</a>.</span>
                     </label>
 

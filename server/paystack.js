@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { fromRow } from "../shared/rows.js";
 import { rpc } from "./db.js";
-import { sendBookingEmails } from "./email.js";
+import { queueBookingEmails } from "./email.js";
 
 const API = "https://api.paystack.co/transaction";
 
@@ -46,7 +46,7 @@ export async function settlePayment(reference) {
   const tx = await call(`/verify/${encodeURIComponent(reference)}`);
   if (tx.status === "success" && tx.currency === "NGN" && tx.reference === reference) {
     const row = await rpc("api_mark_paid", { p_reference: reference, p_amount: Math.floor(tx.amount / 100) });
-    if (row) await sendBookingEmails(fromRow(row));
+    if (row) queueBookingEmails(fromRow(row));
   } else if (tx.status === "success") {
     console.error(`Paystack payment ${reference} succeeded but did not match the order; check it by hand`);
   }

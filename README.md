@@ -94,6 +94,8 @@ Without the Paystack key, customers can only choose bank transfer. Without the E
 
 ### 4. Deploy
 
+The server functions run in Dublin (`regions` in `vercel.json`) because the database is in Ireland. If you move the database, change this too.
+
 Deploy again after adding or changing a key. Vercel only applies changes on the next deployment.
 
 ### 5. Connect Paystack
