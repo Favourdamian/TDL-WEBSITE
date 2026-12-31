@@ -460,6 +460,12 @@ function App() {
   const [showMobileStickyBar, setShowMobileStickyBar] = useState(false);
 
   const bookingSectionRef = useRef(null);
+  const stepPanelRef = useRef(null);
+  // Each step has a different height, so bring its top into view after switching
+  const goToStep = (next) => {
+    setStep(next);
+    requestAnimationFrame(() => stepPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   // ==========================================
   // GIRLY SOUND ENGINE (CUTE FAIRY CHIMES & BUBBLE POPS)
@@ -3084,7 +3090,7 @@ function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Step Panels */}
-            <div className="lg:col-span-8 glass-panel p-6 sm:p-10 rounded-[36px] shadow-xl border border-white">
+            <div ref={stepPanelRef} className="scroll-mt-28 sm:scroll-mt-36 lg:col-span-8 glass-panel p-6 sm:p-10 rounded-[36px] shadow-xl border border-white">
               
               {/* STEP 1: SERVICE & DESIGN ADD-ONS (SYNCED TO OFFICIAL PRICELIST) */}
               {step === 1 && (
@@ -3185,7 +3191,7 @@ function App() {
 
                   <div className="pt-6 border-t border-rose-100 flex justify-end">
                     <button 
-                      onClick={() => setStep(2)}
+                      onClick={() => goToStep(2)}
                       className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md hover:shadow-lg transition cursor-pointer">
                       Next: Pick Date &amp; Time →
                     </button>
@@ -3201,7 +3207,7 @@ function App() {
                       <h3 className="text-xl font-bold text-zinc-900">Step 2: Select Date &amp; Drop-Off Time</h3>
                       <p className="text-xs text-zinc-600">{availability.customNotice || "Studio open Mon - Sat at Ago Palace Way, Lagos."}</p>
                     </div>
-                    <button onClick={() => setStep(1)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
+                    <button onClick={() => goToStep(1)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -3269,8 +3275,8 @@ function App() {
                   </div>
 
                   <div className="pt-6 border-t border-rose-100 flex justify-between items-center">
-                    <button onClick={() => setStep(1)} className="px-6 py-3 rounded-full bg-zinc-100 text-zinc-700 text-sm font-bold">← Back</button>
-                    <button onClick={() => setStep(3)} className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md">Next: Pay & Confirm →</button>
+                    <button onClick={() => goToStep(1)} className="px-6 py-3 rounded-full bg-zinc-100 text-zinc-700 text-sm font-bold">← Back</button>
+                    <button onClick={() => goToStep(3)} className="px-8 py-3.5 rounded-full gradient-babe text-white text-sm font-bold shadow-md">Next: Pay & Confirm →</button>
                   </div>
                 </div>
               )}
@@ -3283,7 +3289,7 @@ function App() {
                       <h3 className="text-xl font-bold text-zinc-900">Step 3: Details & Secure Online Payment</h3>
                       <p className="text-xs text-zinc-600">Pay deposit or full amount online to immediately secure your slot.</p>
                     </div>
-                    <button onClick={() => setStep(2)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
+                    <button onClick={() => goToStep(2)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
                   </div>
 
                   <form onSubmit={handleInitiatePayment} className="space-y-5">
@@ -3484,7 +3490,7 @@ function App() {
                   </div>
 
                   <div className="pt-6 border-t border-rose-100 flex justify-between items-center">
-                      <button type="button" onClick={() => setStep(2)} className="px-6 py-3 rounded-full bg-zinc-100 text-sm font-bold">← Back</button>
+                      <button type="button" onClick={() => goToStep(2)} className="px-6 py-3 rounded-full bg-zinc-100 text-sm font-bold">← Back</button>
                       <button 
                         type="submit" 
                         disabled={isProcessingPayment}
