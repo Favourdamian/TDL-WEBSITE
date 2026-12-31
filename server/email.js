@@ -11,6 +11,7 @@ export const emailConfigured = () =>
 async function send(templateId, params) {
   const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
+    signal: AbortSignal.timeout(5000), // the customer is waiting for their confirmation
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       service_id: env("EMAILJS_SERVICE_ID"),
@@ -55,6 +56,19 @@ export async function sendOwnerEmail(ownerEmail, booking) {
     to_email: ownerEmail,
     reply_to: booking.clientEmail || ownerEmail,
     subject: `New Booking #${booking.id} — ${booking.clientName}`
+  });
+}
+
+// Uses the customer template, so the owner has nothing extra to set up in EmailJS
+export async function sendThankYouEmail(booking, ownerEmail) {
+  await send(env("EMAILJS_TEMPLATE_ID") || ownerTemplate(), {
+    ...bookingParams(booking),
+    amount_paid: formatNaira(booking.amountPaidOnline || booking.depositPaid),
+    status: "Payment received, booking confirmed. Thank you!",
+    to_name: booking.clientName,
+    to_email: booking.clientEmail,
+    reply_to: ownerEmail,
+    subject: `Thank you, ${booking.clientName}! Your booking #${booking.id} is confirmed`
   });
 }
 

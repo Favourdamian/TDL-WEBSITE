@@ -109,11 +109,17 @@ Deploy again after adding or changing a key. Vercel only applies changes on the 
 3. In the EmailJS security settings, allow API access from non-browser applications.
 4. In the owner portal, open **Sound & Alerts**, save your owner email and send a test email.
 
-### 7. Move old orders
+Customers get one email when they book and a thank-you email when you confirm their payment in the portal.
+
+### 7. Turn on visitor numbers
+
+In the Supabase SQL Editor, run [`supabase/migrations/20261231120000_visits.sql`](supabase/migrations/20261231120000_visits.sql). The numbers appear in the owner portal under **Visitors**. Only the live website is counted, and devices that have logged in to the portal are skipped.
+
+### 8. Move old orders
 
 If you used the earlier version, open the portal in the same browser you used before. Click **Move to Database** to bring over the orders and settings saved there.
 
-### 8. Link a Google Sheet (optional)
+### 9. Link a Google Sheet (optional)
 
 The sheet collects bookings every 10 minutes. Orders deleted in the portal stay in the sheet.
 
@@ -140,7 +146,7 @@ Anyone who can open the sheet can see customer details, and anyone who can edit 
 
 ## Promo codes and the spin wheel
 
-The server picks each spin result. About 1.5% of spins win, and each win creates a code that works for one booking within 14 days. To change the odds or prizes, edit `server/wheel.js`, and keep the wording in `WHEEL_PRIZES` (`src/App.jsx`) the same.
+The server picks each spin result. About 0.3% of spins win a discount and 1% win the VIP perk. Each discount creates a code that works for one booking within 14 days. To change the odds or prizes, edit `server/wheel.js`, and keep the wording in `WHEEL_PRIZES` (`src/App.jsx`) the same.
 
 To make your own code, run this in the Supabase SQL Editor. Use capital letters for the code:
 
@@ -163,13 +169,14 @@ Use `'fixed'` instead of `'percent'` for an amount in naira. Set `single_use` to
 ## Project structure
 
 ```text
-api/            Server functions: bookings, payments, webhook, settings, promo codes, spin wheel, test email, Google Sheet
+api/            Server functions: bookings, payments, webhook, settings, promo codes, spin wheel, test email, Google Sheet, visitor count
 scripts/        Setup checker
 server/         Code the server functions share: database, Paystack, email, checks
 shared/         Prices and booking rules used by both website and server
 src/App.jsx     The website and owner portal
 src/owner.js    Owner login and database access
 src/api.js      Calls from the website to the server functions
+src/visits.js   Counts visitors for the owner portal
 src/styles.css  Custom styles
 google-sheet/   Script for the optional Google Sheet
 supabase/       Database tables and access rules

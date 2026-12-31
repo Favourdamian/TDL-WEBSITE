@@ -39,8 +39,10 @@ before(async () => {
     webhook: (await import("../api/paystack-webhook.js")).POST,
     spin: (await import("../api/spin.js")).POST,
     promo: (await import("../api/promo.js")).POST,
+    visit: (await import("../api/visit.js")).POST,
     sheet: (await import("../api/sheet-export.js")).GET,
-    testEmail: (await import("../api/test-email.js")).POST
+    testEmail: (await import("../api/test-email.js")).POST,
+    thankClient: (await import("../api/thank-client.js")).POST
   };
 });
 after(async () => {
@@ -179,6 +181,32 @@ test("only the owner can send a test email", async () => {
   assert.equal(emails[0].template_params.to_email, "private@test.dev");
 });
 
+test("the customer is thanked by email only after the owner confirms", async () => {
+  const { body } = await post(api.bookings, order());
+  const { id, paymentReference: reference } = body.booking;
+  emails = [];
+  const asOwner = { authorization: `Bearer ${tokenFor(OWNER)}` };
+  for (const headers of [{}, { authorization: `Bearer ${tokenFor(STRANGER)}` }]) {
+    assert.equal((await post(api.thankClient, { reference }, headers)).status, 401);
+  }
+  assert.equal((await post(api.thankClient, { reference }, asOwner)).status, 409); // not confirmed yet
+  assert.equal((await post(api.thankClient, { reference: "nope" }, asOwner)).status, 404);
+  assert.equal((await post(api.thankClient, {}, asOwner)).status, 400);
+  assert.equal(emails.length, 0);
+
+  await supabase.db.query("update public.bookings set status = 'Confirmed' where id = $1", [id]);
+  assert.deepEqual((await post(api.thankClient, { reference }, asOwner)).body, { sent: true });
+  assert.equal(emails.length, 1);
+  assert.equal(emails[0].template_params.to_email, "amaka@test.dev");
+  assert.match(emails[0].template_params.subject, /^Thank you, Amaka!/);
+  assert.equal(emails[0].template_params.amount_paid, "₦5,000");
+
+  await supabase.db.exec("update public.studio_settings set email_enabled = false");
+  assert.deepEqual((await post(api.thankClient, { reference }, asOwner)).body, { sent: false });
+  await supabase.db.exec("update public.studio_settings set email_enabled = true");
+  assert.equal(emails.length, 1);
+});
+
 test("the Google Sheet export needs its own key and leaves out unpaid Paystack orders", async () => {
   const get = (key) => api.sheet(new Request("https://tdl.test/api/sheet-export", { headers: key ? { authorization: `Bearer ${key}` } : {} }));
   const { body } = await post(api.bookings, order({ phone: "08030000000" }));
@@ -247,14 +275,14 @@ test("phone numbers and appointment times are converted correctly", () => {
 const addCode = (code, extra = "") =>
   supabase.db.exec(`insert into public.promo_codes (code, type, value, name) values ('${code}', 'fixed', 1000, 'Prize'); ${extra}`);
 
-test("wheel odds: about 1.5% of spins win", () => {
-  const total = 182851;
+test("wheel odds: about 0.3% of spins win a discount", () => {
+  const total = 200000;
   const counts = {};
   for (let roll = 0; roll < total; roll++) {
     const { id } = drawSlice(roll);
     counts[id] = (counts[id] || 0) + 1;
   }
-  assert.deepEqual(counts, { close1: 50000, tryagain: 45000, almost: 45050, tip: 25000, perk: 15000, slay1k: 2000, slay2k: 800, jackpot15: 1 });
+  assert.deepEqual(counts, { close1: 66000, tryagain: 66000, almost: 40000, tip: 25400, perk: 2000, slay1k: 500, slay2k: 99, jackpot15: 1 });
   assert.match(newPromoCode(), /^SPIN-[A-HJKMNP-Z2-9]{10}$/);
 });
 
@@ -307,5 +335,37 @@ test("before the database is connected, visitors get a clear message", async () 
     assert.match(body.error, /not connected yet/);
   } finally {
     process.env.SUPABASE_SECRET_KEY = key;
+  }
+});
+
+test("visitors are counted once a day, and only the owner sees the numbers", async () => {
+  const [a, b] = ["a".repeat(32), "b".repeat(32)];
+  const stats = () => supabase.run("authenticated", OWNER.id, "select public.owner_visitor_stats() as s").then((r) => r[0].s);
+  await post(api.visit, { visitor: a, open: true });
+  await post(api.visit, { visitor: a, open: false }); // still on the page
+  await post(api.visit, { visitor: a, open: true }); // came back
+  await post(api.visit, { visitor: b, open: true });
+  await post(api.visit, { visitor: "c".repeat(32), open: true }, { "user-agent": "Googlebot/2.1" });
+  assert.equal((await post(api.visit, { visitor: "<script>", open: true })).status, 400);
+
+  // Someone who came 10 days ago and again today is one person in the 30-day number
+  await supabase.db.exec(`insert into public.visits (day, visitor, opens, last_seen) values ((now() at time zone 'Africa/Lagos')::date - 10, '${a}', 4, now() - interval '10 days')`);
+  // The same phone written two ways is one person
+  await post(api.bookings, order({ promoCode: "" }));
+  await post(api.bookings, order({ promoCode: "", phone: "+2348030000000", time: "02:00 PM" }));
+
+  const { now, periods } = await stats();
+  assert.equal((await rows()).length, 2);
+  assert.equal(now, 2);
+  assert.deepEqual(periods, [
+    { label: "Today", visitors: 2, opens: 3, booked: 1 },
+    { label: "Last 7 days", visitors: 2, opens: 3, booked: 1 },
+    { label: "Last 30 days", visitors: 2, opens: 7, booked: 1 },
+    { label: "All time", visitors: 2, opens: 7, booked: 1 }
+  ]);
+  for (const [role, uid] of [["anon", null], ["authenticated", STRANGER.id]]) {
+    await assert.rejects(supabase.run(role, uid, "select public.owner_visitor_stats()"), { code: "42501" });
+    await assert.rejects(supabase.run(role, uid, "select public.api_track_visit('x', true)"), { code: "42501" });
+    await assert.rejects(supabase.run(role, uid, "select * from public.visits"), { code: "42501" });
   }
 });

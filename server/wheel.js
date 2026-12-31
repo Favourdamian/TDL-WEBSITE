@@ -2,16 +2,16 @@ import { randomInt } from "node:crypto";
 
 export const WHEEL_CODE_DAYS = 14;
 
-// Chance of each slice, out of the total (182,851): about 1.5% of spins win a discount.
+// Chance of each slice, out of the total (200,000): about 0.3% of spins win a discount and 1% the perk.
 // The ids match WHEEL_PRIZES in src/App.jsx, which only holds the colours and wording.
 const SLICES = [
-  { id: "close1", weight: 50000 },
-  { id: "tryagain", weight: 45000 },
-  { id: "almost", weight: 45050 },
-  { id: "tip", weight: 25000 },
-  { id: "perk", weight: 15000 },
-  { id: "slay1k", weight: 2000, promo: { type: "fixed", value: 1000, name: "₦1,000 Lucky Spin Prize" } },
-  { id: "slay2k", weight: 800, promo: { type: "fixed", value: 2000, name: "₦2,000 Rare Wheel Prize" } },
+  { id: "close1", weight: 66000 },
+  { id: "tryagain", weight: 66000 },
+  { id: "almost", weight: 40000 },
+  { id: "tip", weight: 25400 },
+  { id: "perk", weight: 2000 },
+  { id: "slay1k", weight: 500, promo: { type: "fixed", value: 1000, name: "₦1,000 Lucky Spin Prize" } },
+  { id: "slay2k", weight: 99, promo: { type: "fixed", value: 2000, name: "₦2,000 Rare Wheel Prize" } },
   { id: "jackpot15", weight: 1, promo: { type: "percent", value: 15, name: "15% Jackpot Winner" } }
 ];
 

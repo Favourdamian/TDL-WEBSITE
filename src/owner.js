@@ -86,6 +86,11 @@ export async function fetchBookings() {
   }
 }
 
+export async function fetchVisitorStats() {
+  const db = await getClient();
+  return check(await db.rpc("owner_visitor_stats"));
+}
+
 export async function updateBooking(id, changes) {
   const db = await getClient();
   const rows = check(await db.from("bookings").update(toRow(changes)).eq("id", id).select());

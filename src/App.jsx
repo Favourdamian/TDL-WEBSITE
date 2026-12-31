@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, calculateTotals, formatNaira, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
 import { callApi } from './api.js';
 import * as owner from './owner.js';
+import { markOwnerDevice } from './visits.js';
+import VisitorStats from './VisitorStats.jsx';
 
 // ==========================================
 // 1. BRAND DATA - THE DAMIAN LABEL (LAGOS, NIGERIA)
@@ -236,14 +238,6 @@ const STUDIO_WORK_SLIDES = [
   }
 ];
 
-const SOCIAL_PROOF_EVENTS = [
-  { client: "Faustina", area: "Ago Palace Way", service: "Bone Straight Revamp & Steam", time: "2m ago" },
-  { client: "Stephanie", area: "Surulere, Lagos", service: "Acrylic Full Set with Chrome", time: "7m ago" },
-  { client: "Blessing", area: "Festac Town", service: "Glueless Wigging & Scalp Melt", time: "14m ago" },
-  { client: "Zainab", area: "Lekki Phase 1", service: "Frontal Ventilation & Bleach Knots", time: "22m ago" },
-  { client: "Kemi", area: "Ikeja", service: "VIP Luxury Slay Combo", time: "35m ago" }
-];
-
 function formatReadableDate(dateStr) {
   if (!dateStr) return "";
   const parts = dateStr.split("-");
@@ -401,23 +395,24 @@ function App() {
     try {
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("tdl_music_track");
-        if (saved && (saved.includes("studio-music") || saved === "studio-music.wav")) return "studio-music.mp3";
+        if (saved && saved.includes("studio-music")) return "tdl-music.mp3"; // the old default song
         if (saved) return saved;
       }
     } catch(e) {}
-    return "studio-music.mp3";
+    return "tdl-music.mp3";
   });
   const [musicTrackTitle, setMusicTrackTitle] = useState(() => {
     try {
       if (typeof window !== "undefined") {
         const saved = localStorage.getItem("tdl_music_title");
-        if (saved && saved !== "TDL Luxury Slay Beats") return saved;
+        if (saved && saved !== "TDL Luxury Slay Beats" && !saved.startsWith("Jorja Smith")) return saved;
       }
     } catch(e) {}
-    return "Jorja Smith - The One (Instrumental)";
+    return "The Damian Label Theme";
   });
   const musicAudioRef = useRef(null);
   const chimeAudioRef = useRef(null);
+  const effectsReadyRef = useRef(false); // no chimes or pops until the music has started
   const musicFileInputRef = useRef(null);
 
   // Studio Work Gallery Lightbox State
@@ -438,6 +433,7 @@ function App() {
   const [isSpinWheelOpen, setIsSpinWheelOpen] = useState(false);
   const [isSpinning, setIsSpinning] = useState(false);
   const [wheelRotation, setWheelRotation] = useState(0);
+  const wheelRef = useRef(null);
   const [wonWheelPrize, setWonWheelPrize] = useState(null);
   const [spinCount, setSpinCount] = useState(() => {
     try {
@@ -460,10 +456,6 @@ function App() {
   const touchStartYRef = useRef(null);
   const didSwipeRef = useRef(false);
 
-  // 3. LIVE SOCIAL PROOF TICKER
-  const [socialProofIndex, setSocialProofIndex] = useState(0);
-  const [isSocialProofVisible, setIsSocialProofVisible] = useState(false);
-
   // 4. MOBILE STICKY BOOKING BAR
   const [showMobileStickyBar, setShowMobileStickyBar] = useState(false);
 
@@ -473,6 +465,7 @@ function App() {
   // GIRLY SOUND ENGINE (CUTE FAIRY CHIMES & BUBBLE POPS)
   // ==========================================
   const playCuteGirlySound = () => {
+    if (!effectsReadyRef.current) return;
     // 1. Play the chime file (one shared player, so it downloads once)
     try {
       if (typeof window !== "undefined") {
@@ -531,6 +524,7 @@ function App() {
   };
 
   const playCuteBubblePop = () => {
+    if (!effectsReadyRef.current) return;
     try {
       if (typeof window === "undefined") return;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -565,7 +559,7 @@ function App() {
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         new Notification("New Appointment Submitted!", {
           body: `${booking.clientName} booked ${booking.serviceName} (${booking.date} @ ${booking.time}). Amount: ₦${booking.amountPaidOnline || booking.depositPaid || 0}`,
-          icon: "/icon-192.png"
+          icon: "/icon-192.png?v=2"
         });
       }
     } catch (e) {}
@@ -885,20 +879,20 @@ function App() {
   };
 
   const handleResetToDefaultMusic = () => {
-    setMusicTrack("studio-music.mp3");
-    setMusicTrackTitle("Jorja Smith - The One (Instrumental)");
+    setMusicTrack("tdl-music.mp3");
+    setMusicTrackTitle("The Damian Label Theme");
     try {
       localStorage.removeItem("tdl_music_track");
       localStorage.removeItem("tdl_music_title");
     } catch (err) {}
     if (musicAudioRef.current) {
-      musicAudioRef.current.src = "studio-music.mp3";
+      musicAudioRef.current.src = "tdl-music.mp3";
       musicAudioRef.current.volume = musicVolume;
       musicAudioRef.current.play().then(() => {
         setIsPlayingMusic(true);
       }).catch(() => {});
     }
-    showToast("Reset to Jorja Smith - The One (Instrumental)!", "success");
+    showToast("Reset to The Damian Label Theme!", "success");
   };
 
   // ==========================================
@@ -922,7 +916,7 @@ function App() {
       (wasPaused ? audio.play() : Promise.resolve()).then(() => {
         stopListening();
         setIsPlayingMusic(!audio.paused);
-        if (wasPaused) playCuteGirlySound();
+        setTimeout(() => { effectsReadyRef.current = true; }, 1000); // so the first tap itself stays silent
       }).catch(() => { starting = false; });
     };
     events.forEach(ev => window.addEventListener(ev, startSound, { passive: true }));
@@ -950,14 +944,6 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Social proof rotating timer
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSocialProofIndex(prev => (prev + 1) % SOCIAL_PROOF_EVENTS.length);
-    }, 8000);
-    return () => clearInterval(timer);
-  }, []);
-
   // Mobile sticky booking bar scroll listener
   useEffect(() => {
     const handleScroll = () => {
@@ -979,17 +965,19 @@ function App() {
       !!el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !nonTyping.test(el.type)));
     let frame = 0;
     let settleTimer = 0;
+    let revealPending = false; // one reveal per tapped field, so it never fights the phone's own scrolling
 
     const revealField = () => {
       const field = document.activeElement;
-      if (!root.classList.contains("keyboard-open") || !isTypingField(field)) return;
+      if (!revealPending || !root.classList.contains("keyboard-open") || !isTypingField(field)) return;
+      revealPending = false;
       const rect = field.getBoundingClientRect();
-      const top = vv.offsetTop + 16;
-      const bottom = vv.offsetTop + vv.height - 16;
+      const top = vv.offsetTop;
+      const bottom = vv.offsetTop + vv.height;
       if (rect.top >= top && rect.bottom <= bottom) return;
       const delta = rect.top + rect.height / 2 - (top + bottom) / 2;
       const modal = field.closest(".kb-modal");
-      (modal ? modal.firstElementChild : window).scrollBy({ top: delta, behavior: "smooth" });
+      (modal ? modal.firstElementChild : window).scrollBy({ top: delta, behavior: "instant" });
     };
 
     const update = () => {
@@ -1006,21 +994,37 @@ function App() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    // Reveal only after the keyboard animation settles, never while the user is scrolling
+    // Phones resize this area while typing too (word suggestions, address bar), so wait for it to settle
     const handleKeyboardChange = () => {
       scheduleUpdate();
       clearTimeout(settleTimer);
       settleTimer = setTimeout(revealField, 250);
     };
+    const handleFocus = () => {
+      revealPending = true;
+      handleKeyboardChange();
+    };
+    // Follow the phone's own scrolling only once it stops; moving a pop-up mid-scroll makes it shake
+    let scrollTimer = 0;
+    const handleViewportScroll = () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(scheduleUpdate, 120);
+    };
+    const cancelReveal = () => { revealPending = false; };
 
     vv.addEventListener("resize", handleKeyboardChange);
-    vv.addEventListener("scroll", scheduleUpdate);
-    document.addEventListener("focusin", handleKeyboardChange);
+    vv.addEventListener("scroll", handleViewportScroll);
+    document.addEventListener("focusin", handleFocus);
+    document.addEventListener("input", cancelReveal);
+    document.addEventListener("touchmove", cancelReveal, { passive: true });
     document.addEventListener("focusout", scheduleUpdate);
     return () => {
       vv.removeEventListener("resize", handleKeyboardChange);
-      vv.removeEventListener("scroll", scheduleUpdate);
-      document.removeEventListener("focusin", handleKeyboardChange);
+      vv.removeEventListener("scroll", handleViewportScroll);
+      document.removeEventListener("focusin", handleFocus);
+      document.removeEventListener("input", cancelReveal);
+      document.removeEventListener("touchmove", cancelReveal);
+      clearTimeout(scrollTimer);
       document.removeEventListener("focusout", scheduleUpdate);
       cancelAnimationFrame(frame);
       clearTimeout(settleTimer);
@@ -1040,10 +1044,19 @@ function App() {
     setWonWheelPrize(null);
     playCuteBubblePop();
 
+    // Turn at a steady speed straight away, while the server picks the result
+    const turnMs = 400;
+    const wheel = wheelRef.current;
+    const turning = wheel?.animate(
+      [{ transform: `rotate(${wheelRotation}deg)` }, { transform: `rotate(${wheelRotation + 360}deg)` }],
+      { duration: turnMs, iterations: Infinity }
+    );
+
     let result;
     try {
       result = await callApi("spin", { body: {} });
     } catch (err) {
+      turning?.cancel();
       setIsSpinning(false);
       showToast(err.message, "warning");
       return;
@@ -1065,16 +1078,17 @@ function App() {
     // Clockwise rotation to align this slice center with the top pointer (0 deg)
     const targetNormalized = (360 - sliceCenterAngle) % 360;
     
-    // Calculate current rotation modulo 360
-    const currentNormalized = ((wheelRotation % 360) + 360) % 360;
-    let forwardDeg = (targetNormalized - currentNormalized) % 360;
-    if (forwardDeg <= 0) {
-      forwardDeg += 360;
-    }
-    // 5 full continuous spins + precision landing directly under the arrow
-    const fullSpins = 360 * 5;
-    const nextRotation = wheelRotation + fullSpins + forwardDeg;
-    setWheelRotation(nextRotation);
+    // Slow down from where the wheel is now and land on the slice (1.5 to 2.5 more turns).
+    // The curve starts 3x faster than its average, so this duration matches the turning speed.
+    const from = (wheelRotation + (Number(turning?.currentTime || 0) / turnMs) * 360) % 360;
+    const travel = 540 + ((((targetNormalized - from - 540) % 360) + 360) % 360);
+    const stopMs = (travel * 3 * turnMs) / 360;
+    wheel?.animate(
+      [{ transform: `rotate(${from}deg)` }, { transform: `rotate(${from + travel}deg)` }],
+      { duration: stopMs, easing: "cubic-bezier(0.333, 1, 0.68, 1)" }
+    );
+    turning?.cancel();
+    setWheelRotation(targetNormalized);
 
     setTimeout(() => {
       setIsSpinning(false);
@@ -1091,7 +1105,7 @@ function App() {
           showToast(`${prize.label} — ${prize.desc} (1 spin remaining!)`, "info");
         }
       }
-    }, 3800);
+    }, stopMs);
   };
 
   const handleApplyWheelPrize = () => {
@@ -1146,6 +1160,7 @@ function App() {
     setIsOwnerBusy(true);
     try {
       await owner.signIn(ownerLogin.email.trim(), ownerLogin.password);
+      markOwnerDevice();
       closeOwnerLogin();
       setIsOwnerAuthenticated(true);
       setIsAdminOpen(true);
@@ -1427,7 +1442,17 @@ function App() {
       paymentStatus: "Verified & Money Received (Schedule Locked)",
       verifiedAt: new Date().toISOString()
     }, `Payment verified for #${bookingId}! Schedule confirmed!`);
-    if (saved) playNotificationChime();
+    if (!saved) return;
+    playNotificationChime();
+    try {
+      const { sent } = await callApi("thank-client", {
+        body: { reference: adminBookings.find(b => b.id === bookingId)?.paymentReference },
+        token: await owner.getAccessToken()
+      });
+      if (sent) showToast(`Confirmed! Thank-you email sent for #${bookingId}.`, "success");
+    } catch (err) {
+      showToast(`#${bookingId} is confirmed, but the thank-you email was not sent. Tap "WhatsApp Thank You" to message them instead.`, "warning");
+    }
   };
 
   const handleDeclineBooking = (bookingId) => patchBooking(bookingId, {
@@ -1687,7 +1712,7 @@ function App() {
       {/* UNIFIED STICKY HEADER - FULLY VISIBLE & PINNED ON SCROLL */}
       <div className="site-header sticky top-0 z-50 w-full bg-white shadow-md transition-all">
         {/* 1. TOP ANNOUNCEMENT TICKER - INFINITE MARQUEE SCROLL */}
-        <aside className="bg-zinc-950 text-stone-200 py-2 text-[11px] font-medium tracking-wider overflow-hidden">
+        <aside className="bg-zinc-950 text-stone-200 py-2 text-[13px] font-medium tracking-wider overflow-hidden">
           <div className="ticker-wrapper">
             <div className="ticker-track">
               {/* Duplicated for seamless loop */}
@@ -1721,19 +1746,19 @@ function App() {
               onClick={(e) => { e.preventDefault(); handleLogoClick(); }}
               className="flex items-center gap-2 flex-shrink-0 group cursor-pointer"
               title="The Damian Label — Ago Palace Way, Lagos">
-              <img src="/logo-mark.webp" alt="" className="w-9 h-9 sm:w-10 sm:h-10 rounded-[25%] shadow-sm flex-shrink-0" />
+              <img src="/logo.webp?v=2" alt="" className="w-9 h-9 sm:w-10 sm:h-10 rounded-[25%] shadow-sm flex-shrink-0" />
               <div className="flex items-center gap-1.5">
                 <span className="text-base sm:text-xl font-black tracking-wider text-zinc-900 font-serif-lux whitespace-nowrap block">
                   THE DAMIAN LABEL
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                <span className="hidden sm:inline-block min-[1200px]:hidden min-[1360px]:inline-block px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[12px] font-bold uppercase tracking-wider whitespace-nowrap">
                   Lagos
                 </span>
               </div>
             </a>
 
-            {/* Desktop Nav Links - Clean & Centered */}
-            <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 text-xs sm:text-sm font-semibold text-zinc-700 whitespace-nowrap flex-shrink min-w-0">
+            {/* Desktop links from 1200px wide; anything narrower gets the menu button below */}
+            <nav className="hidden min-[1200px]:flex items-center gap-3.5 min-[1360px]:gap-6 2xl:gap-8 text-[12.5px] min-[1360px]:text-[13px] font-medium text-zinc-700 whitespace-nowrap flex-shrink min-w-0">
               <a href="#services" className="hover:text-rose-600 transition">Services &amp; Pricing</a>
               <a href="#transformations" className="hover:text-rose-600 transition">Before &amp; After</a>
               <a href="#booking" className="hover:text-rose-600 transition">Book Online</a>
@@ -1744,7 +1769,7 @@ function App() {
             </nav>
 
             {/* Desktop Action Controls - 100% Fully Visible on Tablet/Desktop, NEVER cut off */}
-            <div className="hidden md:flex items-center gap-1.5 sm:gap-2 flex-shrink-0 whitespace-nowrap">
+            <div className="hidden md:flex items-center gap-1.5 sm:gap-2 flex-shrink-0 whitespace-nowrap ml-auto min-[1200px]:ml-0">
               {/* Instagram Icon - Official Logo */}
               <a 
                 href={SALON_INFO.instagramUrl} 
@@ -1814,11 +1839,11 @@ function App() {
             </div>
 
             {/* Mobile View: Compact Spin Pill (< sm) + Hamburger Button on Right */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex min-[1200px]:hidden items-center gap-2">
               <button
                 type="button"
                 onClick={() => { playCuteBubblePop(); setIsSpinWheelOpen(true); }}
-                className="sm:hidden px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold whitespace-nowrap transition active:scale-95 cursor-pointer flex-shrink-0">
+                className="sm:hidden px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[13px] font-bold whitespace-nowrap transition active:scale-95 cursor-pointer flex-shrink-0">
                 {spinCount >= 2 ? "2/2 Used" : spinCount === 1 ? "1 Spin Left" : "Spin"}
               </button>
               <button 
@@ -1844,7 +1869,7 @@ function App() {
 
           {/* MOBILE HAMBURGER MENU DRAWER */}
           {isMobileMenuOpen && (
-            <div className="md:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer max-h-[calc(100dvh-6rem)] overflow-y-auto">
+            <div className="min-[1200px]:hidden bg-white border-t border-rose-100 shadow-2xl px-5 py-6 space-y-5 animate-drawer max-h-[calc(100dvh-6rem)] overflow-y-auto">
               {/* Primary Mobile CTA */}
               <div className="space-y-2">
                 <button 
@@ -1883,49 +1908,49 @@ function App() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Services &amp; Pricing</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#transformations" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Before &amp; After Studio</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#booking" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Book Online</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#nail-inspo" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Send Nail Inspo</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#flier-section" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Studio Showcase</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#faq" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>FAQ &amp; Aftercare</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
                 <a 
                   href="#reviews" 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-between p-3 rounded-2xl hover:bg-rose-50 transition">
                   <span>Client Reviews</span>
-                  <span className="text-zinc-400 text-xs">→</span>
+                  <span className="text-zinc-600 text-xs">→</span>
                 </a>
               </div>
 
@@ -1960,7 +1985,7 @@ function App() {
                   type="button"
                   onClick={toggleMusicPlay}
                   className="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-50 text-zinc-800 font-semibold border border-zinc-200 active:scale-95 transition">
-                  {isPlayingMusic ? <VolumeOnIcon className="w-3.5 h-3.5 text-rose-600" />:<VolumeOffIcon className="w-3.5 h-3.5 text-zinc-500" />}
+                  {isPlayingMusic ? <VolumeOnIcon className="w-3.5 h-3.5 text-rose-600" />:<VolumeOffIcon className="w-3.5 h-3.5 text-zinc-600" />}
                   <span>{isPlayingMusic ? "Mute Ambient Audio" : "Play Ambient Audio"}</span>
                 </button>
               </div>
@@ -2050,7 +2075,7 @@ function App() {
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-stone-200/80 pb-4">
             <div>
-              <p className="text-[10px] font-bold text-rose-600 uppercase tracking-[0.3em] mb-1">
+              <p className="text-[12px] font-bold text-rose-700 uppercase tracking-[0.3em] mb-1">
                 The Damian Label · Studio Archive
               </p>
               <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux leading-[1.04]">
@@ -2098,13 +2123,13 @@ function App() {
                     loading="lazy"
                     className={`w-full h-full ${isContain ? "object-contain p-1.5" : "object-cover object-center"} block`}
                   />
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-zinc-900 text-[9px] font-bold uppercase tracking-wider opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-zinc-900 text-[12px] font-bold uppercase tracking-wider opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
                     View
                   </div>
                 </div>
                 {/* Dedicated Caption Band Below Image */}
                 <div className="px-3.5 py-2.5 bg-white border-t border-stone-100 flex-1 flex flex-col justify-center min-h-[3.5rem]">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-rose-600 block">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-rose-700 block">
                     {entry.slide.category}
                   </span>
                   <h3 className="text-xs sm:text-sm font-serif-lux font-semibold text-zinc-900 leading-snug mt-0.5 line-clamp-2">
@@ -2120,7 +2145,7 @@ function App() {
               {/* Row 1 — Hair & Wigs (glides left) */}
               <div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.25em] text-zinc-600">
                     Hair &amp; Wigs
                   </span>
                 </div>
@@ -2137,7 +2162,7 @@ function App() {
               {/* Row 2 — Nails & Nail Art (glides right) */}
               <div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2.5 flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-600">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.25em] text-zinc-600">
                     Nails &amp; Nail Art
                   </span>
                 </div>
@@ -2160,9 +2185,9 @@ function App() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div>
             <div className="text-center max-w-xl mx-auto mb-10">
-              <span className="text-[11px] font-bold text-rose-500 uppercase tracking-[0.22em] block mb-2">Transparent Pricing</span>
+              <span className="text-[13px] font-bold text-rose-700 uppercase tracking-[0.22em] block mb-2">Transparent Pricing</span>
               <h3 className="text-3xl sm:text-4xl font-black text-zinc-900 font-serif-lux">The Damian Label Pricelist</h3>
-              <p className="text-xs sm:text-sm text-zinc-500 mt-2">Enhance your natural beauty — all prices in Nigerian Naira (₦).</p>
+              <p className="text-xs sm:text-sm text-zinc-600 mt-2">Enhance your natural beauty — all prices in Nigerian Naira (₦).</p>
             </div>
 
             <div className="rounded-[28px] border border-stone-200 bg-[#fcfaf9] shadow-lg p-6 sm:p-10 space-y-9">
@@ -2183,7 +2208,7 @@ function App() {
                     <div key={item.name} className="flex items-baseline gap-2">
                       <span className="font-medium text-zinc-800 whitespace-nowrap">{item.name}</span>
                       <span className="flex-1 border-b border-dotted border-stone-300" />
-                      <span className="font-bold text-zinc-900 whitespace-nowrap font-mono text-[13px]">{item.price}</span>
+                      <span className="font-bold text-zinc-900 whitespace-nowrap font-mono text-[15px]">{item.price}</span>
                     </div>
                   ))}
                 </div>
@@ -2197,7 +2222,7 @@ function App() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
                     <thead>
-                      <tr className="text-xs uppercase tracking-wider text-zinc-500 border-b border-stone-200">
+                      <tr className="text-xs uppercase tracking-wider text-zinc-600 border-b border-stone-200">
                         <th className="py-2.5 pr-4 font-bold">Length</th>
                         <th className="py-2.5 px-4 font-bold text-center">Acrylic</th>
                         <th className="py-2.5 pl-4 font-bold text-right">Gel-X</th>
@@ -2212,8 +2237,8 @@ function App() {
                       ].map((row) => (
                         <tr key={row.length}>
                           <td className="py-3 pr-4 font-medium text-zinc-800">{row.length}</td>
-                          <td className="py-3 px-4 text-center font-bold text-zinc-900 font-mono text-[13px]">{row.acrylic}</td>
-                          <td className="py-3 pl-4 text-right font-bold text-zinc-900 font-mono text-[13px]">{row.gelx}</td>
+                          <td className="py-3 px-4 text-center font-bold text-zinc-900 font-mono text-[15px]">{row.acrylic}</td>
+                          <td className="py-3 pl-4 text-right font-bold text-zinc-900 font-mono text-[15px]">{row.gelx}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -2238,7 +2263,7 @@ function App() {
                       <div key={item.name} className="flex items-baseline gap-2">
                         <span className="font-medium text-zinc-800">{item.name}</span>
                         <span className="flex-1 border-b border-dotted border-stone-300" />
-                        <span className="font-bold text-zinc-900 font-mono text-[13px]">{item.price}</span>
+                        <span className="font-bold text-zinc-900 font-mono text-[15px]">{item.price}</span>
                       </div>
                     ))}
                   </div>
@@ -2257,7 +2282,7 @@ function App() {
                       <div key={item.name} className="flex items-baseline gap-2">
                         <span className="font-medium text-zinc-800">{item.name}</span>
                         <span className="flex-1 border-b border-dotted border-stone-300" />
-                        <span className="font-bold text-zinc-900 font-mono text-[13px]">{item.price}</span>
+                        <span className="font-bold text-zinc-900 font-mono text-[15px]">{item.price}</span>
                       </div>
                     ))}
                   </div>
@@ -2296,7 +2321,7 @@ function App() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">
+            <span className="text-[13px] font-bold text-rose-700 uppercase tracking-[0.25em] block mb-2">
               Real Studio Results
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">
@@ -2338,19 +2363,19 @@ function App() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-xs sm:text-sm font-black text-zinc-900 truncate">{item.title}</h4>
+                        <h4 className="text-xs sm:text-sm font-black text-zinc-900 leading-snug">{item.title}</h4>
                         {isSelected && (
                           <span className="w-2 h-2 rounded-full bg-rose-600 flex-shrink-0" />
                         )}
                       </div>
-                      <p className="text-[11px] sm:text-xs text-rose-600 font-bold mt-0.5 truncate">{item.tag}</p>
+                      <p className="text-[13px] sm:text-xs text-rose-700 font-bold mt-0.5 leading-snug">{item.tag}</p>
                     </div>
                   </div>
                   <div className="flex items-center flex-shrink-0 ml-3">
-                    <span className={`px-3 py-1 rounded-full text-[11px] font-black transition-all ${
+                    <span className={`px-3 py-1 rounded-full text-[13px] font-black transition-all ${
                       isSelected 
                         ? "bg-rose-600 text-white shadow-xs" 
-                        : "bg-zinc-100 text-zinc-500 group-hover:bg-rose-100 group-hover:text-rose-700"
+                        : "bg-zinc-100 text-zinc-600 group-hover:bg-rose-100 group-hover:text-rose-700"
                     }`}>
                       {isSelected ?" Viewing" : "Select"}
                     </span>
@@ -2513,7 +2538,7 @@ function App() {
                     <span className={`w-2.5 h-2.5 rounded-full transition-all ${!isAfter ? "bg-rose-500 scale-125" : "bg-white/40"}`} />
                     <span>{!isAfter ? "Before" : "After"}</span>
                     <span className={`w-2.5 h-2.5 rounded-full transition-all ${isAfter ? "bg-emerald-400 scale-125" : "bg-white/40"}`} />
-                    <span className="text-white/60 text-[10px] sm:text-xs ml-1 font-medium">· Swipe or Tap to flip</span>
+                    <span className="text-white/80 whitespace-nowrap text-[12px] sm:text-xs ml-1 font-medium">· Swipe or Tap to flip</span>
                   </div>
                 </div>
               </div>
@@ -2527,7 +2552,7 @@ function App() {
       <section id="faq" className="py-20 bg-gradient-to-b from-[#faf6f4] via-white to-[#faf6f4] border-y border-stone-200/80 reveal-on-scroll scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Good to Know</span>
+            <span className="text-[13px] font-bold text-rose-700 uppercase tracking-[0.25em] block mb-2">Good to Know</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">
               FAQ &amp; <span className="italic font-normal text-rose-600">Aftercare</span> Guide
             </h2>
@@ -2569,6 +2594,10 @@ function App() {
                     a: "We are open Monday to Saturday from 9:00 AM to 6:30 PM at Ago Palace Way, Lagos. We are closed on Sundays."
                   },
                   {
+                    q: "Can I cancel and get a refund?",
+                    a: "There is no refund if you cancel less than 48 hours before your appointment. Message us on WhatsApp as early as you can if your plans change."
+                  },
+                  {
                     q: "What happens if I am late for my appointment?",
                     a: "Please arrive on time for your scheduled slot. Lateness attracts a fine, and arriving significantly late may require rescheduling so we do not keep other clients waiting."
                   }
@@ -2596,7 +2625,7 @@ function App() {
                         </span>
                       </button>
                       {isOpen && (
-                        <div className="px-5 pb-5 pt-0 text-xs sm:text-[13px] text-zinc-600 leading-relaxed border-t border-stone-100 mt-0 pt-3">
+                        <div className="px-5 pb-5 pt-0 text-xs sm:text-[15px] text-zinc-600 leading-relaxed border-t border-stone-100 mt-0 pt-3">
                           {item.a}
                         </div>
                       )}
@@ -2611,7 +2640,7 @@ function App() {
               <div className="rounded-[28px] bg-white border border-stone-200 shadow-sm p-6 sm:p-7 space-y-5">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-rose-600">Keep It Fresh</p>
+                    <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-rose-700">Keep It Fresh</p>
                     <h3 className="text-xl sm:text-2xl font-serif-lux font-semibold text-zinc-900">Aftercare Guide</h3>
                   </div>
                   <div className="inline-flex p-1 rounded-full bg-stone-100 border border-stone-200">
@@ -2650,19 +2679,19 @@ function App() {
                       ]
                   ).map((tip) => (
                     <div key={tip.n} className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#faf7f6] border border-stone-100">
-                      <span className="text-[11px] font-black font-mono text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1 flex-shrink-0">
+                      <span className="text-[13px] font-black font-mono text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1 flex-shrink-0">
                         {tip.n}
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-bold text-zinc-900">{tip.title}</h4>
-                        <p className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed">{tip.desc}</p>
+                        <p className="text-[13px] sm:text-xs text-zinc-600 mt-0.5 leading-relaxed">{tip.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
-                  <span className="text-xs text-zinc-500">Still have a question?</span>
+                  <span className="text-xs text-zinc-600">Still have a question?</span>
                   <a
                     href={SALON_INFO.whatsappUrl}
                     target="_blank"
@@ -2682,7 +2711,7 @@ function App() {
       <section id="nail-inspo" ref={nailInspoSectionRef} className="py-20 bg-white border-t border-rose-100 reveal-on-scroll scroll-mt-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-xs font-bold text-rose-600 uppercase tracking-[0.2em] block mb-2">Custom Order &amp; Reference</span>
+            <span className="text-xs font-bold text-rose-700 uppercase tracking-[0.2em] block mb-2">Custom Order &amp; Reference</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Send Your Inspiration</h2>
             <p className="text-sm text-zinc-600 mt-3 leading-relaxed">
               Upload one or multiple photos — for wigs, share the <strong>current state of your wig</strong> plus the <strong>style you want</strong>. For nails, drop your reference set and customization notes.
@@ -2748,11 +2777,11 @@ function App() {
                             type="button"
                             aria-label="Remove photo"
                             onClick={() => handleRemoveInspoPhoto(photo.id)}
-                            className="absolute top-2 right-2 w-6 h-6 rounded-full bg-zinc-950/75 hover:bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center cursor-pointer transition">
+                            className="absolute top-2 right-2 w-6 h-6 rounded-full bg-zinc-950/75 hover:bg-rose-600 text-white text-[13px] font-bold flex items-center justify-center cursor-pointer transition">
                             ✕
                           </button>
                           {photo.isGallery && (
-                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-zinc-950/75 text-white text-[9px] font-bold uppercase tracking-wider">
+                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-zinc-950/75 text-white text-[12px] font-bold uppercase tracking-wider">
                               Gallery
                             </span>
                           )}
@@ -2761,7 +2790,7 @@ function App() {
                           <select
                             value={photo.label}
                             onChange={(e) => handleUpdateInspoPhotoLabel(photo.id, e.target.value)}
-                            className="w-full text-[11px] font-semibold text-zinc-700 bg-stone-50 border border-stone-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-rose-400">
+                            className="w-full text-[13px] font-semibold text-zinc-700 bg-stone-50 border border-stone-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-rose-400">
                             {inspoType === "wig" ? (
                               <>
                                 <option value="Current Wig State">Current Wig State</option>
@@ -2788,8 +2817,8 @@ function App() {
                         onClick={() => nailInspoInputRef.current?.click()}
                         className="aspect-[4/5] rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 hover:border-rose-400 hover:bg-rose-50/40 flex flex-col items-center justify-center gap-1.5 text-zinc-600 transition cursor-pointer p-3 text-center">
                         <span className="text-2xl font-light leading-none">+</span>
-                        <span className="text-[11px] font-bold">Add Another</span>
-                        <span className="text-[9px] text-zinc-400">
+                        <span className="text-[13px] font-bold">Add Another</span>
+                        <span className="text-[12px] text-zinc-600">
                           {inspoType === "wig" ? "State / Style" : "Extra angle"}
                         </span>
                       </button>
@@ -2822,7 +2851,7 @@ function App() {
                       ? "Upload photos of your wig & desired style"
                       : "Upload photos of the nails you want"}
                   </p>
-                  <p className="text-xs text-zinc-500 mt-1.5 max-w-xs">
+                  <p className="text-xs text-zinc-600 mt-1.5 max-w-xs">
                     {inspoType === "wig"
                       ? "Select up to 6 photos — e.g. current wig state, lace hairline, and the style you want."
                       : "Select up to 6 photos from your gallery, or drag and drop images here."}
@@ -2830,7 +2859,7 @@ function App() {
                   <span className="mt-5 px-5 py-2 rounded-full bg-zinc-900 text-white text-xs font-semibold">
                     Choose Photos
                   </span>
-                  <p className="text-[10px] text-zinc-400 mt-3 uppercase tracking-wider">JPG, PNG, WEBP or HEIC · Up to 6 photos</p>
+                  <p className="text-[12px] text-zinc-600 mt-3 uppercase tracking-wider">JPG, PNG, WEBP or HEIC · Up to 6 photos</p>
                 </div>
               )}
             </div>
@@ -2839,7 +2868,7 @@ function App() {
             <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Your Name</label>
+                  <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Your Name</label>
                   <input
                     type="text"
                     autoComplete="name"
@@ -2850,7 +2879,7 @@ function App() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Phone / WhatsApp</label>
+                  <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Phone / WhatsApp</label>
                   <input
                     type="tel"
                     autoComplete="tel"
@@ -2865,7 +2894,7 @@ function App() {
               {inspoType === "wig" ? (
                 <>
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Service Needed</label>
+                    <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Service Needed</label>
                     <div className="flex flex-wrap gap-2">
                       {["Revamping & Styling", "Stretching", "Tiwa Wig", "Filling", "Wigging", "Glueless"].map((svc) => (
                         <button
@@ -2885,7 +2914,7 @@ function App() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Hair Length / Lace Type</label>
+                      <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Hair Length / Lace Type</label>
                       <input
                         type="text"
                         value={nailInspoForm.wigLength}
@@ -2895,7 +2924,7 @@ function App() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
+                      <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
                       <input
                         type="date"
                         value={nailInspoForm.preferredDate}
@@ -2909,7 +2938,7 @@ function App() {
               ) : (
                 <>
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Shape</label>
+                    <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Shape</label>
                     <div className="flex flex-wrap gap-2">
                       {["Almond", "Coffin", "Square", "Stiletto", "Round / Oval"].map((shape) => (
                         <button
@@ -2929,7 +2958,7 @@ function App() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                     <div>
-                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Length</label>
+                      <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-2">Preferred Length</label>
                       <div className="flex flex-wrap gap-2">
                         {["Short", "Medium", "Long", "XXL"].map((len) => (
                           <button
@@ -2947,7 +2976,7 @@ function App() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
+                      <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferred Date (Optional)</label>
                       <input
                         type="date"
                         value={nailInspoForm.preferredDate}
@@ -2961,7 +2990,7 @@ function App() {
               )}
 
               <div>
-                <label className="block text-[11px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-[13px] font-bold text-zinc-700 uppercase tracking-wider mb-1.5">
                   {inspoType === "wig" ? "Wig Condition & Style Notes" : "Color & Design Notes"}
                 </label>
                 <textarea
@@ -3006,7 +3035,7 @@ function App() {
                   </span>
                 </button>
 
-                <p className="text-[11px] text-zinc-500 leading-relaxed text-center">
+                <p className="text-[13px] text-zinc-600 leading-relaxed text-center">
                   {uploadedInspoFiles.length > 0
                     ? canShareInspoFile
                       ? `On mobile, tap Share ${uploadedInspoFiles.length > 1 ? "Photos" : "Photo"} Directly to send all images straight into WhatsApp with your details.`
@@ -3023,7 +3052,7 @@ function App() {
       <section id="booking" ref={bookingSectionRef} className="py-20 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Appointments</span>
+            <span className="text-[13px] font-bold text-rose-700 uppercase tracking-[0.25em] block mb-2">Appointments</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Reserve Your Appointment</h2>
             <p className="text-sm text-zinc-600 mt-2">Ago Palace Way, Lagos. Select your service, pick your date &amp; drop-off time, and complete your reservation.</p>
           </div>
@@ -3040,11 +3069,11 @@ function App() {
                 <div key={item.s} className="flex flex-col items-center relative z-10">
                   <div className={`w-8 h-8 rounded-full font-bold flex items-center justify-center text-xs shadow-md transition ${
                     step === item.s ? 'gradient-babe text-white ring-4 ring-rose-200' :
-                    step > item.s ? 'bg-emerald-500 text-white' : 'bg-zinc-200 text-zinc-500'
+                    step > item.s ? 'bg-emerald-500 text-white' : 'bg-zinc-200 text-zinc-600'
                   }`}>
                     {step > item.s ? '✓' : item.s}
                   </div>
-                  <span className="text-[11px] font-bold text-zinc-700 mt-1">{item.label}</span>
+                  <span className="text-[13px] font-bold text-zinc-700 mt-1">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -3061,16 +3090,16 @@ function App() {
                   <div className="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-rose-100">
                     <div>
                       <h3 className="text-xl font-bold text-zinc-900">Step 1: Choose Service &amp; Nail Designs</h3>
-                      <p className="text-xs text-zinc-500">Select directly from our official pricelist — Hairstyling, Acrylic, Gel-X, or Toe.</p>
+                      <p className="text-xs text-zinc-600">Select directly from our official pricelist — Hairstyling, Acrylic, Gel-X, or Toe.</p>
                     </div>
-                    <a href="#pricelist" className="text-xs text-rose-600 font-bold hover:underline">View Full Pricelist ↑</a>
+                    <a href="#pricelist" className="text-xs text-rose-700 font-bold hover:underline">View Full Pricelist ↑</a>
                   </div>
 
                   {/* Interactive Pricelist Service Picker */}
                   <div className="space-y-3">
                     {["Hairstyling", "Acrylic Nails", "Gel-X Nails", "Toe"].map((cat) => (
                       <div key={cat}>
-                        <h4 className="text-[11px] font-bold text-zinc-500 uppercase tracking-[0.18em] mb-2">{cat}</h4>
+                        <h4 className="text-[13px] font-bold text-zinc-600 uppercase tracking-[0.18em] mb-2">{cat}</h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {SERVICES.filter((s) => s.category === cat).map((svc) => {
                             const isSelected = selectedService && selectedService.id === svc.id;
@@ -3085,8 +3114,8 @@ function App() {
                                     : "border-zinc-200 bg-white hover:border-rose-300"
                                 }`}>
                                 <div className="min-w-0">
-                                  <p className="text-xs sm:text-sm font-bold text-zinc-900 truncate">{svc.name}</p>
-                                  <p className="text-[11px] text-zinc-500">{svc.duration}</p>
+                                  <p className="text-xs sm:text-sm font-bold text-zinc-900 leading-snug">{svc.name}</p>
+                                  <p className="text-[13px] text-zinc-600">{svc.duration}</p>
                                 </div>
                                 <span className={`text-sm font-black font-mono whitespace-nowrap ${isSelected ? "text-rose-600" : "text-zinc-900"}`}>
                                   {formatNaira(svc.price)}
@@ -3103,7 +3132,7 @@ function App() {
                   <div className="space-y-3 pt-2 border-t border-rose-100">
                     <div>
                       <h4 className="text-xs font-bold text-zinc-700 uppercase tracking-wider">Design Per Finger (Optional)</h4>
-                      <p className="text-[11px] text-zinc-500 mt-0.5">Use + / − to choose how many fingers (up to 10) for each design — your total updates automatically.</p>
+                      <p className="text-[13px] text-zinc-600 mt-0.5">Use + / − to choose how many fingers (up to 10) for each design — your total updates automatically.</p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {ADDONS.map(addon => {
@@ -3117,8 +3146,8 @@ function App() {
                               isSelected ? "border-rose-400 bg-rose-50/80 shadow-sm" : "border-zinc-200 bg-white hover:border-rose-200"
                             }`}>
                             <div className="min-w-0">
-                              <p className="text-xs sm:text-sm font-semibold text-zinc-800 truncate">{addon.name.replace(" (per finger)", "")}</p>
-                              <p className="text-[11px] text-zinc-500 font-mono">
+                              <p className="text-xs sm:text-sm font-semibold text-zinc-800 leading-snug">{addon.name.replace(" (per finger)", "")}</p>
+                              <p className="text-[13px] text-zinc-600 font-mono">
                                 {formatNaira(addon.price)} / finger
                                 {isSelected && (
                                   <span className="ml-1.5 text-rose-600 font-bold">= +{formatNaira(addon.price * qty)}</span>
@@ -3134,7 +3163,7 @@ function App() {
                                 className="w-7 h-7 rounded-full border border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 font-bold text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-default transition">
                                 −
                               </button>
-                              <span className={`w-6 text-center text-xs font-black font-mono ${isSelected ? "text-rose-600" : "text-zinc-400"}`}>
+                              <span className={`w-6 text-center text-xs font-black font-mono ${isSelected ? "text-rose-700" : "text-zinc-600"}`}>
                                 {qty}
                               </span>
                               <button
@@ -3168,9 +3197,9 @@ function App() {
                   <div className="flex justify-between items-center pb-4 border-b border-rose-100">
                     <div>
                       <h3 className="text-xl font-bold text-zinc-900">Step 2: Select Date &amp; Drop-Off Time</h3>
-                      <p className="text-xs text-zinc-500">{availability.customNotice || "Studio open Mon - Sat at Ago Palace Way, Lagos."}</p>
+                      <p className="text-xs text-zinc-600">{availability.customNotice || "Studio open Mon - Sat at Ago Palace Way, Lagos."}</p>
                     </div>
-                    <button onClick={() => setStep(1)} className="text-xs text-zinc-500 hover:text-zinc-800 font-bold">← Back</button>
+                    <button onClick={() => setStep(1)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -3183,7 +3212,7 @@ function App() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-400 uppercase mb-2">
+                      <div className="grid grid-cols-7 text-center text-[12px] font-bold text-zinc-600 uppercase mb-2">
                         <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
                       </div>
 
@@ -3196,13 +3225,13 @@ function App() {
                             disabled={d.isDisabled}
                             onClick={() => setSelectedDate(d.dateStr)}
                             className={`h-11 rounded-2xl flex flex-col items-center justify-center text-sm font-semibold calendar-day ${
-                              d.isDisabled ? 'disabled text-zinc-300' : 'text-zinc-800 cursor-pointer'
+                              d.isDisabled ? 'disabled text-zinc-400' : 'text-zinc-800 cursor-pointer'
                             } ${d.isSelected ? 'selected' : ''}`}>
                             <span>{d.dayNum}</span>
                             {d.isDayClosed ? (
-                              <span className="text-[9px] text-zinc-300 font-normal">Closed</span>
+                              <span className="text-[10px] tracking-tight sm:text-[12px] text-zinc-500 font-normal">Closed</span>
                             ) : d.isDateBlocked ? (
-                              <span className="text-[9px] text-rose-400 font-semibold">Booked</span>
+                              <span className="text-[12px] text-rose-400 font-semibold">Booked</span>
                             ) : null}
                           </button>
                         ))}
@@ -3222,7 +3251,7 @@ function App() {
                                 isSelected ? 'selected' : 'border-zinc-200 bg-white text-zinc-800'
                               }`}>
                               <div>{time}</div>
-                              <span className="text-[10px] opacity-75 font-normal">Available</span>
+                              <span className="text-[12px] opacity-75 font-normal">Available</span>
                             </button>
                           );
                         })}
@@ -3231,9 +3260,9 @@ function App() {
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-                    <span className="font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
+                    <span className="font-black uppercase tracking-wider text-[12px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
                     <p className="leading-relaxed">
-                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.
+                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind. <strong>No refund</strong> if you cancel less than 48 hours before your appointment.
                     </p>
                   </div>
 
@@ -3250,9 +3279,9 @@ function App() {
                   <div className="flex justify-between items-center pb-4 border-b border-rose-100">
                     <div>
                       <h3 className="text-xl font-bold text-zinc-900">Step 3: Details & Secure Online Payment</h3>
-                      <p className="text-xs text-zinc-500">Pay deposit or full amount online to immediately secure your slot.</p>
+                      <p className="text-xs text-zinc-600">Pay deposit or full amount online to immediately secure your slot.</p>
                     </div>
-                    <button onClick={() => setStep(2)} className="text-xs text-zinc-500 hover:text-zinc-800 font-bold">← Back</button>
+                    <button onClick={() => setStep(2)} className="text-xs text-zinc-600 hover:text-zinc-800 font-bold">← Back</button>
                   </div>
 
                   <form onSubmit={handleInitiatePayment} className="space-y-5">
@@ -3324,7 +3353,7 @@ function App() {
 
                     {/* PAYMENT AMOUNT SELECTOR */}
                     <div className="p-4 rounded-3xl bg-rose-50/60 border border-rose-200 space-y-3">
-                      <span className="text-xs font-black text-rose-600 uppercase tracking-wider block">1. Select Payment Option</span>
+                      <span className="text-xs font-black text-rose-700 uppercase tracking-wider block">1. Select Payment Option</span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label className={`p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between ${
                           paymentOption === "deposit" ? 'border-rose-500 bg-white shadow-sm' : 'border-zinc-200 bg-white/70'
@@ -3339,7 +3368,7 @@ function App() {
                             />
                             <div>
                               <p className="text-xs font-bold text-zinc-900">Lock Slot Deposit</p>
-                              <p className="text-[11px] text-zinc-500">Balance paid at pickup</p>
+                              <p className="text-[13px] text-zinc-600">Balance paid at pickup</p>
                             </div>
                           </div>
                           <span className="text-base font-black text-rose-600">{formatNaira(totals.deposit)}</span>
@@ -3358,7 +3387,7 @@ function App() {
                             />
                             <div>
                               <p className="text-xs font-bold text-zinc-900">Pay Full Amount</p>
-                              <p className="text-[11px] text-zinc-500">Zero balance due later</p>
+                              <p className="text-[13px] text-zinc-600">Zero balance due later</p>
                             </div>
                           </div>
                           <span className="text-base font-black text-rose-600">{formatNaira(totals.finalTotal)}</span>
@@ -3381,9 +3410,9 @@ function App() {
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-zinc-900 text-sm">Pay Online (Paystack)</span>
                             </div>
-                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Instant</span>
+                            <span className="text-[12px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Instant</span>
                           </div>
-                          <p className="text-xs text-zinc-500">Pay instantly with Nigerian Debit Cards (Mastercard, Visa, Verve), Bank Transfer, or USSD.</p>
+                          <p className="text-xs text-zinc-600">Pay instantly with Nigerian Debit Cards (Mastercard, Visa, Verve), Bank Transfer, or USSD.</p>
                         </div>}
 
                         {/* Option B: Direct Bank Transfer */}
@@ -3396,9 +3425,9 @@ function App() {
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-zinc-900 text-sm">Direct Bank Transfer</span>
                             </div>
-                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Studio Bank</span>
+                            <span className="text-[12px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Studio Bank</span>
                           </div>
-                          <p className="text-xs text-zinc-500">Transfer directly to our Moniepoint studio account and share proof via WhatsApp.</p>
+                          <p className="text-xs text-zinc-600">Transfer directly to our Moniepoint studio account and share proof via WhatsApp.</p>
                         </div>
                       </div>
 
@@ -3408,14 +3437,14 @@ function App() {
                           <p className="font-bold text-zinc-800">Studio Account Details:</p>
                           <div className="flex justify-between items-center bg-white p-2.5 rounded-xl border border-zinc-200">
                             <div>
-                              <p className="text-[11px] text-zinc-500">Bank: <strong>{bankDetails.bankName}</strong></p>
-                              <p className="text-[11px] text-zinc-500">Account Name: <strong>{bankDetails.accountName}</strong></p>
+                              <p className="text-[13px] text-zinc-600">Bank: <strong>{bankDetails.bankName}</strong></p>
+                              <p className="text-[13px] text-zinc-600">Account Name: <strong>{bankDetails.accountName}</strong></p>
                               <p className="text-sm font-black text-rose-600 font-mono tracking-wider">{bankDetails.accountNumber}</p>
                             </div>
                             <button 
                               type="button" 
                               onClick={() => copyToClipboard(bankDetails.accountNumber)} 
-                              className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition border border-rose-200">
+                              className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition border border-rose-200">
                               {copiedAccount ? "Copied! ✓" : "Copy Account"}
                             </button>
                           </div>
@@ -3441,13 +3470,13 @@ function App() {
 
                     <label className="flex items-start gap-3 cursor-pointer text-xs text-zinc-600">
                       <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-1" />
-                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label, and that <strong>lateness attracts a fine</strong>.</span>
+                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label, that <strong>lateness attracts a fine</strong>, and that there is <strong>no refund if I cancel less than 48 hours before my appointment</strong>. See how we use your details in our <a href="/privacy.html" target="_blank" className="underline font-semibold text-rose-700">privacy note</a>.</span>
                     </label>
 
                     <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-                    <span className="font-black uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
+                    <span className="font-black uppercase tracking-wider text-[12px] px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 flex-shrink-0 mt-0.5">Studio Policy</span>
                     <p className="leading-relaxed">
-                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind.
+                      <strong>Lateness attracts a fine.</strong> Please arrive on time for your scheduled slot, or message us on WhatsApp ahead of time if you are running behind. <strong>No refund</strong> if you cancel less than 48 hours before your appointment.
                     </p>
                   </div>
 
@@ -3490,9 +3519,9 @@ function App() {
                   <div className="flex items-center gap-3 mb-4">
                     <img src={selectedService.image} className="w-14 h-14 rounded-2xl object-cover" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-[10px] font-bold text-rose-500 uppercase">{selectedService.category}</p>
-                      <h4 className="text-sm font-bold text-zinc-900 truncate">{selectedService.name}</h4>
-                      <span className="text-xs text-zinc-500">{selectedService.duration}</span>
+                      <p className="text-[12px] font-bold text-rose-700 uppercase">{selectedService.category}</p>
+                      <h4 className="text-sm font-bold text-zinc-900 leading-snug">{selectedService.name}</h4>
+                      <span className="text-xs text-zinc-600">{selectedService.duration}</span>
                     </div>
                     <span className="text-sm font-bold text-zinc-900">{formatNaira(selectedService.price)}</span>
                   </div>
@@ -3500,7 +3529,7 @@ function App() {
 
                 {selectedAddons.length > 0 && (
                   <div className="space-y-1.5 mb-4 pt-3 border-t border-rose-50">
-                    <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">Nail Designs:</span>
+                    <span className="text-[13px] font-bold text-zinc-600 uppercase tracking-wider block">Nail Designs:</span>
                     {selectedAddons.map(a => {
                       const qty = a.qty || 1;
                       return (
@@ -3517,7 +3546,7 @@ function App() {
 
                 {selectedDate && selectedTime && (
                   <div className="py-2.5 px-3 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center justify-between text-xs mb-4">
-                    <span className="text-zinc-500 font-medium">Date & Time:</span>
+                    <span className="text-zinc-600 font-medium">Date & Time:</span>
                     <span className="font-bold text-rose-600">{formatReadableDate(selectedDate)} @ {selectedTime}</span>
                   </div>
                 )}
@@ -3546,7 +3575,7 @@ function App() {
                       <span className="text-emerald-700 text-sm">{formatNaira(totals.amountToPayNow)}</span>
                     </div>
                     {paymentOption === "deposit" && (
-                      <div className="flex justify-between text-[11px] text-zinc-600 pt-1 border-t border-emerald-200">
+                      <div className="flex justify-between text-[13px] text-zinc-600 pt-1 border-t border-emerald-200">
                         <span>Balance due upon delivery:</span>
                         <span className="font-bold text-zinc-800">{formatNaira(totals.dueAtSalon)}</span>
                       </div>
@@ -3564,7 +3593,7 @@ function App() {
       <section id="flier-section" className="py-20 bg-white border-t border-rose-100 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-black text-rose-500 uppercase tracking-widest block mb-1">Our Official Flier & Lookbook</span>
+            <span className="text-xs font-black text-rose-700 uppercase tracking-widest block mb-1">Our Official Flier & Lookbook</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">The Damian Label Showcase</h2>
             <p className="text-sm text-zinc-600 mt-2">Ago Palace Way, Lagos. Hair Revamping, Wigging, Hair Ventilation, Glueless Wigs & Acrylic Nails.</p>
           </div>
@@ -3586,24 +3615,24 @@ function App() {
 
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">01</span>
+                  <span className="text-[13px] font-black tracking-widest text-rose-700 mb-1.5 block">01</span>
                   <h4 className="font-bold text-zinc-900">Hair Revamping</h4>
-                  <p className="text-zinc-500">Restores shine, silkiness, and bounce to dry or tangled wigs.</p>
+                  <p className="text-zinc-600">Restores shine, silkiness, and bounce to dry or tangled wigs.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">02</span>
+                  <span className="text-[13px] font-black tracking-widest text-rose-700 mb-1.5 block">02</span>
                   <h4 className="font-bold text-zinc-900">Hair Ventilation</h4>
-                  <p className="text-zinc-500">Reconstructs balding closures and frontals strand-by-strand.</p>
+                  <p className="text-zinc-600">Reconstructs balding closures and frontals strand-by-strand.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">03</span>
+                  <span className="text-[13px] font-black tracking-widest text-rose-700 mb-1.5 block">03</span>
                   <h4 className="font-bold text-zinc-900">Glueless Wigs</h4>
-                  <p className="text-zinc-500">Bleached knots, plucked natural hairline, and elastic bands.</p>
+                  <p className="text-zinc-600">Bleached knots, plucked natural hairline, and elastic bands.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm">
-                  <span className="text-[11px] font-black tracking-widest text-rose-600 mb-1.5 block">04</span>
+                  <span className="text-[13px] font-black tracking-widest text-rose-700 mb-1.5 block">04</span>
                   <h4 className="font-bold text-zinc-900">Nails (Acrylics & Gel)</h4>
-                  <p className="text-zinc-500">Sculpted full sets, French chrome, 3D crystals and floral art.</p>
+                  <p className="text-zinc-600">Sculpted full sets, French chrome, 3D crystals and floral art.</p>
                 </div>
               </div>
 
@@ -3641,41 +3670,26 @@ function App() {
       <section id="reviews" className="py-20 bg-rose-50/40 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-bold text-rose-600 uppercase tracking-[0.25em] block mb-2">Testimonials</span>
+            <span className="text-[13px] font-bold text-rose-700 uppercase tracking-[0.25em] block mb-2">Testimonials</span>
             <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 font-serif-lux">Client Reviews</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              {
-                text: "TDL revived my 4-year-old bone straight wig that I almost threw away! The silk press and silicon treatment brought back mirror shine. Best revamp studio on Ago Palace Way!",
-                name: "Amaka Eze",
-                badge: "Deluxe Revamp • Ago Palace",
-                init: "A"
-              },
-              {
-                text: "The glueless wig customization is 10/10. Bleached knots look completely invisible on my skin. Plus my acrylic nails lasted 4 weeks without a single crack. Definitely coming back!",
-                name: "Gloria Obasi",
-                badge: "Glueless Wig + Acrylics",
-                init: "G"
-              },
-              {
-                text: "My frontal was completely balding in the center. TDL ventilated fresh human hair and you can't even tell it was ever damaged. Saved me buying a new ₦150,000 frontal!",
-                name: "Blessing Okon",
-                badge: "Hair Ventilation Specialist",
-                init: "B"
-              }
-            ].map((rev, i) => (
-              <div key={i} className="p-8 rounded-[32px] bg-white border border-rose-100 shadow-sm">
-                <div className="text-amber-400 text-sm mb-3">★★★★★</div>
-                <p className="text-sm text-zinc-700 italic leading-relaxed mb-6">"{rev.text}"</p>
+              { name: "Faustina", text: "Faustina came to The Damian Label to get her nails done, and she was really impressed with the result. She loved how her nails turned out, and we loved doing them for her. Thank you for trusting us with your hands, Faustina. We can't wait to do your next set!", badge: "Nails" },
+              { name: "Clara", text: "Clara trusted us with her wig styling, and she was really impressed when she saw the finished look. She loved the way her wig was styled, and that is exactly the feeling we want for every client. Thank you, Clara. Your next style is waiting for you!", badge: "Wig Styling" },
+              { name: "Jasmine", text: "Jasmine chose cat-eye nails, the look with a soft shine that moves as your hands catch the light. She was really impressed and loved how they came out. Thank you for choosing The Damian Label, Jasmine. We are already looking forward to your next appointment!", badge: "Cat-Eye Nails" }
+            ].map((rev) => (
+              <div key={rev.name} className="p-8 rounded-[32px] bg-white border border-rose-100 shadow-sm">
+                <div className="text-amber-400 text-sm mb-3" aria-hidden="true">★★★★★</div>
+                <p className="text-sm text-zinc-700 italic leading-relaxed mb-6">{rev.text}</p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full gradient-babe text-white font-bold flex items-center justify-center text-sm">
-                    {rev.init}
+                    {rev.name[0]}
                   </div>
                   <div>
                     <p className="text-xs font-bold text-zinc-900">{rev.name}</p>
-                    <p className="text-[11px] text-rose-500 font-medium">{rev.badge}</p>
+                    <p className="text-[13px] text-rose-700 font-medium">{rev.badge}</p>
                   </div>
                 </div>
               </div>
@@ -3687,7 +3701,7 @@ function App() {
       {/* 9. VIP NEWSLETTER */}
       <section className="py-16 gradient-dark-lux text-white text-center space-y-6">
         <div className="max-w-4xl mx-auto px-4">
-          <span className="text-[11px] font-bold text-rose-300 uppercase tracking-[0.25em] block mb-2">
+          <span className="text-[13px] font-bold text-rose-300 uppercase tracking-[0.25em] block mb-2">
             Stay Updated
           </span>
           <h2 className="text-3xl sm:text-5xl font-black font-serif-lux">Join The Damian Label List</h2>
@@ -3699,7 +3713,8 @@ function App() {
             onSubmit={(e) => {
               e.preventDefault();
               if (newsletterEmail) {
-                showToast("Welcome to TDL VIP Club! Check your inbox for exclusive perks", "success");
+                window.open(`https://wa.me/2348100024096?text=${encodeURIComponent(`Hello The Damian Label, please add me to your updates list. My email is ${newsletterEmail}`)}`, "_blank", "noopener");
+                showToast("Send the WhatsApp message to join our list.", "info");
                 setNewsletterEmail("");
               }
             }} 
@@ -3713,7 +3728,7 @@ function App() {
               placeholder="Enter your email address" 
               className="flex-1 px-5 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-zinc-400 focus:outline-none focus:border-rose-400 text-sm" 
             />
-            <button type="submit" className="px-7 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-lg hover:shadow-xl transition">
+            <button type="submit" className="px-7 py-3 rounded-full gradient-babe text-white font-bold text-sm shadow-lg hover:shadow-xl transition whitespace-nowrap">
               Join 
             </button>
           </form>
@@ -3731,26 +3746,26 @@ function App() {
             {/* Brand */}
             <div className="col-span-2 md:col-span-1 flex items-center justify-between md:justify-center pb-6 md:pb-0 border-b border-zinc-900 md:border-b-0">
               <div className="flex items-center gap-3.5">
-                <img src="/logo-mark.webp" alt="" className="w-11 h-11 rounded-[25%] shadow-lg shadow-rose-950/50 flex-shrink-0" />
+                <img src="/logo.webp?v=2" alt="" className="w-11 h-11 rounded-[25%] shadow-lg shadow-rose-950/50 flex-shrink-0" />
                 <div className="flex flex-col items-start md:items-center justify-center text-left md:text-center gap-1">
                   <span className="text-base font-bold text-white font-serif-lux tracking-[0.06em] leading-none whitespace-nowrap">
                     THE DAMIAN LABEL
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-400 leading-none whitespace-nowrap">
+                  <span className="text-[12px] uppercase tracking-[0.04em] sm:tracking-[0.16em] text-zinc-400 leading-none whitespace-nowrap">
                     Lagos Hair &amp; Nail Atelier
                   </span>
                 </div>
               </div>
               <a
                 href="#booking"
-                className="md:hidden px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold tracking-wide whitespace-nowrap transition shadow-md shadow-rose-950/40">
+                className="md:hidden px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold tracking-wide whitespace-nowrap transition shadow-md shadow-rose-950/40">
                 Book Now
               </a>
             </div>
 
             {/* Explore */}
             <div className="col-span-1 space-y-3.5">
-              <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Explore</h4>
+              <h4 className="text-[12px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Explore</h4>
               <ul className="space-y-3 text-xs leading-relaxed">
                 <li><a href="#services" className="text-zinc-300 hover:text-white transition">Services &amp; Pricing</a></li>
                 <li><a href="#transformations" className="text-zinc-300 hover:text-white transition">Before &amp; After</a></li>
@@ -3763,7 +3778,7 @@ function App() {
 
             {/* Visit the Studio */}
             <div className="col-span-1 space-y-3.5">
-              <h4 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Visit the Studio</h4>
+              <h4 className="text-[12px] font-bold text-zinc-500 uppercase tracking-[0.22em]">Visit the Studio</h4>
               <div className="space-y-3.5 text-xs leading-loose">
                 <p className="leading-relaxed">
                   <span className="text-zinc-100 font-semibold block">Ago Palace Way</span>
@@ -3773,7 +3788,7 @@ function App() {
                   <p><span className="text-zinc-500">Mon – Sat:</span> 9:00 AM – 6:30 PM</p>
                   <p><span className="text-zinc-500">Sunday:</span> Closed</p>
                 </div>
-                <p className="text-zinc-500 text-[11px] leading-relaxed">
+                <p className="text-zinc-500 text-[13px] leading-relaxed">
                   Walk-in drop-off &amp; Lagos dispatch delivery available.
                 </p>
               </div>
@@ -3782,7 +3797,7 @@ function App() {
             {/* Direct Concierge / Contact */}
             <div className="col-span-2 md:col-span-1">
               <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-4 sm:p-5 space-y-3">
-                <h4 className="text-[10px] font-bold text-rose-400 uppercase tracking-[0.22em]">Studio Concierge</h4>
+                <h4 className="text-[12px] font-bold text-rose-400 uppercase tracking-[0.22em]">Studio Concierge</h4>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Have a custom wig request or dispatch rider on the way? Reach us directly.
                 </p>
@@ -3834,8 +3849,9 @@ function App() {
 
           {/* Subtle Divider & Bottom Bar */}
           <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
-          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-zinc-500 text-center sm:text-left">
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[13px] text-zinc-500 text-center sm:text-left">
             <p>© {new Date().getFullYear()} The Damian Label. All rights reserved.</p>
+            <p><a href="/privacy.html" className="underline hover:text-white transition">Privacy note</a></p>
             <p>Ago Palace Way, Lagos, Nigeria</p>
           </div>
         </div>
@@ -3852,7 +3868,7 @@ function App() {
                    Payment Submitted — Pending Studio Credit Alert Verification
                 </span>
                 <h3 className="text-2xl font-black text-zinc-900 font-serif-lux mb-1">Slot Held! Verifying Credit Alert</h3>
-                <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-600">#{confirmedBooking.id}</strong></p>
+                <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-700">#{confirmedBooking.id}</strong></p>
                 
                 <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 mb-4 text-left leading-relaxed">
                   <strong>Notice:</strong> Your appointment slot is provisionally held. <strong>The Damian Label</strong> verifies all incoming bank credit alerts before officially confirming and locking the calendar schedule. Please share your debit alert or Paystack receipt on WhatsApp for instant confirmation.
@@ -3865,7 +3881,7 @@ function App() {
                    Payment Verified &amp; Schedule Locked!
                 </span>
                 <h3 className="text-2xl font-black text-zinc-900 font-serif-lux mb-1">Your Booking is Confirmed!</h3>
-                <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-600">#{confirmedBooking.id}</strong></p>
+                <p className="text-xs text-zinc-600 mb-4">Reference ID: <strong className="text-rose-700">#{confirmedBooking.id}</strong></p>
               </>
             )}
 
@@ -3877,7 +3893,7 @@ function App() {
               
               <div className="pt-2 border-t border-rose-200 flex justify-between font-bold">
                 <span>Verification Status:</span>
-                <span className={`px-2 py-0.5 rounded-full text-[11px] ${
+                <span className={`px-2 py-0.5 rounded-full text-[13px] ${
                   confirmedBooking.status === "Pending Verification" 
                     ? "text-amber-800 bg-amber-100 border border-amber-300" 
                     : "text-emerald-700 bg-emerald-100"
@@ -3898,7 +3914,7 @@ function App() {
                 </div>
               )}
               {confirmedBooking.paymentReference && (
-                <div className="flex justify-between text-[11px] text-zinc-500 font-mono">
+                <div className="flex justify-between text-[13px] text-zinc-600 font-mono">
                   <span>Payment Ref:</span>
                   <span>{confirmedBooking.paymentReference}</span>
                 </div>
@@ -3940,9 +3956,9 @@ function App() {
               <div>
                 <h3 className="text-xl font-bold font-serif-lux flex items-center gap-2">
                   <span>The Damian Label — Owner Portal</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">Authenticated</span>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[12px] font-mono font-bold">Authenticated</span>
                 </h3>
-                <p className="text-xs text-zinc-500">Ago Palace Way, Lagos • Live Appointments &amp; Payment Management</p>
+                <p className="text-xs text-zinc-600">Ago Palace Way, Lagos • Live Appointments &amp; Payment Management</p>
               </div>
               <div className="flex items-center gap-2 self-end sm:self-auto">
                 <button 
@@ -3964,7 +3980,7 @@ function App() {
             {/* Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
               <div className="p-4 bg-rose-50 rounded-2xl border border-rose-100">
-                <span className="text-xs text-zinc-500">Total Bookings</span>
+                <span className="text-xs text-zinc-600">Total Bookings</span>
                 <p className="text-xl font-black text-zinc-900">{adminBookings.length}</p>
               </div>
               <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
@@ -3976,7 +3992,7 @@ function App() {
                 <p className="text-xl font-black text-amber-700">{formatNaira(adminBookings.reduce((sum, b) => sum + getCollectedAmount(b), 0))}</p>
               </div>
               <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-200">
-                <span className="text-xs text-zinc-500">Projected Revenue</span>
+                <span className="text-xs text-zinc-600">Projected Revenue</span>
                 <p className="text-xl font-black text-rose-600">{formatNaira(adminBookings.reduce((sum, b) => sum + (b.finalTotal || 0), 0))}</p>
               </div>
             </div>
@@ -3993,7 +4009,7 @@ function App() {
                 }`}>
                 <span>Orders &amp; Payment Verification</span>
                 {adminBookings.filter(b => b.status === "Pending Verification").length > 0 && (
-                  <span className="bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[10px] font-black">
+                  <span className="bg-amber-400 text-zinc-950 px-2 py-0.5 rounded-full text-[12px] font-black">
                     {adminBookings.filter(b => b.status === "Pending Verification").length} PENDING
                   </span>
                 )}
@@ -4034,6 +4050,17 @@ function App() {
 
               <button
                 type="button"
+                onClick={() => setAdminTab("visitors")}
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${
+                  adminTab === "visitors" 
+                    ? "bg-rose-600 text-white shadow-sm" 
+                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                }`}>
+                <span>Visitors</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setAdminTab("analytics")}
                 className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 whitespace-nowrap transition ${
                   adminTab === "analytics" 
@@ -4054,6 +4081,9 @@ function App() {
                 <span>Security</span>
               </button>
             </div>
+
+            {/* TAB: VISITORS */}
+            {adminTab === "visitors" && <VisitorStats />}
 
             {/* TAB: SALES ANALYTICS — Daily / Weekly / Monthly */}
             {adminTab === "analytics" && (() => {
@@ -4160,7 +4190,7 @@ function App() {
                       ))}
                     </div>
                     <div className="flex items-center gap-2">
-                      <label className="text-xs text-zinc-500 font-semibold">
+                      <label className="text-xs text-zinc-600 font-semibold">
                         {analyticsView === "monthly" ? "Month:" : "Date:"}
                       </label>
                       <input
@@ -4188,39 +4218,39 @@ function App() {
                       <div className="flex items-center gap-2">
                         <h4 className="font-black text-zinc-900 text-sm">{fmtDate(analyticsDate)}</h4>
                         {analyticsDate === new Date().toISOString().slice(0,10) && (
-                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black">TODAY</span>
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-black">TODAY</span>
                         )}
                       </div>
 
                       {/* Daily KPIs */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Orders</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Orders</p>
                           <p className="text-3xl font-black text-zinc-900 mt-1">{dailyBookings.length}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Confirmed</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Confirmed</p>
                           <p className="text-3xl font-black text-emerald-700 mt-1">{dailyBookings.filter(b => b.status === "Confirmed").length}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Cash Collected</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Cash Collected</p>
                           <p className="text-xl font-black text-amber-700 mt-1">{fmt(dailyRevenue)}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-purple-50 border border-purple-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Service Value</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Service Value</p>
                           <p className="text-xl font-black text-purple-700 mt-1">{fmt(dailyProjected)}</p>
                         </div>
                       </div>
 
                       {/* Daily Order List */}
                       {dailyBookings.length === 0 ? (
-                        <div className="text-center py-12 text-zinc-400">
+                        <div className="text-center py-12 text-zinc-600">
                           <p className="font-bold text-sm">No orders on {fmtDate(analyticsDate)}</p>
                           <p className="text-xs mt-1">Use the date picker above to browse other days</p>
                         </div>
                       ) : (
                         <div className="space-y-2">
-                          <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Orders on this day</p>
+                          <p className="text-xs font-bold text-zinc-600 uppercase tracking-wider">Orders on this day</p>
                           {dailyBookings.map(b => (
                             <div key={b.id} className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${
                               b.status === "Confirmed" ? "bg-emerald-50/60 border-emerald-200" :
@@ -4229,20 +4259,20 @@ function App() {
                             }`}>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-mono text-xs text-rose-600 font-black">#{b.id}</span>
+                                  <span className="font-mono text-xs text-rose-700 font-black">#{b.id}</span>
                                   <span className="font-bold text-zinc-900 text-sm truncate">{b.clientName}</span>
-                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                                  <span className={`px-2 py-0.5 rounded-full text-[12px] font-black ${
                                     b.status === "Confirmed" ? "bg-emerald-100 text-emerald-800" :
                                     b.status === "Pending Verification" ? "bg-amber-200 text-amber-900" :
                                     "bg-rose-100 text-rose-800"
                                   }`}>{b.status === "Confirmed" ? "Confirmed" : b.status === "Pending Verification" ? "Pending" : "Declined"}</span>
                                 </div>
-                                <p className="text-xs text-zinc-600 mt-0.5 truncate">{b.serviceName}</p>
-                                <p className="text-xs text-zinc-400">{b.time} · {b.deliveryMode}</p>
+                                <p className="text-xs text-zinc-600 mt-0.5 leading-snug">{b.serviceName}</p>
+                                <p className="text-xs text-zinc-600">{b.time} · {b.deliveryMode}</p>
                               </div>
                               <div className="text-right flex-shrink-0">
                                 <p className="font-black text-sm text-emerald-700">{fmt(b.amountPaidOnline || b.depositPaid || 0)}</p>
-                                <p className="text-[10px] text-zinc-400">of {fmt(b.finalTotal || 0)}</p>
+                                <p className="text-[12px] text-zinc-600">of {fmt(b.finalTotal || 0)}</p>
                               </div>
                             </div>
                           ))}
@@ -4263,15 +4293,15 @@ function App() {
                       {/* Weekly KPIs */}
                       <div className="grid grid-cols-3 gap-3">
                         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Week Orders</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Week Orders</p>
                           <p className="text-3xl font-black text-zinc-900 mt-1">{weekOrders}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Week Revenue</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Week Revenue</p>
                           <p className="text-xl font-black text-amber-700 mt-1">{fmt(weekTotal)}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Best Day</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Best Day</p>
                           <p className="text-xl font-black text-emerald-700 mt-1">
                             {weeklyData.reduce((best, d) => d.revenue > best.revenue ? d : best, weeklyData[0]).day}
                           </p>
@@ -4280,7 +4310,7 @@ function App() {
 
                       {/* Bar Chart */}
                       <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
-                        <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-4">Revenue by Day</p>
+                        <p className="text-xs font-bold text-zinc-600 uppercase tracking-wider mb-4">Revenue by Day</p>
                         <div className="flex items-end gap-2 h-32">
                           {weeklyData.map((d, i) => {
                             const pct = weekMax > 0 ? (d.revenue / weekMax) * 100 : 0;
@@ -4289,7 +4319,7 @@ function App() {
                             return (
                               <div key={i} className="flex-1 flex flex-col items-center gap-1 cursor-pointer group"
                                 onClick={() => { setAnalyticsDate(d.date); setAnalyticsView("daily"); }}>
-                                <span className="text-[9px] font-black text-zinc-500 opacity-0 group-hover:opacity-100 transition whitespace-nowrap">{fmt(d.revenue)}</span>
+                                <span className="text-[12px] font-black text-zinc-600 opacity-0 group-hover:opacity-100 transition whitespace-nowrap">{fmt(d.revenue)}</span>
                                 <div
                                   className={`w-full rounded-t-lg transition-all ${
                                     d.count === 0 ? "bg-zinc-200" :
@@ -4298,13 +4328,13 @@ function App() {
                                   }`}
                                   style={{ height: `${Math.max(pct, d.count > 0 ? 8 : 2)}%` }}
                                 />
-                                <span className={`text-[10px] font-black ${isToday ? "text-rose-600" : "text-zinc-500"}`}>{d.day}</span>
-                                {d.count > 0 &&<span className="text-[9px] text-zinc-400">{d.count}</span>}
+                                <span className={`text-[12px] font-black ${isToday ? "text-rose-700" : "text-zinc-600"}`}>{d.day}</span>
+                                {d.count > 0 &&<span className="text-[12px] text-zinc-600">{d.count}</span>}
                               </div>
                             );
                           })}
                         </div>
-                        <p className="text-[10px] text-zinc-400 mt-2 text-center">Tap a bar to see that day&apos;s details</p>
+                        <p className="text-[12px] text-zinc-600 mt-2 text-center">Tap a bar to see that day&apos;s details</p>
                       </div>
 
                       {/* Weekly breakdown table */}
@@ -4331,13 +4361,13 @@ function App() {
                                   }`}>
                                   <td className="p-3">
                                     <span className={`font-black ${isToday ? "text-rose-600" : "text-zinc-800"}`}>{d.day}</span>
-                                    <span className="text-zinc-400 ml-2">{fmtDate(d.date)}</span>
-                                    {isToday && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[9px] font-black">TODAY</span>}
+                                    <span className="text-zinc-600 ml-2">{fmtDate(d.date)}</span>
+                                    {isToday && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[12px] font-black">TODAY</span>}
                                   </td>
                                   <td className="p-3 text-center font-bold text-zinc-900">{d.count || "—"}</td>
                                   <td className="p-3 text-center font-bold text-emerald-700">{d.confirmed || "—"}</td>
                                   <td className="p-3 text-right font-black text-amber-700">{d.revenue > 0 ? fmt(d.revenue) : "—"}</td>
-                                  <td className="p-3 text-right font-semibold text-zinc-500">{d.projected > 0 ? fmt(d.projected) : "—"}</td>
+                                  <td className="p-3 text-right font-semibold text-zinc-600">{d.projected > 0 ? fmt(d.projected) : "—"}</td>
                                 </tr>
                               );
                             })}
@@ -4348,7 +4378,7 @@ function App() {
                               <td className="p-3 text-center font-black text-zinc-900">{weekOrders}</td>
                               <td className="p-3 text-center font-black text-emerald-700">{weeklyData.reduce((s,d)=> s+d.confirmed,0)}</td>
                               <td className="p-3 text-right font-black text-amber-700">{fmt(weekTotal)}</td>
-                              <td className="p-3 text-right font-black text-zinc-500">{fmt(weeklyData.reduce((s,d)=> s+d.projected,0))}</td>
+                              <td className="p-3 text-right font-black text-zinc-600">{fmt(weeklyData.reduce((s,d)=> s+d.projected,0))}</td>
                             </tr>
                           </tfoot>
                         </table>
@@ -4364,33 +4394,33 @@ function App() {
                            {monthNames[selMonth - 1]} {selYear}
                         </h4>
                         {selYear === new Date().getFullYear() && selMonth === new Date().getMonth() + 1 && (
-                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">THIS MONTH</span>
+                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[12px] font-black">THIS MONTH</span>
                         )}
                       </div>
 
                       {/* Monthly KPIs */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Total Orders</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Total Orders</p>
                           <p className="text-3xl font-black text-zinc-900 mt-1">{monthOrders}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Confirmed</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Confirmed</p>
                           <p className="text-3xl font-black text-emerald-700 mt-1">{monthlyData.reduce((s,d)=> s+d.confirmed,0)}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Cash Collected</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Cash Collected</p>
                           <p className="text-xl font-black text-amber-700 mt-1">{fmt(monthTotal)}</p>
                         </div>
                         <div className="p-4 rounded-2xl bg-purple-50 border border-purple-100 text-center">
-                          <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider">Service Value</p>
+                          <p className="text-[12px] text-zinc-600 uppercase font-bold tracking-wider">Service Value</p>
                           <p className="text-xl font-black text-purple-700 mt-1">{fmt(monthlyData.reduce((s,d)=> s+d.projected,0))}</p>
                         </div>
                       </div>
 
                       {/* Monthly mini bar chart (calendar-style) */}
                       <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
-                        <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-3">Revenue Activity — {monthNames[selMonth-1]}</p>
+                        <p className="text-xs font-bold text-zinc-600 uppercase tracking-wider mb-3">Revenue Activity — {monthNames[selMonth-1]}</p>
                         <div className="flex flex-wrap gap-1.5">
                           {monthlyData.map((d) => {
                             const pct = monthMax > 0 ? d.revenue / monthMax : 0;
@@ -4402,13 +4432,13 @@ function App() {
                                 key={d.d}
                                 title={`${fmtDate(d.day)}: ${d.count} order${d.count !== 1 ? "s" : ""} · ${fmt(d.revenue)}`}
                                 onClick={() => { if (!isFuture) { setAnalyticsDate(d.day); setAnalyticsView("daily"); }}}
-                                className={`w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition text-[10px] font-black border ${
+                                className={`w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition text-[12px] font-black border ${
                                   isToday ? "border-rose-500 ring-2 ring-rose-400" :
                                   isFuture ? "border-zinc-100 opacity-30" :
                                   "border-transparent hover:border-rose-300"
                                 } ${
                                   isFuture ? "bg-zinc-100" :
-                                  d.count === 0 ? "bg-zinc-200 text-zinc-500" :
+                                  d.count === 0 ? "bg-zinc-200 text-zinc-600" :
                                   pct > 0.75 ? "bg-rose-600 text-white" :
                                   pct > 0.4 ? "bg-rose-400 text-white" :
                                   pct > 0.1 ? "bg-rose-200 text-rose-800" :
@@ -4420,11 +4450,11 @@ function App() {
                           })}
                         </div>
                         <div className="flex items-center gap-2 mt-3 flex-wrap">
-                          <span className="text-[10px] text-zinc-400">Revenue intensity:</span>
+                          <span className="text-[12px] text-zinc-600">Revenue intensity:</span>
                           {[["bg-zinc-200","No orders"],["bg-rose-100","Low"],["bg-rose-300","Mid"],["bg-rose-500 text-white","High"]].map(([cls,lbl]) => (
                             <span key={lbl} className={`w-5 h-5 rounded ${cls} inline-flex items-center justify-center`} title={lbl} />
                           ))}
-                          <span className="text-[10px] text-zinc-400">· Tap a day to zoom in</span>
+                          <span className="text-[12px] text-zinc-600">· Tap a day to zoom in</span>
                         </div>
                       </div>
 
@@ -4451,12 +4481,12 @@ function App() {
                                     className={`border-t border-zinc-100 cursor-pointer transition ${isToday ? "bg-rose-50/60 hover:bg-rose-100/60" : "hover:bg-zinc-50"}`}>
                                     <td className="p-3">
                                       <span className={`font-black ${isToday ? "text-rose-600" : "text-zinc-800"}`}>{fmtDate(d.day)}</span>
-                                      {isToday && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[9px] font-black">TODAY</span>}
+                                      {isToday && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[12px] font-black">TODAY</span>}
                                     </td>
                                     <td className="p-3 text-center font-bold text-zinc-900">{d.count}</td>
                                     <td className="p-3 text-center font-bold text-emerald-700">{d.confirmed || "—"}</td>
                                     <td className="p-3 text-right font-black text-amber-700">{fmt(d.revenue)}</td>
-                                    <td className="p-3 text-right font-semibold text-zinc-500">{fmt(d.projected)}</td>
+                                    <td className="p-3 text-right font-semibold text-zinc-600">{fmt(d.projected)}</td>
                                   </tr>
                                 );
                               })}
@@ -4467,13 +4497,13 @@ function App() {
                                 <td className="p-3 text-center font-black text-zinc-900">{monthOrders}</td>
                                 <td className="p-3 text-center font-black text-emerald-700">{monthlyData.reduce((s,d)=> s+d.confirmed,0)}</td>
                                 <td className="p-3 text-right font-black text-amber-700">{fmt(monthTotal)}</td>
-                                <td className="p-3 text-right font-black text-zinc-500">{fmt(monthlyData.reduce((s,d)=> s+d.projected,0))}</td>
+                                <td className="p-3 text-right font-black text-zinc-600">{fmt(monthlyData.reduce((s,d)=> s+d.projected,0))}</td>
                               </tr>
                             </tfoot>
                           </table>
                         </div>
                       ) : (
-                        <div className="text-center py-10 text-zinc-400">
+                        <div className="text-center py-10 text-zinc-600">
                           <p className="font-bold text-sm">No orders in {monthNames[selMonth-1]} {selYear}</p>
                         </div>
                       )}
@@ -4522,13 +4552,13 @@ function App() {
                         <button
                           type="button"
                           onClick={handleClearAllOrders}
-                          className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer flex items-center gap-1">
+                          className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[13px] border border-rose-200 transition cursor-pointer flex items-center gap-1">
                           <span>Clear All Orders</span>
                         </button>
                       )}
                     </div>
                   </div>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-[13px] text-zinc-600">
                     <em>Tap "I Have Seen The Money" once funds hit your account, and confirm Cash or Transfer when the remaining balance is paid at pickup.</em>
                   </p>
                 </div>
@@ -4540,7 +4570,7 @@ function App() {
                       type="button"
                       disabled={isOwnerBusy}
                       onClick={handleImportLegacyData}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-bold text-[11px] cursor-pointer disabled:opacity-50">
+                      className="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-bold text-[13px] cursor-pointer disabled:opacity-50">
                       Move to Database
                     </button>
                   </div>
@@ -4581,16 +4611,16 @@ function App() {
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-mono font-black text-rose-600 text-sm">#{b.id}</span>
                               <span className="font-bold text-zinc-900 text-sm">{b.clientName}</span>
-                              <span className="text-zinc-500">{b.clientPhone}</span>
+                              <span className="text-zinc-600">{b.clientPhone}</span>
                               {b.clientInstagram && b.clientInstagram !== "None" && (
-                                <span className="text-pink-600 font-semibold bg-pink-50 px-2 py-0.5 rounded-full text-[10px]">
+                                <span className="text-pink-600 font-semibold bg-pink-50 px-2 py-0.5 rounded-full text-[12px]">
                                   {b.clientInstagram}
                                 </span>
                               )}
                             </div>
                             
                             <div className="flex items-center gap-2">
-                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                              <span className={`px-2.5 py-1 rounded-full text-[12px] font-black uppercase tracking-wider ${
                                 isPending 
                                   ? "bg-amber-200 text-amber-900 border border-amber-300" 
                                   : isConfirmed 
@@ -4607,12 +4637,12 @@ function App() {
                             <div>
                               <p className="font-bold text-zinc-900">{b.serviceName}</p>
                               {b.addons && b.addons.length > 0 && (
-                                <p className="text-[11px] text-zinc-500">Addons: {b.addons.join(",")}</p>
+                                <p className="text-[13px] text-zinc-600">Addons: {b.addons.join(",")}</p>
                               )}
                               <p className="text-zinc-600 mt-1">
                                  <strong>{b.date}</strong>@<strong className="text-rose-600">{b.time}</strong>
                               </p>
-                              <p className="text-[11px] text-zinc-500">Mode: {b.deliveryMode}</p>
+                              <p className="text-[13px] text-zinc-600">Mode: {b.deliveryMode}</p>
                             </div>
 
                             <div className="space-y-1 sm:text-right">
@@ -4625,13 +4655,13 @@ function App() {
                                 <span>{formatNaira(b.amountPaidOnline || b.depositPaid || 0)}</span>
                               </div>
                               {b.dueAtSalon > 0 && (
-                                <div className={`flex sm:justify-end gap-2 font-semibold text-[11px] ${b.balancePaid ? "text-emerald-700" : "text-amber-800"}`}>
+                                <div className={`flex sm:justify-end gap-2 font-semibold text-[13px] ${b.balancePaid ? "text-emerald-700" : "text-amber-800"}`}>
                                   <span>{b.balancePaid ? `Balance Paid (${b.balanceMethod}):` : "Balance Due at Pickup:"}</span>
                                   <span>{formatNaira(b.dueAtSalon)}</span>
                                 </div>
                               )}
                               {b.paymentReference && (
-                                <p className="font-mono text-[10px] text-zinc-500">Ref: {b.paymentReference}</p>
+                                <p className="font-mono text-[12px] text-zinc-600">Ref: {b.paymentReference}</p>
                               )}
                             </div>
                           </div>
@@ -4650,7 +4680,7 @@ function App() {
                                       Balance of {formatNaira(b.dueAtSalon)} received via {b.balanceMethod} ✓
                                     </span>
                                     {b.balancePaidAt && (
-                                      <span className="text-[10px] text-zinc-500">
+                                      <span className="text-[12px] text-zinc-600">
                                         ({new Date(b.balancePaidAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })})
                                       </span>
                                     )}
@@ -4658,7 +4688,7 @@ function App() {
                                   <button
                                     type="button"
                                     onClick={() => handleResetBalance(b.id)}
-                                    className="text-[11px] font-bold text-zinc-500 hover:text-rose-600 underline cursor-pointer">
+                                    className="text-[13px] font-bold text-zinc-600 hover:text-rose-600 underline cursor-pointer">
                                     Undo
                                   </button>
                                 </>
@@ -4671,13 +4701,13 @@ function App() {
                                     <button
                                       type="button"
                                       onClick={() => handleConfirmBalance(b.id, "Cash")}
-                                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-[11px] transition cursor-pointer">
+                                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-[13px] transition cursor-pointer">
                                       Confirm Cash
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => handleConfirmBalance(b.id, "Transfer")}
-                                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition cursor-pointer">
+                                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[13px] transition cursor-pointer">
                                       Confirm Transfer
                                     </button>
                                   </div>
@@ -4731,7 +4761,7 @@ function App() {
                               <span className="text-emerald-800 font-semibold flex items-center gap-1">
                                 <span>✓</span>
                                 <span>Money Verified &amp; Schedule Locked</span>
-                                {b.verifiedAt && <span className="text-[10px] text-zinc-500">({new Date(b.verifiedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>}
+                                {b.verifiedAt && <span className="text-[12px] text-zinc-600">({new Date(b.verifiedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>}
                               </span>
 
                               <div className="flex items-center gap-2 flex-wrap">
@@ -4754,11 +4784,11 @@ function App() {
                                 </button>
 
                                 <a
-                                  href={`https://wa.me/${toWhatsAppNumber(b.clientPhone)}?text=Hello%20${encodeURIComponent(b.clientName)}!%20Your%20payment%20for%20appointment%20%23${b.id}%20at%20The%20Damian%20Label%20has%20been%20verified%20and%20your%20schedule%20is%20officially%20CONFIRMED%20for%20${b.date}%20at%20${b.time}.%20See%20you%20soon%20at%20Ago%20Palace%20Way!`}
+                                  href={`https://wa.me/${toWhatsAppNumber(b.clientPhone)}?text=Hello%20${encodeURIComponent(b.clientName)},%20thank%20you%20for%20booking%20with%20The%20Damian%20Label!%20We%20have%20received%20your%20payment%20and%20your%20appointment%20%23${b.id}%20is%20confirmed%20for%20${encodeURIComponent(formatReadableDate(b.date))}%20at%20${b.time}.%20We%20can't%20wait%20to%20see%20you%20at%20Ago%20Palace%20Way!`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 transition">
-                                  <span>WhatsApp Receipt</span>
+                                  <span>WhatsApp Thank You</span>
                                 </a>
                               </div>
                             </div>
@@ -4799,7 +4829,7 @@ function App() {
                 <div className="p-4 rounded-2xl bg-white border border-zinc-200 flex items-center justify-between">
                   <div>
                     <h5 className="font-bold text-zinc-900 text-xs">Studio Online Booking Switch</h5>
-                    <p className="text-[11px] text-zinc-500">Temporarily pause new online orders whenever you want.</p>
+                    <p className="text-[13px] text-zinc-600">Temporarily pause new online orders whenever you want.</p>
                   </div>
                   <button
                     type="button"
@@ -4815,7 +4845,7 @@ function App() {
                 <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-3">
                   <div>
                     <h5 className="font-bold text-zinc-900 text-xs uppercase tracking-wider">Weekly Available Days</h5>
-                    <p className="text-[11px] text-zinc-500">Tap a day to toggle OPEN or CLOSED. Closed days cannot be booked by clients.</p>
+                    <p className="text-[13px] text-zinc-600">Tap a day to toggle OPEN or CLOSED. Closed days cannot be booked by clients.</p>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
@@ -4840,7 +4870,7 @@ function App() {
                               : "bg-zinc-100 border-zinc-200 text-zinc-400 opacity-70"
                           }`}>
                           <span className="font-bold text-xs">{item.label}</span>
-                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                          <span className={`text-[12px] font-black px-2 py-0.5 rounded-full ${
                             isOpen ? "bg-emerald-200 text-emerald-800" : "bg-zinc-200 text-zinc-600"
                           }`}>
                             {isOpen ? "OPEN ✓" : "CLOSED ✕"}
@@ -4855,7 +4885,7 @@ function App() {
                 <div className="p-5 rounded-2xl bg-white border border-zinc-200 space-y-4">
                   <div>
                     <h5 className="font-bold text-zinc-900 text-xs uppercase tracking-wider">Block Specific Dates (Blackout Calendar)</h5>
-                    <p className="text-[11px] text-zinc-500">Pick any date you want to mark as Booked / Closed on the calendar.</p>
+                    <p className="text-[13px] text-zinc-600">Pick any date you want to mark as Booked / Closed on the calendar.</p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -4876,7 +4906,7 @@ function App() {
 
                   {availability.blockedDates && availability.blockedDates.length > 0 ? (
                     <div className="space-y-2 pt-2 border-t border-zinc-100">
-                      <span className="text-[11px] font-bold text-zinc-600 uppercase">Currently Blocked Dates:</span>
+                      <span className="text-[13px] font-bold text-zinc-600 uppercase">Currently Blocked Dates:</span>
                       <div className="flex flex-wrap gap-2">
                         {availability.blockedDates.map(dateStr => (
                           <div key={dateStr} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold">
@@ -4893,7 +4923,7 @@ function App() {
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-zinc-400 italic">No specific dates currently blocked.</p>
+                    <p className="text-xs text-zinc-600 italic">No specific dates currently blocked.</p>
                   )}
                 </div>
 
@@ -4909,7 +4939,7 @@ function App() {
                     placeholder="e.g. Studio open Monday - Saturday at Ago Palace Way, Lagos."
                     className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs bg-white"
                   />
-                  <p className="text-[10px] text-zinc-400">This notice appears directly above the booking calendar in Step 2.</p>
+                  <p className="text-[12px] text-zinc-600">This notice appears directly above the booking calendar in Step 2.</p>
                 </div>
               </div>
             )}
@@ -4958,7 +4988,7 @@ function App() {
                   className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">
                   Save Bank Details
                 </button>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[13px] text-zinc-600">
                   Online payment (Paystack): <strong>{paystackEnabled ? "Connected" : "Not connected"}</strong>. The Paystack key is stored securely on the server (Vercel settings), never in this browser.
                 </p>
               </div>
@@ -4974,7 +5004,7 @@ function App() {
                 <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
                   <div>
                     <p className="font-bold text-zinc-900">Audio Chime on Booking / Payment</p>
-                    <p className="text-zinc-500">Plays an instant chime sound whenever an appointment is submitted.</p>
+                    <p className="text-zinc-600">Plays an instant chime sound whenever an appointment is submitted.</p>
                   </div>
                   <button
                     type="button"
@@ -4993,7 +5023,7 @@ function App() {
                 <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs flex items-center justify-between">
                   <div>
                     <p className="font-bold text-zinc-900">Desktop Browser Notification</p>
-                    <p className="text-zinc-500">Receive popup notification on your phone or PC when a booking arrives.</p>
+                    <p className="text-zinc-600">Receive popup notification on your phone or PC when a booking arrives.</p>
                   </div>
                   <button
                     type="button"
@@ -5050,7 +5080,7 @@ function App() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-[13px] text-zinc-600">
                       The EmailJS keys are stored securely on the server (Vercel settings), never in this browser.
                     </p>
                     <button
@@ -5068,7 +5098,7 @@ function App() {
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="font-bold text-zinc-900">Ambient Background Music</p>
-                      <p className="text-zinc-500 truncate max-w-xs">{musicTrackTitle}</p>
+                      <p className="text-zinc-600 truncate max-w-xs">{musicTrackTitle}</p>
                     </div>
                     <button
                       type="button"
@@ -5106,11 +5136,11 @@ function App() {
                         className="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-800 font-semibold border border-zinc-300 cursor-pointer">
                         Upload Track
                       </button>
-                      {musicTrack !== "studio-music.mp3" && musicTrack !== "studio-music.wav" && (
+                      {musicTrack !== "tdl-music.mp3" && (
                         <button
                           type="button"
                           onClick={handleResetToDefaultMusic}
-                          className="text-zinc-500 hover:text-zinc-800 underline cursor-pointer">
+                          className="text-zinc-600 hover:text-zinc-800 underline cursor-pointer">
                           Reset
                         </button>
                       )}
@@ -5126,7 +5156,7 @@ function App() {
                 <div className="flex items-center gap-2">
                   <div>
                     <h4 className="font-bold text-zinc-900 text-sm">Owner Login</h4>
-                    <p className="text-xs text-zinc-500">Protect confidential appointments, customer phone numbers, and revenue stats.</p>
+                    <p className="text-xs text-zinc-600">Protect confidential appointments, customer phone numbers, and revenue stats.</p>
                   </div>
                 </div>
 
@@ -5181,12 +5211,12 @@ function App() {
               ✕
             </button>
 
-            <img src="/logo.webp" alt="" className="w-20 h-20 mx-auto rounded-[25%] shadow-lg mb-3" />
+            <img src="/logo.webp?v=2" alt="" className="w-20 h-20 mx-auto rounded-[25%] shadow-lg mb-3" />
 
             <h3 className="text-xl font-black text-zinc-900 font-serif-lux mb-1">
               Owner Security Check
             </h3>
-            <p className="text-xs text-zinc-500 mb-5">
+            <p className="text-xs text-zinc-600 mb-5">
               Log in to open The Damian Label salon records &amp; revenue manager.
             </p>
 
@@ -5212,7 +5242,7 @@ function App() {
                   className="w-full px-4 py-3 rounded-2xl border-2 border-rose-200 focus:border-rose-600 text-sm outline-none bg-rose-50/50 focus:bg-white transition"
                 />
                 {ownerLoginError && (
-                  <p className="text-xs text-rose-600 font-bold mt-2">
+                  <p className="text-xs text-rose-700 font-bold mt-2">
                     {ownerLoginError}
                   </p>
                 )}
@@ -5229,7 +5259,7 @@ function App() {
                 {isOwnerBusy ? "Checking..." : "Unlock Salon Manager"}
               </button>
 
-              <p className="text-[11px] text-zinc-400">
+              <p className="text-[13px] text-zinc-600">
                  Confidential Studio Portal
               </p>
             </form>
@@ -5243,7 +5273,7 @@ function App() {
           <div id="printable-receipt-modal" className="bg-white rounded-2xl sm:rounded-[32px] max-w-xl w-full p-4 sm:p-6 shadow-2xl relative text-left border border-zinc-200 my-auto">
             {/* Top Controls (Hidden on Print) */}
             <div className="flex justify-between items-center gap-2 pb-3 mb-3 border-b border-zinc-200 no-print">
-              <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Official Studio Receipt</span>
+              <span className="text-xs font-bold text-zinc-600 uppercase tracking-wider">Official Studio Receipt</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -5266,28 +5296,28 @@ function App() {
               <div className="flex justify-between items-start gap-3 border-b-2 border-zinc-900 pb-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <img src="/logo-mark.webp" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
+                    <img src="/logo.webp?v=2" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
                     <h2 className="text-base sm:text-xl font-black text-zinc-900 font-serif-lux tracking-wide">THE DAMIAN LABEL</h2>
                   </div>
                   <p className="text-xs text-zinc-600 font-medium">Luxury Wig Revamping, Wigging, Ventilation &amp; Nails</p>
-                  <p className="text-[11px] text-zinc-500">Ago Palace Way, Lagos, Nigeria • +234 810 002 4096</p>
-                  <p className="text-[11px] text-zinc-500">IG: @the_damian_label • TikTok: @thedamianslabel</p>
+                  <p className="text-[13px] text-zinc-600">Ago Palace Way, Lagos, Nigeria • +234 810 002 4096</p>
+                  <p className="text-[13px] text-zinc-600">IG: @the_damian_label • TikTok: @thedamianslabel</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block">Booking ID</span>
+                  <span className="text-[12px] font-bold uppercase tracking-widest text-zinc-600 block">Booking ID</span>
                   <span className="text-base sm:text-lg font-mono font-black text-rose-600">#{receiptToPrint.id}</span>
-                  <p className="text-[10px] text-zinc-400 mt-1">{new Date(receiptToPrint.createdAt || Date.now()).toLocaleDateString("en-NG", { dateStyle: "medium" })}</p>
+                  <p className="text-[12px] text-zinc-600 mt-1">{new Date(receiptToPrint.createdAt || Date.now()).toLocaleDateString("en-NG", { dateStyle: "medium" })}</p>
                 </div>
               </div>
 
               {/* Watermark Status Stamp */}
               <div className="py-1.5 text-center">
                 {receiptToPrint.status === "Confirmed" ? (
-                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-verified font-black text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-emerald-50">
+                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-verified font-black text-[12px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-emerald-50">
                     ✓ OFFICIAL RECEIPT — PAYMENT VERIFIED &amp; SCHEDULE CONFIRMED
                   </div>
                 ) : (
-                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-pending font-black text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-amber-50">
+                  <div className="inline-block px-3 py-1.5 rounded-xl watermark-stamp-pending font-black text-[12px] sm:text-xs uppercase tracking-wide sm:tracking-widest bg-amber-50">
                     PROVISIONAL RECEIPT — AWAITING STUDIO BANK CREDIT CHECK
                   </div>
                 )}
@@ -5296,16 +5326,16 @@ function App() {
               {/* Client & Booking Schedule Info */}
               <div className="grid grid-cols-2 gap-3 bg-zinc-50 p-3 rounded-2xl border border-zinc-200 text-xs">
                 <div className="min-w-0">
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Billed To (Client):</span>
+                  <span className="text-[12px] uppercase font-bold text-zinc-600 block mb-1">Billed To (Client):</span>
                   <p className="font-bold text-zinc-900 text-sm">{receiptToPrint.clientName}</p>
                   <p className="text-zinc-600">{receiptToPrint.clientPhone}</p>
-                  <p className="text-zinc-500">{receiptToPrint.clientEmail}</p>
+                  <p className="text-zinc-600">{receiptToPrint.clientEmail}</p>
                   {receiptToPrint.clientInstagram && receiptToPrint.clientInstagram !== "None" && (
                     <p className="text-pink-600 font-semibold">{receiptToPrint.clientInstagram}</p>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Appointment Schedule:</span>
+                  <span className="text-[12px] uppercase font-bold text-zinc-600 block mb-1">Appointment Schedule:</span>
                   <p className="font-bold text-rose-600 text-sm">{formatReadableDate(receiptToPrint.date)}</p>
                   <p className="font-semibold text-zinc-800">Time: {receiptToPrint.time}</p>
                   <p className="text-zinc-600">Mode: {receiptToPrint.deliveryMode}</p>
@@ -5315,7 +5345,7 @@ function App() {
               {/* Items Table */}
               <div className="border border-zinc-200 rounded-2xl overflow-hidden text-xs">
                 <table className="w-full text-left">
-                  <thead className="bg-zinc-100 text-zinc-700 text-[11px] font-bold uppercase">
+                  <thead className="bg-zinc-100 text-zinc-700 text-[13px] font-bold uppercase">
                     <tr>
                       <th className="px-3 py-2">Description</th>
                       <th className="px-3 py-2 text-right">Amount</th>
@@ -5325,7 +5355,7 @@ function App() {
                     <tr>
                       <td className="px-3 py-2 font-semibold text-zinc-900">
                         {receiptToPrint.serviceName}
-                        <span className="block text-[10px] text-zinc-500 font-normal">Primary Salon Service</span>
+                        <span className="block text-[12px] text-zinc-600 font-normal">Primary Salon Service</span>
                       </td>
                       <td className="px-3 py-2 text-right font-bold text-zinc-900">{formatNaira(receiptToPrint.servicePrice)}</td>
                     </tr>
@@ -5333,7 +5363,7 @@ function App() {
                       <tr>
                         <td className="px-3 py-2 text-zinc-700">
                           <span className="font-semibold">Custom Add-ons:</span>
-                          <ul className="list-disc list-inside text-[11px] text-zinc-500 mt-0.5">
+                          <ul className="list-disc list-inside text-[13px] text-zinc-600 mt-0.5">
                             {receiptToPrint.addons.map((a, idx) => (
                               <li key={idx}>{a}</li>
                             ))}
@@ -5387,20 +5417,20 @@ function App() {
                 {receiptToPrint.paymentReference && (
                   <div className="flex justify-between gap-3">
                     <span className="text-zinc-600">Transaction Reference:</span>
-                    <strong className="text-rose-600 font-mono text-[10px] text-right break-all">{receiptToPrint.paymentReference}</strong>
+                    <strong className="text-rose-700 font-mono text-[12px] text-right break-all">{receiptToPrint.paymentReference}</strong>
                   </div>
                 )}
                 <div className="flex justify-between gap-3">
                   <span className="text-zinc-600">Studio Phone / WhatsApp:</span>
                   <strong className="text-emerald-700 text-right">+234 810 002 4096</strong>
                 </div>
-                <p className="pt-2 mt-2 border-t border-rose-200/70 text-[11px] text-amber-900 font-semibold">
+                <p className="pt-2 mt-2 border-t border-rose-200/70 text-[13px] text-amber-900 font-semibold">
                   Policy Notice: Lateness attracts a fine. Please arrive on time for your scheduled appointment.
                 </p>
               </div>
 
               {/* Studio Policy Note */}
-              <div className="text-[10px] text-zinc-400 text-center border-t border-zinc-200 pt-3">
+              <div className="text-[12px] text-zinc-600 text-center border-t border-zinc-200 pt-3">
                 <p>Thank you for choosing <strong>The Damian Label</strong>! Ago Palace Way, Lagos, Nigeria.</p>
                 <p>Follow us on Instagram <strong>@the_damian_label</strong> &amp; TikTok <strong>@thedamianslabel</strong> to see our latest work.</p>
               </div>
@@ -5488,11 +5518,11 @@ function App() {
               </div>
               <div className="md:col-span-5 text-white space-y-2 sm:space-y-4 text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-2.5 flex-wrap">
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-zinc-400">
+                  <span className="text-[12px] sm:text-[13px] font-mono tracking-[0.2em] text-zinc-400">
                     {String(lightboxIndex + 1).padStart(2, "0")} / {String(STUDIO_WORK_SLIDES.length).padStart(2, "0")}
                   </span>
                   <span className="text-zinc-600">·</span>
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-rose-300">
+                  <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-rose-300">
                     {item.category}
                   </span>
                 </div>
@@ -5506,14 +5536,14 @@ function App() {
                   <button
                     type="button"
                     onClick={() => handleUseGalleryLook(item)}
-                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full gradient-babe text-white text-[11px] sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer whitespace-nowrap">
+                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full gradient-babe text-white text-[13px] sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition cursor-pointer whitespace-nowrap">
                     Book / Customize
                   </button>
                   <a
                     href={`https://wa.me/2348100024096?text=${waText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap">
+                    className="w-full py-2.5 sm:py-3 px-3 sm:px-6 rounded-full bg-[#25D366] hover:bg-[#1fb959] text-white text-[13px] sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap">
                     <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current flex-shrink-0" />
                     <span>Ask on WhatsApp</span>
                   </a>
@@ -5537,7 +5567,7 @@ function App() {
               ✕
             </button>
 
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-rose-500 block mb-1">
+            <span className="text-[13px] font-bold uppercase tracking-[0.22em] text-rose-700 block mb-1">
               The Damian Label
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 font-serif-lux mb-1.5">
@@ -5559,10 +5589,10 @@ function App() {
 
               {/* Rotating Wheel Container */}
               <div 
+                ref={wheelRef}
                 className="w-full h-full rounded-full border-[6px] border-zinc-900 shadow-2xl overflow-hidden relative ring-4 ring-rose-100"
                 style={{
                   transform: `rotate(${wheelRotation}deg)`,
-                  transition: isSpinning ? "transform 3.8s cubic-bezier(0.15, 0.9, 0.25, 1)" : "none",
                   boxShadow: "0 16px 45px rgba(24, 24, 27, 0.28)"
                 }}>
                 <svg viewBox="0 0 100 100" className="w-full h-full block">
@@ -5641,7 +5671,7 @@ function App() {
 
                 {/* Center Hub */}
                 <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center">
-                  <img src="/logo-mark.webp" alt="" className="w-9 h-9 sm:w-10 sm:h-10" />
+                  <img src="/logo.webp?v=2" alt="" className="w-9 h-9 sm:w-10 sm:h-10" />
                 </div>
               </div>
             </div>
@@ -5650,15 +5680,15 @@ function App() {
             <div className="grid grid-cols-3 gap-2 mb-5 max-w-md mx-auto">
               <div className="py-2 px-2 rounded-xl bg-rose-50 border border-rose-200">
                 <p className="text-xs sm:text-sm font-black text-rose-700 leading-tight">₦1,000 OFF</p>
-                <p className="text-[10px] text-zinc-500 mt-0.5">Discount</p>
+                <p className="text-[12px] text-zinc-600 mt-0.5">Discount</p>
               </div>
               <div className="py-2 px-2 rounded-xl bg-fuchsia-50 border border-fuchsia-200">
                 <p className="text-xs sm:text-sm font-black text-fuchsia-700 leading-tight">₦2,000 OFF</p>
-                <p className="text-[10px] text-zinc-500 mt-0.5">Rare Win</p>
+                <p className="text-[12px] text-zinc-600 mt-0.5">Rare Win</p>
               </div>
               <div className="py-2 px-2 rounded-xl bg-zinc-900 border border-zinc-800">
                 <p className="text-xs sm:text-sm font-black text-amber-300 leading-tight">15% OFF</p>
-                <p className="text-[10px] text-zinc-300 mt-0.5">Jackpot</p>
+                <p className="text-[12px] text-zinc-300 mt-0.5">Jackpot</p>
               </div>
             </div>
 
@@ -5666,7 +5696,7 @@ function App() {
             {wonWheelPrize ? (
               wonWheelPrize.isDiscount ? (
                 <div className="space-y-3 bg-rose-50/90 p-4 rounded-2xl border border-rose-300">
-                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-rose-600 mb-1">Winner</p>
+                  <p className="text-[13px] font-black uppercase tracking-[0.2em] text-rose-700 mb-1">Winner</p>
                   <h4 className="text-lg font-black text-rose-600 font-serif-lux">
                     JACKPOT WINNER: {wonWheelPrize.label}!
                   </h4>
@@ -5674,12 +5704,12 @@ function App() {
                     {wonWheelPrize.desc}
                   </p>
                   <div className="bg-white p-2 rounded-xl border border-rose-200 flex items-center justify-center gap-2">
-                    <span className="text-xs text-zinc-500 font-bold">PROMO CODE:</span>
+                    <span className="text-xs text-zinc-600 font-bold">PROMO CODE:</span>
                     <strong className="font-mono text-sm text-rose-600 font-black tracking-wider bg-rose-50 px-2.5 py-0.5 rounded border border-rose-200">
                       {wonWheelPrize.promo.code}
                     </strong>
                   </div>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[13px] text-zinc-600">
                     Works for one booking within {wonWheelPrize.promo.validDays} days. Save a copy of this code.
                   </p>
                   <button
@@ -5689,13 +5719,13 @@ function App() {
                     className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
                     Claim &amp; Apply Discount to Booking 
                   </button>
-                  <p className="text-[11px] text-zinc-500 font-medium">
+                  <p className="text-[13px] text-zinc-600 font-medium">
                     {spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout" : "You have 1 spin remaining! You can spin again or claim this code now "}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3 bg-zinc-50 p-4 rounded-2xl border border-zinc-200">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-1">Result</p>
+                  <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-1">Result</p>
                   <h4 className="text-base font-black text-zinc-900 font-serif-lux">
                     {wonWheelPrize.label}
                   </h4>
@@ -5711,7 +5741,7 @@ function App() {
                         Spin Again (1 Spin Left) 
                       </button>
                     ) : (
-                      <div className="flex-1 py-2.5 px-3 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1">
+                      <div className="flex-1 py-2.5 px-3 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-bold text-amber-800 flex items-center justify-center gap-1">
                         <span>2 of 2 Spins Used Today</span>
                       </div>
                     )}
@@ -5724,7 +5754,7 @@ function App() {
                     </button>
                   </div>
                   {spinCount >= 2 && (
-                    <p className="text-[11px] text-zinc-500 italic mt-1">
+                    <p className="text-[13px] text-zinc-600 italic mt-1">
                       You've used both of your spins for today. Come back tomorrow for 2 more, or book your appointment directly. 
                     </p>
                   )}
@@ -5732,7 +5762,7 @@ function App() {
               )
             ) : spinCount >= 2 ? (
               <div className="space-y-3 bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700 mb-1">Limit Reached</p>
+                <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-amber-700 mb-1">Limit Reached</p>
                 <h4 className="text-sm font-black text-amber-900 font-serif-lux">
                   2 of 2 Daily Spins Used!
                 </h4>
@@ -5771,30 +5801,6 @@ function App() {
         </div>
       )}
 
-      {/* 19. LIVE LAGOS SOCIAL PROOF ACTIVITY TICKER */}
-      {isSocialProofVisible && (
-        <div 
-          onClick={() => bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" })}
-          style={{
-            background: 'rgba(255, 255, 255, 0.95)',
-            backdropFilter: 'blur(12px)',
-            border: '1.5px solid rgba(251, 113, 133, 0.4)',
-            boxShadow: '0 8px 25px rgba(0, 0, 0, 0.08)'
-          }}
-          className="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-30 hidden lg:flex items-center gap-2.5 px-4 py-2 rounded-full text-xs transition-all shadow-lg cursor-pointer hover:scale-105">
-          <span className="text-zinc-700 font-medium">
-            <strong className="text-zinc-900 font-bold">{SOCIAL_PROOF_EVENTS[socialProofIndex].client}</strong> from {SOCIAL_PROOF_EVENTS[socialProofIndex].area} booked <span className="text-rose-600 font-bold">{SOCIAL_PROOF_EVENTS[socialProofIndex].service}</span>
-          </span>
-          <span className="text-[10px] text-zinc-400 font-mono">({SOCIAL_PROOF_EVENTS[socialProofIndex].time})</span>
-          <button 
-            type="button"
-            onClick={(e) => { e.stopPropagation(); setIsSocialProofVisible(false); }}
-            className="text-zinc-400 hover:text-zinc-700 ml-1 text-xs cursor-pointer">
-            ✕
-          </button>
-        </div>
-      )}
-
       {/* 20. MOBILE STICKY QUICK-BOOKING BAR */}
       {showMobileStickyBar && (
         <div 
@@ -5805,10 +5811,10 @@ function App() {
           }}
           className="mobile-booking-bar fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-rose-200 px-4 py-2 flex items-center justify-between transition-all">
           <div className="flex items-center gap-2">
-            <img src="/logo-mark.webp" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
+            <img src="/logo.webp?v=2" alt="" className="w-8 h-8 rounded-[25%] flex-shrink-0" />
             <div>
               <p className="text-xs font-black text-zinc-900 leading-tight">The Damian Label</p>
-              <p className="text-[10px] text-rose-500 font-bold">Ago Palace Way, Lagos</p>
+              <p className="text-[12px] text-rose-700 font-bold">Ago Palace Way, Lagos</p>
             </div>
           </div>
 

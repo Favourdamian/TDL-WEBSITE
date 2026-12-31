@@ -11,7 +11,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(images/.*|.*\\.(?:mp3|webp|jpg|png|svg|ico))",
+      "source": "/(images/.*|.*\\.(?:mp3|webp|mp4|jpg|png|svg|ico))",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
     },
     {

@@ -453,6 +453,7 @@ Sparkle Cursor Particles
     backdrop-filter: none !important;
   }
   #printable-receipt-modal {
+    zoom: 0.8; /* keeps the larger screen text on one sheet, down to A5 */
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -574,6 +575,12 @@ select {
 /* The header scrolls away while typing, so it cannot cover the field on a small screen */
 .keyboard-open .site-header {
   position: static;
+}
+
+/* Otherwise the browser glides the page on every letter typed */
+.keyboard-open,
+.keyboard-open body {
+  scroll-behavior: auto;
 }
 
 .keyboard-open .mobile-booking-bar {
