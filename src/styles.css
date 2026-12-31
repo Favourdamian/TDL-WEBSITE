@@ -597,3 +597,51 @@ select {
   max-height: 100%;
   overflow-y: auto;
 }
+
+/* ==========================================
+   SPIN WHEEL POP-UP: always fits one screen
+   ========================================== */
+/* The text keeps its size and the wheel shrinks into the space that is left */
+.spin-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 100%;
+}
+
+.spin-head,
+.spin-foot {
+  flex: none;
+  width: 100%;
+}
+
+.spin-wheel {
+  flex: 0 1 min(82vw, 370px);
+  min-height: 72px;
+  aspect-ratio: 1;
+  margin: 22px auto 16px;
+}
+
+/* Phone held sideways: wheel on the left, everything else on the right */
+@media (orientation: landscape) and (max-height: 520px) {
+  .fixed > .spin-modal {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 20px;
+    max-width: 720px;
+    padding: 10px 20px;
+  }
+
+  .spin-modal .spin-wheel {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: min(100vh - 90px, 320px);
+    margin: 16px 0 4px;
+  }
+
+  .spin-modal .spin-head { grid-column: 2; align-self: end; margin-bottom: 8px; }
+  .spin-modal .spin-foot { grid-column: 2; align-self: start; }
+  .spin-modal .spin-foot > div:not(.spin-strip) { padding: 6px 12px; }
+  .spin-modal .spin-brand { display: none; }
+  .spin-modal .spin-title { font-size: 1.15rem; padding: 0 36px; }
+}

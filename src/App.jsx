@@ -1102,7 +1102,7 @@ function App() {
       if (prize.isDiscount) {
         playCuteGirlySound();
         triggerConfetti();
-        showToast(`JACKPOT WINNER: ${prize.label}! ${prize.desc}`, "success");
+        showToast(`${prize.desc}`, "success");
       } else {
         playCuteBubblePop();
         if (nextCount >= 2) {
@@ -5566,7 +5566,7 @@ function App() {
       {/* 18. LUCKY SLAY FORTUNE WHEEL MODAL */}
       {isSpinWheelOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
-          <div className="bg-white p-5 sm:p-8 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center my-auto max-h-[95vh] overflow-y-auto overflow-x-hidden">
+          <div className="bg-white spin-modal p-4 sm:p-6 rounded-[32px] max-w-xl w-full border border-rose-200/80 shadow-2xl relative text-center overflow-y-auto overflow-x-hidden">
             
             {/* Close Button */}
             <button 
@@ -5576,20 +5576,22 @@ function App() {
               ✕
             </button>
 
-            <span className="text-[13px] font-bold uppercase tracking-[0.22em] text-rose-700 block mb-1">
+            <div className="spin-head">
+            <span className="spin-brand text-[13px] font-bold uppercase tracking-[0.22em] text-rose-700 block mb-1">
               The Damian Label
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 font-serif-lux mb-1.5">
+            <h3 className="spin-title text-[clamp(1.1rem,5.4vw,1.75rem)] leading-tight px-6 font-black text-zinc-900 font-serif-lux mb-1.5">
               Spin &amp; Win Studio Discounts
             </h3>
             
             {/* Spin Counter Status Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
               <span>{spinCount === 0 ? "2 Spins Available Today" : spinCount === 1 ? "1 Final Spin Remaining Today" : "2 of 2 Daily Spins Used"}</span>
+            </div>
             </div>
 
             {/* Visual Spinning Wheel — Large & High-Readability */}
-            <div className="relative w-[min(82vw,370px)] h-[min(82vw,370px)] mx-auto mb-5 mt-3 flex items-center justify-center">
+            <div className="spin-wheel relative flex items-center justify-center">
               {/* Top Pointer Arrow (Centered at 12 o'clock) */}
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none drop-shadow-xl">
                 <div className="w-4 h-4 rounded-full bg-zinc-900 border-2 border-white shadow-md -mb-1.5 z-10"></div>
@@ -5597,13 +5599,12 @@ function App() {
               </div>
 
               {/* Rotating Wheel Container */}
+              {/* The outer circle hides the corners of the turning square, which would make the pop-up scroll */}
+              <div className="w-full h-full rounded-full overflow-hidden ring-4 ring-rose-100 shadow-[0_16px_45px_rgba(24,24,27,0.28)]">
               <div 
                 ref={wheelRef}
-                className="w-full h-full rounded-full border-[6px] border-zinc-900 shadow-2xl overflow-hidden relative ring-4 ring-rose-100"
-                style={{
-                  transform: `rotate(${wheelRotation}deg)`,
-                  boxShadow: "0 16px 45px rgba(24, 24, 27, 0.28)"
-                }}>
+                className="w-full h-full rounded-full border-[6px] border-zinc-900 overflow-hidden relative"
+                style={{ transform: `rotate(${wheelRotation}deg)` }}>
                 <svg viewBox="0 0 100 100" className="w-full h-full block">
                   {WHEEL_PRIZES.map((prize, idx) => {
                     const sector = 360 / WHEEL_PRIZES.length;
@@ -5679,14 +5680,16 @@ function App() {
                 </svg>
 
                 {/* Center Hub */}
-                <div className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-4 border-zinc-900 shadow-xl flex items-center justify-center">
-                  <img src="/logo.webp?v=2" alt="" className="w-9 h-9 sm:w-10 sm:h-10" />
+                <div className="absolute inset-0 m-auto w-[18%] h-[18%] rounded-full bg-white border-[3px] border-zinc-900 shadow-xl flex items-center justify-center">
+                  <img src="/logo.webp?v=2" alt="" className="w-[78%] h-[78%]" />
                 </div>
+              </div>
               </div>
             </div>
 
-            {/* Clear Discount Prizes Strip */}
-            <div className="grid grid-cols-3 gap-2 mb-5 max-w-md mx-auto">
+            <div className="spin-foot">
+            {/* Clear Discount Prizes Strip, replaced by the result after a spin */}
+            {!wonWheelPrize && spinCount < 2 && <div className="spin-strip grid grid-cols-3 gap-2 mb-3 max-w-md mx-auto">
               <div className="py-2 px-2 rounded-xl bg-rose-50 border border-rose-200">
                 <p className="text-xs sm:text-sm font-black text-rose-700 leading-tight">₦1,000 OFF</p>
                 <p className="text-[12px] text-zinc-600 mt-0.5">Discount</p>
@@ -5699,19 +5702,15 @@ function App() {
                 <p className="text-xs sm:text-sm font-black text-amber-300 leading-tight">15% OFF</p>
                 <p className="text-[12px] text-zinc-300 mt-0.5">Jackpot</p>
               </div>
-            </div>
+            </div>}
 
             {/* Action / Result */}
             {wonWheelPrize ? (
               wonWheelPrize.isDiscount ? (
-                <div className="space-y-3 bg-rose-50/90 p-4 rounded-2xl border border-rose-300">
-                  <p className="text-[13px] font-black uppercase tracking-[0.2em] text-rose-700 mb-1">Winner</p>
+                <div className="space-y-2 bg-rose-50/90 p-3 rounded-2xl border border-rose-300">
                   <h4 className="text-lg font-black text-rose-600 font-serif-lux">
-                    JACKPOT WINNER: {wonWheelPrize.label}!
+                    {wonWheelPrize.id === "jackpot15" ? "JACKPOT! You won 15% OFF!" : `You won ${wonWheelPrize.label}!`}
                   </h4>
-                  <p className="text-xs text-zinc-700 font-medium">
-                    {wonWheelPrize.desc}
-                  </p>
                   <div className="bg-white p-2 rounded-xl border border-rose-200 flex items-center justify-center gap-2">
                     <span className="text-xs text-zinc-600 font-bold">PROMO CODE:</span>
                     <strong className="font-mono text-sm text-rose-600 font-black tracking-wider bg-rose-50 px-2.5 py-0.5 rounded border border-rose-200">
@@ -5726,57 +5725,48 @@ function App() {
                     onClick={handleApplyWheelPrize}
                     style={{ backgroundColor: '#e11d48' }}
                     className="w-full py-3 rounded-full text-white font-black text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
-                    Claim &amp; Apply Discount to Booking 
+                    Use My Discount
                   </button>
-                  <p className="text-[13px] text-zinc-600 font-medium">
-                    {spinCount >= 2 ? "You've completed your 2 spins today! Use your code at checkout" : "You have 1 spin remaining! You can spin again or claim this code now "}
-                  </p>
                 </div>
               ) : (
-                <div className="space-y-3 bg-zinc-50 p-4 rounded-2xl border border-zinc-200">
-                  <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-1">Result</p>
+                <div className="space-y-2 bg-zinc-50 p-3 rounded-2xl border border-zinc-200">
                   <h4 className="text-base font-black text-zinc-900 font-serif-lux">
                     {wonWheelPrize.label}
                   </h4>
                   <p className="text-xs text-zinc-600">
                     {wonWheelPrize.desc}
                   </p>
-                  <div className="pt-1 flex flex-col sm:flex-row gap-2">
-                    {spinCount < 2 ? (
+                  <div className="pt-1 flex gap-2">
+                    {spinCount < 2 && (
                       <button
                         type="button"
                         onClick={() => { setWonWheelPrize(null); handleSpinWheel(); }}
                         className="flex-1 py-2.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer">
-                        Spin Again (1 Spin Left) 
+                        Spin Again
                       </button>
-                    ) : (
-                      <div className="flex-1 py-2.5 px-3 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-bold text-amber-800 flex items-center justify-center gap-1">
-                        <span>2 of 2 Spins Used Today</span>
-                      </div>
                     )}
                     <button
                       type="button"
                       onClick={() => { setIsSpinWheelOpen(false); bookingSectionRef.current?.scrollIntoView({ behavior: "smooth" }); }}
                       style={{ backgroundColor: '#e11d48' }}
-                      className="flex-1 py-2.5 rounded-full text-white font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition cursor-pointer">
+                      className="flex-1 py-2.5 rounded-full px-2 text-white font-bold text-xs shadow-md hover:scale-105 active:scale-95 transition cursor-pointer">
                       Book Appointment 
                     </button>
                   </div>
                   {spinCount >= 2 && (
                     <p className="text-[13px] text-zinc-600 italic mt-1">
-                      You've used both of your spins for today. Come back tomorrow for 2 more, or book your appointment directly. 
+                      Come back tomorrow for 2 more spins.
                     </p>
                   )}
                 </div>
               )
             ) : spinCount >= 2 ? (
-              <div className="space-y-3 bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
-                <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-amber-700 mb-1">Limit Reached</p>
+              <div className="space-y-2 bg-amber-50/80 p-3 rounded-2xl border border-amber-200">
                 <h4 className="text-sm font-black text-amber-900 font-serif-lux">
                   2 of 2 Daily Spins Used!
                 </h4>
                 <p className="text-xs text-zinc-600">
-                  You've used both of your spins for today. Come back tomorrow to spin again, or book your appointment right now. 
+                  Come back tomorrow to spin again, or book your appointment now.
                 </p>
                 <button
                   type="button"
@@ -5805,6 +5795,7 @@ function App() {
                   : "SPIN FOR DISCOUNT"}
               </button>
             )}
+            </div>
 
           </div>
         </div>
