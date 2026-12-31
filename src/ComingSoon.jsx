@@ -91,8 +91,15 @@ export default function ComingSoon({ onLaunch }) {
                 href="https://www.instagram.com/the_damian_label"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-white border border-rose-200 hover:border-rose-400 text-zinc-900 font-bold text-sm transition">
+                className="min-w-[188px] text-center px-5 py-3.5 rounded-full bg-white border border-rose-200 hover:border-rose-400 text-zinc-900 font-bold text-sm transition">
                 Follow on Instagram
+              </a>
+              <a
+                href="https://www.tiktok.com/@thedamianslabel"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-[188px] text-center px-5 py-3.5 rounded-full bg-white border border-rose-200 hover:border-rose-400 text-zinc-900 font-bold text-sm transition">
+                Follow on TikTok
               </a>
             </div>
           </div>
