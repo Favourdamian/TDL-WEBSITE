@@ -16,7 +16,7 @@ Website, booking system and owner portal for **The Damian Label**, a hair and na
 
 - Service pricelist with per-finger nail design add-ons
 - Three-step booking: service, date and time, then payment
-- ₦5,000 deposit or full payment, through Paystack or bank transfer
+- ₦5,000 deposit or full payment, through Paystack (a processing fee is added to the customer's total) or bank transfer
 - Printable receipt, Google Calendar link and WhatsApp summary
 - Custom order form with up to 6 reference photos, sent through WhatsApp
 - Before/after comparisons, work gallery, FAQ and aftercare guide

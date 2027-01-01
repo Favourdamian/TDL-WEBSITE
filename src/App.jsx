@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, calculateTotals, formatNaira, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
+import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, calculateTotals, formatNaira, paystackFee, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
 import { callApi } from './api.js';
 import * as owner from './owner.js';
 import { markOwnerDevice } from './visits.js';
@@ -1516,6 +1516,7 @@ function App() {
     () => calculateTotals({ service: selectedService, addons: selectedAddons, promo: appliedPromo, paymentOption }),
     [selectedService, selectedAddons, appliedPromo, paymentOption]
   );
+  const onlineFee = paymentMethod === "paystack" ? paystackFee(totals.amountToPayNow) : 0;
 
   const handleSelectService = (service) => {
     setSelectedService(service);
@@ -3422,6 +3423,7 @@ function App() {
                             <span className="text-[12px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Instant</span>
                           </div>
                           <p className="text-xs text-zinc-600">Pay instantly with Nigerian Debit Cards (Mastercard, Visa, Verve), Bank Transfer, or USSD.</p>
+                          {totals.amountToPayNow > 0 && <p className="text-xs text-zinc-600 mt-1">Processing fee: <strong className="text-zinc-800">{formatNaira(paystackFee(totals.amountToPayNow))}</strong></p>}
                         </div>}
 
                         {/* Option B: Direct Bank Transfer */}
@@ -3437,6 +3439,7 @@ function App() {
                             <span className="text-[12px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Studio Bank</span>
                           </div>
                           <p className="text-xs text-zinc-600">Transfer directly to our Moniepoint studio account and share proof via WhatsApp.</p>
+                          {paystackEnabled && <p className="text-xs text-zinc-600 mt-1">No extra charge</p>}
                         </div>
                       </div>
 
@@ -3479,7 +3482,7 @@ function App() {
 
                     <label className="flex items-start gap-3 cursor-pointer text-xs text-zinc-700 p-4 rounded-2xl bg-white border-2 border-rose-300">
                       <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="w-6 h-6 flex-shrink-0 accent-rose-600 cursor-pointer" />
-                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow)}</strong> confirms and locks my slot with The Damian Label, that <strong>lateness attracts a fine</strong>, and that there is <strong>no refund if I cancel less than 48 hours before my appointment</strong>. See how we use your details in our <a href="/privacy.html" target="_blank" className="underline font-semibold text-rose-700">privacy note</a>.</span>
+                      <span>I understand that online payment of <strong>{formatNaira(totals.amountToPayNow + onlineFee)}</strong> confirms and locks my slot with The Damian Label, that <strong>lateness attracts a fine</strong>, and that there is <strong>no refund if I cancel less than 48 hours before my appointment</strong>. See how we use your details in our <a href="/privacy.html" target="_blank" className="underline font-semibold text-rose-700">privacy note</a>.</span>
                     </label>
 
                     <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
@@ -3501,7 +3504,7 @@ function App() {
                           <span>{paymentMethod === "paystack" ? "Connecting Paystack..." : "Submitting..."}</span>
                         ) : paymentMethod === "paystack" ? (
                           <>
-                            <span>Pay {formatNaira(totals.amountToPayNow)} Online via Paystack</span>
+                            <span>Pay {formatNaira(totals.amountToPayNow + onlineFee)} Online via Paystack</span>
                           </>
                         ) : (
                           <>
@@ -3579,9 +3582,21 @@ function App() {
                   </div>
 
                   <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 mt-3 text-xs">
+                    {onlineFee > 0 && (
+                      <div className="text-[13px] text-zinc-600 pb-1.5 mb-1.5 border-b border-emerald-200 space-y-0.5">
+                        <div className="flex justify-between">
+                          <span>{paymentOption === "deposit" ? "Deposit:" : "Full payment:"}</span>
+                          <span className="font-bold text-zinc-800">{formatNaira(totals.amountToPayNow)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Processing fee:</span>
+                          <span className="font-bold text-zinc-800">{formatNaira(onlineFee)}</span>
+                        </div>
+                      </div>
+                    )}
                     <div className="flex justify-between font-black text-emerald-900 mb-1">
                       <span>Amount Due Today:</span>
-                      <span className="text-emerald-700 text-sm">{formatNaira(totals.amountToPayNow)}</span>
+                      <span className="text-emerald-700 text-sm">{formatNaira(totals.amountToPayNow + onlineFee)}</span>
                     </div>
                     {paymentOption === "deposit" && (
                       <div className="flex justify-between text-[13px] text-zinc-600 pt-1 border-t border-emerald-200">

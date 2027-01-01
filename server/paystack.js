@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { paystackFee } from "../shared/catalog.js";
 import { fromRow } from "../shared/rows.js";
 import { rpc } from "./db.js";
 import { queueBookingEmails } from "./email.js";
@@ -25,11 +26,12 @@ async function call(path, body) {
 export async function startPayment({ booking, callbackUrl }) {
   const data = await call("/initialize", {
     email: booking.clientEmail,
-    amount: booking.depositPaid * 100, // kobo
+    amount: (booking.depositPaid + paystackFee(booking.depositPaid)) * 100, // kobo
     currency: "NGN",
     reference: booking.paymentReference,
     callback_url: callbackUrl,
     metadata: {
+      booking_amount: booking.depositPaid, // what counts towards the booking, without the fee
       custom_fields: [
         { display_name: "Customer Name", variable_name: "customer_name", value: booking.clientName },
         { display_name: "Service", variable_name: "service", value: booking.serviceName },
@@ -45,7 +47,8 @@ export async function startPayment({ booking, callbackUrl }) {
 export async function settlePayment(reference) {
   const tx = await call(`/verify/${encodeURIComponent(reference)}`);
   if (tx.status === "success" && tx.currency === "NGN" && tx.reference === reference) {
-    const row = await rpc("api_mark_paid", { p_reference: reference, p_amount: Math.floor(tx.amount / 100) });
+    const paid = Math.floor(tx.amount / 100);
+    const row = await rpc("api_mark_paid", { p_reference: reference, p_amount: Math.min(paid, Number(tx.metadata?.booking_amount) || paid) });
     if (row) queueBookingEmails(fromRow(row));
   } else if (tx.status === "success") {
     console.error(`Paystack payment ${reference} succeeded but did not match the order; check it by hand`);

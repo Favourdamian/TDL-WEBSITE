@@ -189,6 +189,14 @@ export function calculateTotals({ service, addons, promo, paymentOption }) {
   return { servicePrice, addonsPrice, subtotal, discount, finalTotal, deposit, dueAtSalon, amountToPayNow };
 }
 
+// What to add to a Paystack payment so the studio still receives the full amount.
+// Paystack keeps 1.5% + ₦100 of a Nigerian payment: no ₦100 under ₦2,500, never more than ₦2,000.
+export function paystackFee(amount) {
+  const small = amount / 0.985;
+  const total = small < 2500 ? small : (amount + 100) / 0.985;
+  return Math.min(2000, Math.ceil(total) - amount);
+}
+
 // Any way a customer writes a Nigerian number -> the 234... form WhatsApp links need
 export function toWhatsAppNumber(phone) {
   return "234" + phone.replace(/\D/g, "").replace(/^(00)?234/, "").replace(/^0/, "");

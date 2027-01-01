@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
 import { drawSlice, newPromoCode } from "../server/wheel.js";
-import { toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
+import { paystackFee, toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
 import { OWNER, PUBLISHABLE, SECRET, STRANGER, startFakeSupabase, tokenFor } from "./fake-supabase.js";
 
 const realFetch = globalThis.fetch;
@@ -29,7 +29,7 @@ before(async () => {
     }
     if (target.endsWith("/transaction/initialize")) {
       const body = JSON.parse(init.body);
-      paystack[body.reference] = { status: "abandoned", currency: "NGN", reference: body.reference, amount: body.amount, callback: body.callback_url };
+      paystack[body.reference] = { status: "abandoned", currency: "NGN", reference: body.reference, amount: body.amount, metadata: body.metadata, callback: body.callback_url };
       return Response.json({ status: true, data: { authorization_url: `https://checkout.paystack.com/${body.reference}` } });
     }
     if (target.includes("/transaction/verify/")) return Response.json({ status: true, data: paystack[target.split("/").pop()] });
@@ -135,7 +135,7 @@ test("closed days, blocked dates and paused bookings are enforced", async () => 
 
 test("Paystack order counts only after Paystack confirms it, and only once", async () => {
   const reference = await startPaystackOrder();
-  assert.equal(paystack[reference].amount, 500000);
+  assert.equal(paystack[reference].amount, 517800); // the ₦5,000 deposit plus Paystack's charge
   assert.equal(paystack[reference].callback, "https://tdl.test/");
   assert.deepEqual((await post(api.verify, { reference })).body, { paid: false, paymentState: "abandoned" });
   assert.equal((await rows())[0].status, "Awaiting Payment");
@@ -146,6 +146,22 @@ test("Paystack order counts only after Paystack confirms it, and only once", asy
   assert.equal(a.body.paid && b.body.paid, true);
   assert.equal(a.body.booking.amountPaidOnline, 5000);
   assert.equal(emails.length, 1);
+});
+
+test("the Paystack charge leaves the studio with the full amount", () => {
+  const kept = (paid) => Math.min(2000, paid * 0.015 + (paid >= 2500 ? 100 : 0));
+  for (let amount = 100; amount <= 300000; amount += 50) {
+    const paid = amount + paystackFee(amount);
+    assert.ok(paid - kept(paid) >= amount, `short at ${amount}`);
+    assert.ok(paid - kept(paid) < amount + 2, `too much at ${amount}`);
+  }
+  assert.equal(paystackFee(0), 0);
+});
+
+test("a Paystack payment started before the charge was added still counts", async () => {
+  const reference = await startPaystackOrder();
+  Object.assign(paystack[reference], { status: "success", amount: 500000, metadata: "" });
+  assert.equal((await post(api.verify, { reference })).body.booking.amountPaidOnline, 5000);
 });
 
 test("an underpaid or wrong-currency payment is not accepted", async () => {
