@@ -384,6 +384,8 @@ function App() {
 
   // Studio Background Music State - plays very faintly as subtle ambient sound (no bottom-left widget)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const [musicOff, setMusicOff] = useState(null); // the owner's switch for everyone; null until the website has checked it
+  const mutedByVisitorRef = useRef(false);
   const [musicVolume, setMusicVolume] = useState(0.02);
   const [isMusicMinimized, setIsMusicMinimized] = useState(() => {
     try {
@@ -840,7 +842,8 @@ function App() {
   const toggleMusicPlay = () => {
     playCuteBubblePop();
     const audio = musicAudioRef.current;
-    if (!audio) return;
+    if (!audio || musicOff) return;
+    mutedByVisitorRef.current = isPlayingMusic;
     if (isPlayingMusic) {
       audio.pause();
       setIsPlayingMusic(false);
@@ -911,24 +914,49 @@ function App() {
     audio.src = musicTrack;
     audio.loop = true;
     audio.volume = musicVolume;
+  }, []);
+
+  // Starts the music, or stops it for everyone when the owner has switched it off
+  useEffect(() => {
+    if (musicOff === null) return;
+    const audio = musicAudioRef.current;
+    if (musicOff) {
+      audio.pause();
+      setIsPlayingMusic(false);
+    }
 
     // Browsers only allow sound after a tap, click or key press. Keep trying until it starts.
     const events = ["click", "touchend", "keydown", "scroll"];
     const stopListening = () => events.forEach(ev => window.removeEventListener(ev, startSound));
     let starting = false;
+    let stopped = false;
     const startSound = () => {
       if (starting || navigator.userActivation?.hasBeenActive === false) return;
       starting = true;
-      const wasPaused = audio.paused; // false if the visitor just pressed Play
-      (wasPaused ? audio.play() : Promise.resolve()).then(() => {
+      const shouldStart = audio.paused && !musicOff && !mutedByVisitorRef.current;
+      (shouldStart ? audio.play() : Promise.resolve()).then(() => {
+        if (shouldStart && stopped) audio.pause(); // switched off while it was still loading
         stopListening();
         setIsPlayingMusic(!audio.paused);
         setTimeout(() => { effectsReadyRef.current = true; }, 1000); // so the first tap itself stays silent
       }).catch(() => { starting = false; });
     };
     events.forEach(ev => window.addEventListener(ev, startSound, { passive: true }));
-    return stopListening;
-  }, []);
+    if (effectsReadyRef.current) startSound(); // switched back on while the page was open
+    return () => { stopped = true; stopListening(); };
+  }, [musicOff]);
+
+  // Notices within a minute when the owner switches the music on or off
+  useEffect(() => {
+    if (isOwnerAuthenticated) return; // the portal keeps its own copy of the settings
+    const check = () => {
+      if (document.visibilityState !== "visible") return;
+      callApi("settings").then(s => setMusicOff(s.availability.musicOff === true)).catch(() => {});
+    };
+    const timer = setInterval(check, 60_000);
+    document.addEventListener("visibilitychange", check);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", check); };
+  }, [isOwnerAuthenticated]);
 
   // ==========================================
   // SCROLL-REVEAL OBSERVER (sections fade/slide up on enter)
@@ -1243,6 +1271,7 @@ function App() {
     owner.fetchSettings().then(settings => {
       if (ended) return;
       setAvailability(settings.availability);
+      setMusicOff(settings.availability.musicOff === true);
       setBankDetails(settings.bankDetails);
       setEmailSettings({ enabled: settings.emailEnabled, ownerEmail: settings.ownerEmail });
     }).catch(err => showToast(`Could not load settings: ${err.message}`, "warning"));
@@ -1337,10 +1366,14 @@ function App() {
 
     callApi("settings").then(settings => {
       setAvailability(settings.availability);
+      setMusicOff(settings.availability.musicOff === true);
       setBankDetails(settings.bankDetails);
       setPaystackEnabled(settings.paystackEnabled);
       if (!settings.paystackEnabled) setPaymentMethod("bank_transfer");
-    }).catch(err => console.warn("Studio settings unavailable:", err));
+    }).catch(err => {
+      console.warn("Studio settings unavailable:", err);
+      setMusicOff(off => off ?? false);
+    });
 
     // Coming back from the Paystack payment page
     const reference = new URLSearchParams(window.location.search).get("reference");
@@ -1379,15 +1412,24 @@ function App() {
 
   // Shows the change at once and saves one at a time, so quick clicks on several days all count
   const availabilitySaves = useRef(Promise.resolve());
-  const updateAvailability = (newAvail) => {
+  const updateAvailability = (newAvail, message = "Studio availability updated!") => {
     setAvailability(newAvail);
     availabilitySaves.current = availabilitySaves.current.then(async () => {
-      if (await saveOwnerSettings({ availability: newAvail }, "Studio availability updated!")) return;
+      if (await saveOwnerSettings({ availability: newAvail }, message)) return;
       // Not saved: go back to what the database holds
       try {
-        setAvailability((await owner.fetchSettings()).availability);
+        const saved = (await owner.fetchSettings()).availability;
+        setAvailability(saved);
+        setMusicOff(saved.musicOff === true);
       } catch {}
     });
+  };
+
+  // Saved with the opening days, which every visitor's page already loads
+  const handleToggleMusicForEveryone = () => {
+    const off = !musicOff;
+    setMusicOff(off);
+    updateAvailability({ ...availability, musicOff: off }, off ? "Music is off for everyone" : "Music is back on for everyone");
   };
 
   const toggleWorkingDay = (dayIndex) => {
@@ -1832,7 +1874,7 @@ function App() {
               </a>
 
               {/* Studio Ambient Music Play/Pause Toggle */}
-              <button 
+              {!musicOff && <button 
                 type="button"
                 onClick={toggleMusicPlay} 
                 style={{
@@ -1846,7 +1888,7 @@ function App() {
                 title={isPlayingMusic ? "Ambient Music On (Click to Mute)" : "Play Ambient Music"}
                 aria-label={isPlayingMusic ? "Mute ambient music" : "Play ambient music"}>
                 {isPlayingMusic ? <VolumeOnIcon className="w-4 h-4" />:<VolumeOffIcon className="w-4 h-4" />}
-              </button>
+              </button>}
 
               {/* Book Appointment - Solid Hot Pink */}
               <button 
@@ -2012,7 +2054,7 @@ function App() {
               </div>
 
               {/* Mobile Audio Controls */}
-              <div className="pt-3 border-t border-rose-100 flex items-center justify-end text-xs text-zinc-700">
+              {!musicOff && <div className="pt-3 border-t border-rose-100 flex items-center justify-end text-xs text-zinc-700">
                 <button 
                   type="button"
                   onClick={toggleMusicPlay}
@@ -2020,7 +2062,7 @@ function App() {
                   {isPlayingMusic ? <VolumeOnIcon className="w-3.5 h-3.5 text-rose-600" />:<VolumeOffIcon className="w-3.5 h-3.5 text-zinc-600" />}
                   <span>{isPlayingMusic ? "Mute Ambient Audio" : "Play Ambient Audio"}</span>
                 </button>
-              </div>
+              </div>}
             </div>
           )}
         </header>
@@ -3983,8 +4025,8 @@ function App() {
               href={buildOwnerBookingWhatsAppUrl(confirmedBooking)} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="w-full mb-2 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              className="w-full mb-2 px-4 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1fb959] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
+              <WhatsAppIcon className="flex-shrink-0 w-4 h-4 fill-current" />
               <span>Send Booking &amp; Proof on WhatsApp (+234 810 002 4096)</span>
             </a>
 
@@ -5237,11 +5279,31 @@ function App() {
                   </div>
                 </div>
 
+                {/* One switch for the music every visitor hears */}
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-bold text-zinc-900 text-sm">Website music for everyone</p>
+                    <p className="text-[13px] text-zinc-700 mt-0.5">
+                      {musicOff ? "Off. No visitor hears music until you switch it back on." : "On. Visitors hear music when they start using the website."}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={!musicOff}
+                    aria-label="Website music for everyone"
+                    disabled={musicOff === null}
+                    onClick={handleToggleMusicForEveryone}
+                    className={`relative w-14 h-8 rounded-full flex-shrink-0 transition cursor-pointer disabled:opacity-50 ${musicOff ? "bg-zinc-400" : "bg-emerald-600"}`}>
+                    <span className={`absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow transition-transform ${musicOff ? "" : "translate-x-6"}`} />
+                  </button>
+                </div>
+
                 {/* Private Ambient Music Control (hidden from bottom-left of public site) */}
-                <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs space-y-3">
+                {!musicOff && <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="font-bold text-zinc-900">Ambient Background Music</p>
+                      <p className="font-bold text-zinc-900">Music on this device only</p>
                       <p className="text-zinc-600 truncate max-w-xs">{musicTrackTitle}</p>
                     </div>
                     <button
@@ -5253,7 +5315,7 @@ function App() {
                       {isPlayingMusic ? "Mute" : "Play"}
                     </button>
                   </div>
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-200">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-200">
                     <div className="flex items-center gap-2">
                       <span className="text-zinc-600 font-semibold">Volume ({Math.round(musicVolume * 100)}%)</span>
                       <input
@@ -5290,7 +5352,7 @@ function App() {
                       )}
                     </div>
                   </div>
-                </div>
+                </div>}
               </div>
             )}
 

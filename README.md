@@ -115,7 +115,7 @@ Customers get one email when they book and a thank-you email when you confirm th
 
 ### 7. Turn on visitor numbers
 
-In the Supabase SQL Editor, run [`supabase/migrations/20261231120000_visits.sql`](supabase/migrations/20261231120000_visits.sql). The numbers appear in the owner portal under **Visitors**. Only the live website is counted, and devices that have logged in to the portal are skipped.
+In the Supabase SQL Editor, run [`supabase/migrations/20261231120000_visits.sql`](supabase/migrations/20261231120000_visits.sql), then [`supabase/migrations/20270102000000_visitor_chart.sql`](supabase/migrations/20270102000000_visitor_chart.sql), then [`supabase/migrations/20270102120000_visit_sources.sql`](supabase/migrations/20270102120000_visit_sources.sql). The numbers appear in the owner portal under **Visitors**. Only the live website is counted, and devices that have logged in to the portal are skipped.
 
 ### 8. Move old orders
 

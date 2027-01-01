@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
 import { drawSlice, newPromoCode } from "../server/wheel.js";
 import { amountReceived, balanceLeft, paystackFee, toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
+import { visitSource } from "../src/visits.js";
 import { OWNER, PUBLISHABLE, SECRET, STRANGER, startFakeSupabase, tokenFor } from "./fake-supabase.js";
 
 const realFetch = globalThis.fetch;
@@ -395,6 +396,93 @@ test("before the database is connected, visitors get a clear message", async () 
   } finally {
     process.env.SUPABASE_SECRET_KEY = key;
   }
+});
+
+test("visits remember the app they came from and the hours", async () => {
+  const habits = (role = "authenticated", uid = OWNER.id) =>
+    supabase.run(role, uid, "select public.owner_visitor_habits(7) as s").then((r) => r[0].s);
+  const visit = (letter, source, open = true) => post(api.visit, { visitor: letter.repeat(32), open, source });
+  assert.deepEqual((await habits()).sources, []);
+  await visit("a", "direct");
+  await visit("a", "tiktok"); // a real source replaces "direct"...
+  await visit("a", "instagram"); // ...and the first one is kept
+  await visit("b", "tiktok");
+  await visit("c", "<script>");
+  await visit("d"); // a page opened before the update
+  // Visits from before this was counted are left out
+  await supabase.db.exec("insert into public.visits (day, visitor, opens) values (current_date - 2, 'old', 1)");
+
+  const { sources, hours, since } = await habits();
+  assert.deepEqual(sources, [{ source: "direct", visitors: 2 }, { source: "tiktok", visitors: 2 }]);
+  const hour = new Date(Date.now() + 3600_000).getUTCHours();
+  assert.equal(hours.length, 24);
+  assert.equal(hours[hour], 4);
+  assert.ok(since);
+  for (const [role, uid] of [["anon", null], ["authenticated", STRANGER.id]]) {
+    await assert.rejects(habits(role, uid), { code: "42501" });
+    await assert.rejects(supabase.run(role, uid, "select public.api_track_visit('x', true, 'tiktok')"), { code: "42501" });
+  }
+  await supabase.db.exec("delete from public.visits");
+});
+
+test("the app a visitor came from is recognised", () => {
+  const from = (referrer, userAgent = "Chrome", search = "") => visitSource({ search, referrer, userAgent, host: "www.thedamianlabel.com" });
+  assert.equal(from("https://www.tiktok.com/"), "tiktok");
+  assert.equal(from("", "iPhone musical_ly_2023 BytedanceWebview"), "tiktok");
+  assert.equal(from("https://l.instagram.com/?u=x"), "instagram");
+  assert.equal(from("", "iPhone Instagram 300.0"), "instagram");
+  assert.equal(from("android-app://com.whatsapp/"), "whatsapp");
+  assert.equal(from("", "Chrome", "?from=whatsapp"), "whatsapp");
+  assert.equal(from("", "Chrome", "?utm_source=ig&utm_medium=social"), "instagram");
+  assert.equal(from("https://l.facebook.com/"), "facebook");
+  assert.equal(from("https://www.google.com.ng/"), "google");
+  assert.equal(from("https://blog.example.com/"), "other");
+  for (const own of ["", "https://thedamianlabel.com/privacy.html", "https://checkout.paystack.com/abc"]) assert.equal(from(own), "direct");
+});
+
+test("the owner's music switch reaches every visitor", async () => {
+  const off = async () => (await (await api.settings(new Request("https://tdl.test/api/settings"))).json()).availability.musicOff === true;
+  const save = (sql) => supabase.run("authenticated", OWNER.id, sql);
+  assert.equal(await off(), false);
+  await save("update public.studio_settings set availability = availability || '{\"musicOff\":true}'");
+  assert.equal(await off(), true);
+  assert.equal((await post(api.bookings, order())).status, 201); // bookings still work
+  await save("update public.studio_settings set availability = availability - 'musicOff'");
+  assert.equal(await off(), false);
+});
+
+test("the visitor graph has every day, real totals and a fair comparison", async () => {
+  const chart = (days, role = "authenticated", uid = OWNER.id) =>
+    supabase.run(role, uid, `select public.owner_visitor_chart(${days}) as s`).then((r) => r[0].s);
+  const visit = (ago, letter, opens) => supabase.db.exec(`insert into public.visits (day, visitor, opens, last_seen)
+    values ((now() at time zone 'Africa/Lagos')::date - ${ago}, '${letter.repeat(32)}', ${opens}, now() - interval '${ago} days' - interval '1 hour')`);
+  const pick = ({ visitors, fresh, opens, booked }) => [visitors, fresh, opens, booked];
+
+  const empty = await chart(7);
+  assert.deepEqual([empty.since, empty.days, empty.total], [null, [], null]);
+
+  await visit(3, "a", 1);
+  await visit(1, "a", 2);
+  await visit(1, "b", 1);
+  await visit(0, "b", 5);
+  await post(api.bookings, order({ promoCode: "" }));
+
+  // Counting began 3 days ago: earlier days are left out and there is nothing to compare with
+  const week = await chart(7);
+  assert.deepEqual(week.days.map(pick), [[1, 1, 1, 0], [0, 0, 0, 0], [2, 1, 3, 0], [1, 0, 5, 1]]);
+  assert.deepEqual(pick(week.total), [2, 2, 9, 1]); // two people, though three were counted by day
+  assert.equal(week.before, null);
+  assert.equal(week.now, 0);
+  assert.equal(week.since, week.days[0].day);
+
+  const two = await chart(2);
+  assert.deepEqual(pick(two.total), [2, 1, 8, 1]);
+  assert.deepEqual(pick(two.before), [1, 1, 1, 0]);
+
+  for (const [role, uid] of [["anon", null], ["authenticated", STRANGER.id]]) {
+    await assert.rejects(chart(7, role, uid), { code: "42501" });
+  }
+  await supabase.db.exec("delete from public.visits");
 });
 
 test("visitors are counted once a day, and only the owner sees the numbers", async () => {

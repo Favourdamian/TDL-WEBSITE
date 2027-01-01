@@ -86,9 +86,14 @@ export async function fetchBookings() {
   }
 }
 
-export async function fetchVisitorStats() {
+export async function fetchVisitorChart(days) {
   const db = await getClient();
-  return check(await db.rpc("owner_visitor_stats"));
+  return check(await db.rpc("owner_visitor_chart", { p_days: days }));
+}
+
+export async function fetchVisitorHabits(days) {
+  const db = await getClient();
+  return check(await db.rpc("owner_visitor_habits", { p_days: days }));
 }
 
 export async function updateBooking(id, changes) {
