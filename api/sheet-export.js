@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { amountReceived } from "../shared/catalog.js";
 import { fromRow } from "../shared/rows.js";
 import { rpc } from "../server/db.js";
 import { PublicError, handle, json } from "../server/http.js";
@@ -37,7 +38,9 @@ const COLUMNS = [
   ["Payment Status", (b) => b.paymentStatus],
   ["Order Status", (b) => b.status],
   ["Service Completed", (b) => (b.serviceCompleted ? "Yes" : "No")],
-  ["Notes", (b) => b.notes]
+  ["Notes", (b) => b.notes],
+  ["Extra Paid (NGN)", (b) => b.extraPaid || 0],
+  ["Total Received (NGN)", amountReceived]
 ];
 
 // Read by the owner's Google Sheet (google-sheet/Code.gs)

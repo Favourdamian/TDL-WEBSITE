@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, calculateTotals, formatNaira, paystackFee, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
+import { ADDONS, DEFAULT_AVAILABILITY, DEFAULT_BANK_DETAILS, SERVICES, TIME_SLOTS, amountReceived, balanceLeft, calculateTotals, formatNaira, paystackFee, toCalendarRange, toWhatsAppNumber } from '../shared/catalog.js';
 import { callApi } from './api.js';
 import * as owner from './owner.js';
 import { markOwnerDevice } from './visits.js';
@@ -374,6 +374,7 @@ function App() {
   const [adminTab, setAdminTab] = useState("bookings"); // "bookings", "analytics", "availability", "payments", "alerts", "security"
   const [adminBookingsFilter, setAdminBookingsFilter] = useState("all"); // "all", "pending", "confirmed", "balance_due"
   const [adminSearchQuery, setAdminSearchQuery] = useState("");
+  const [extraEntry, setExtraEntry] = useState(null); // { id, amount } while adding extra money to an order
   const [analyticsView, setAnalyticsView] = useState("daily"); // "daily", "weekly", "monthly"
   const [analyticsDate, setAnalyticsDate] = useState(() => new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
   const [receiptToPrint, setReceiptToPrint] = useState(null);
@@ -1461,24 +1462,34 @@ function App() {
     }
   };
 
-  const handleDeclineBooking = (bookingId) => patchBooking(bookingId, {
-    status: "Declined",
-    paymentStatus: "Payment Not Received (Schedule Cancelled)",
-    declinedAt: new Date().toISOString()
-  }, `Order #${bookingId} marked as declined/cancelled.`, "info");
+  const handleDeclineBooking = (booking) => {
+    if (booking.status === "Confirmed" && !window.confirm(`Cancel ${booking.clientName}'s confirmed order? Its money will be taken out of your totals.`)) return;
+    patchBooking(booking.id, {
+      status: "Declined",
+      paymentStatus: "Payment Not Received (Schedule Cancelled)",
+      declinedAt: new Date().toISOString()
+    }, `Order #${booking.id} marked as declined/cancelled.`, "info");
+  };
 
-  const getCollectedAmount = (b) => {
-    if (!b || b.status === "Declined") return 0;
-    const initial = b.amountPaidOnline || b.depositPaid || 0;
-    const balance = b.balancePaid ? (b.balancePaidAmount || b.dueAtSalon || 0) : 0;
-    return initial + balance;
+  const handleDeleteBooking = async (booking) => {
+    const paidOnPaystack = booking.paymentMethod === "paystack" && booking.amountPaidOnline > 0
+      ? `\n\nThis client paid ${formatNaira(booking.amountPaidOnline)} through Paystack. Deleting the order does not refund them.`
+      : "";
+    if (!window.confirm(`Delete ${booking.clientName}'s order (#${booking.id}) for good? This cannot be undone.${paidOnPaystack}`)) return;
+    try {
+      await owner.deleteBookings([booking.id]);
+      showToast(`Order #${booking.id} deleted.`, "info");
+    } catch (err) {
+      showToast(err.message, "warning");
+    }
+    refreshBookings();
   };
 
   const handleConfirmBalance = async (bookingId, method) => {
     const booking = adminBookings.find(b => b.id === bookingId);
     const saved = await patchBooking(bookingId, {
       balancePaid: true,
-      balancePaidAmount: booking.dueAtSalon,
+      balancePaidAmount: balanceLeft(booking),
       balanceMethod: method,
       balancePaidAt: new Date().toISOString()
     }, `Balance confirmed via ${method} for #${bookingId}.`);
@@ -1491,6 +1502,18 @@ function App() {
     balanceMethod: null,
     balancePaidAt: null
   }, `Balance confirmation cleared for #${bookingId}.`, "info");
+
+  const handleSaveExtra = async (bookingId, method) => {
+    const amount = Number(extraEntry.amount);
+    const saved = await patchBooking(bookingId, { extraPaid: amount, extraMethod: method },
+      `Extra ${formatNaira(amount)} (${method}) added to #${bookingId}.`);
+    if (saved) setExtraEntry(null);
+  };
+
+  const handleRemoveExtra = (bookingId) => {
+    if (!window.confirm("Remove the extra payment from this order?")) return;
+    patchBooking(bookingId, { extraPaid: 0, extraMethod: null }, `Extra payment removed from #${bookingId}.`, "info");
+  };
 
   const handleToggleServiceCompleted = (bookingId) => {
     const completed = !adminBookings.find(b => b.id === bookingId).serviceCompleted;
@@ -4013,7 +4036,7 @@ function App() {
               </div>
               <div className="p-4 bg-amber-50 rounded-2xl border border-amber-100">
                 <span className="text-xs text-amber-700">Funds Collected (₦)</span>
-                <p className="text-xl font-black text-amber-700">{formatNaira(adminBookings.reduce((sum, b) => sum + getCollectedAmount(b), 0))}</p>
+                <p className="text-xl font-black text-amber-700">{formatNaira(adminBookings.reduce((sum, b) => sum + amountReceived(b), 0))}</p>
               </div>
               <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-200">
                 <span className="text-xs text-zinc-600">Projected Revenue</span>
@@ -4147,7 +4170,7 @@ function App() {
 
               // ── Daily ────────────────────────────────────────────────
               const dailyBookings = adminBookings.filter(b => getBookingDay(b) === analyticsDate);
-              const dailyRevenue = dailyBookings.reduce((s, b) => s + getCollectedAmount(b), 0);
+              const dailyRevenue = dailyBookings.reduce((s, b) => s + amountReceived(b), 0);
               const dailyProjected = dailyBookings.reduce((s, b) => s + (b.finalTotal || 0), 0);
 
               // ── Weekly ───────────────────────────────────────────────
@@ -4162,7 +4185,7 @@ function App() {
                   day: dayNames[i],
                   date: day,
                   count: bs.length,
-                  revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
+                  revenue: bs.reduce((s, b) => s + amountReceived(b), 0),
                   projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
                   confirmed: bs.filter(b => b.status === "Confirmed").length
                 };
@@ -4180,7 +4203,7 @@ function App() {
                 return {
                   d: i + 1, day,
                   count: bs.length,
-                  revenue: bs.reduce((s, b) => s + getCollectedAmount(b), 0),
+                  revenue: bs.reduce((s, b) => s + amountReceived(b), 0),
                   projected: bs.reduce((s, b) => s + (b.finalTotal || 0), 0),
                   confirmed: bs.filter(b => b.status === "Confirmed").length
                 };
@@ -4295,7 +4318,7 @@ function App() {
                                 <p className="text-xs text-zinc-600">{b.time} · {b.deliveryMode}</p>
                               </div>
                               <div className="text-right flex-shrink-0">
-                                <p className="font-black text-sm text-emerald-700">{fmt(b.amountPaidOnline || b.depositPaid || 0)}</p>
+                                <p className="font-black text-sm text-emerald-700">{fmt(amountReceived(b))}</p>
                                 <p className="text-[12px] text-zinc-600">of {fmt(b.finalTotal || 0)}</p>
                               </div>
                             </div>
@@ -4548,7 +4571,8 @@ function App() {
                         { id: "all", label: `All Orders (${adminBookings.length})` },
                         { id: "pending", label: `Awaiting Credit Check (${adminBookings.filter(b => b.status === "Pending Verification").length})` },
                         { id: "confirmed", label: `Confirmed (${adminBookings.filter(b => b.status === "Confirmed").length})` },
-                        { id: "balance_due", label: `Balance Due (${adminBookings.filter(b => b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid).length})` }
+                        { id: "balance_due", label: `Balance Due (${adminBookings.filter(b => b.status !== "Declined" && balanceLeft(b) > 0).length})` },
+                        { id: "declined", label: `Declined (${adminBookings.filter(b => b.status === "Declined").length})` }
                       ].map(f => (
                         <button
                           key={f.id}
@@ -4606,7 +4630,8 @@ function App() {
                     .filter(b => {
                       if (adminBookingsFilter === "pending" && b.status !== "Pending Verification") return false;
                       if (adminBookingsFilter === "confirmed" && b.status !== "Confirmed") return false;
-                      if (adminBookingsFilter === "balance_due" && !(b.status !== "Declined" && b.dueAtSalon > 0 && !b.balancePaid)) return false;
+                      if (adminBookingsFilter === "declined" && b.status !== "Declined") return false;
+                      if (adminBookingsFilter === "balance_due" && !(b.status !== "Declined" && balanceLeft(b) > 0)) return false;
                       const q = adminSearchQuery.trim().toLowerCase();
                       if (q) {
                         const hay = `${b.id || ""} ${b.clientName || ""} ${b.clientPhone || ""} ${b.serviceName || ""}`.toLowerCase();
@@ -4678,11 +4703,32 @@ function App() {
                                 <span>Amount Paid Online:</span>
                                 <span>{formatNaira(b.amountPaidOnline || b.depositPaid || 0)}</span>
                               </div>
-                              {b.dueAtSalon > 0 && (
-                                <div className={`flex sm:justify-end gap-2 font-semibold text-[13px] ${b.balancePaid ? "text-emerald-700" : "text-amber-800"}`}>
-                                  <span>{b.balancePaid ? `Balance Paid (${b.balanceMethod}):` : "Balance Due at Pickup:"}</span>
-                                  <span>{formatNaira(b.dueAtSalon)}</span>
+                              {b.extraPaid > 0 && (
+                                <div className="flex sm:justify-end gap-2 font-semibold text-[13px] text-emerald-700">
+                                  <span>Extra Paid ({b.extraMethod}):</span>
+                                  <span>{formatNaira(b.extraPaid)}</span>
                                 </div>
+                              )}
+                              {b.balancePaid && (
+                                <div className="flex sm:justify-end gap-2 font-semibold text-[13px] text-emerald-700">
+                                  <span>Balance Paid ({b.balanceMethod}):</span>
+                                  <span>{formatNaira(b.balancePaidAmount || b.dueAtSalon)}</span>
+                                </div>
+                              )}
+                              {balanceLeft(b) > 0 && (
+                                <div className="flex sm:justify-end gap-2 font-semibold text-[13px] text-amber-800">
+                                  <span>Balance Due at Pickup:</span>
+                                  <span>{formatNaira(balanceLeft(b))}</span>
+                                </div>
+                              )}
+                              {!isDeclined && (b.extraPaid > 0 || b.balancePaid) && (
+                                <div className="flex sm:justify-end gap-2 font-black text-emerald-800">
+                                  <span>Total Received:</span>
+                                  <span>{formatNaira(amountReceived(b))}</span>
+                                </div>
+                              )}
+                              {amountReceived(b) > b.finalTotal && (
+                                <p className="text-[13px] font-semibold text-rose-700">{formatNaira(amountReceived(b) - b.finalTotal)} more than the price</p>
                               )}
                               {b.paymentReference && (
                                 <p className="font-mono text-[12px] text-zinc-600">Ref: {b.paymentReference}</p>
@@ -4691,7 +4737,7 @@ function App() {
                           </div>
 
                           {/* Balance Collection Confirmation (Cash or Transfer) */}
-                          {!isDeclined && b.dueAtSalon > 0 && (
+                          {!isDeclined && (b.balancePaid || balanceLeft(b) > 0) && (
                             <div className={`mt-2 px-3 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
                               b.balancePaid
                                 ? "bg-emerald-50/70 border-emerald-200 text-emerald-900"
@@ -4701,7 +4747,7 @@ function App() {
                                 <>
                                   <div className="flex items-center gap-2 flex-wrap">
                                     <span className="font-bold text-emerald-800">
-                                      Balance of {formatNaira(b.dueAtSalon)} received via {b.balanceMethod} ✓
+                                      Balance of {formatNaira(b.balancePaidAmount || b.dueAtSalon)} received via {b.balanceMethod} ✓
                                     </span>
                                     {b.balancePaidAt && (
                                       <span className="text-[12px] text-zinc-600">
@@ -4719,7 +4765,7 @@ function App() {
                               ) : (
                                 <>
                                   <span>
-                                    <strong>Balance Due ({formatNaira(b.dueAtSalon)}):</strong> Confirm how you received it:
+                                    <strong>Balance Due ({formatNaira(balanceLeft(b))}):</strong> Confirm how you received it:
                                   </span>
                                   <div className="flex items-center gap-2">
                                     <button
@@ -4739,6 +4785,65 @@ function App() {
                               )}
                             </div>
                           )}
+
+                          {/* Extra money, on top of the amounts above */}
+                          {!isDeclined && (extraEntry?.id === b.id ? (
+                            <div className="mt-2 px-3 py-3 rounded-xl border bg-rose-50/60 border-rose-200 text-xs text-zinc-800 space-y-2">
+                              <label className="block font-bold" htmlFor={`extra-${b.id}`}>How much extra did {b.clientName} pay?</label>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <input
+                                  id={`extra-${b.id}`}
+                                  type="text"
+                                  inputMode="numeric"
+                                  autoComplete="off"
+                                  autoFocus
+                                  value={extraEntry.amount && Number(extraEntry.amount).toLocaleString("en-NG")}
+                                  onChange={(e) => setExtraEntry({ id: b.id, amount: e.target.value.replace(/\D/g, "").slice(0, 8) })}
+                                  placeholder="e.g. 2,000"
+                                  className="w-32 px-3 py-1.5 rounded-lg border border-zinc-300 bg-white font-bold focus:outline-none focus:ring-2 focus:ring-rose-300"
+                                />
+                                {["Cash", "Transfer"].map(method => (
+                                  <button
+                                    key={method}
+                                    type="button"
+                                    disabled={!Number(extraEntry.amount)}
+                                    onClick={() => handleSaveExtra(b.id, method)}
+                                    className={`px-3 py-1.5 rounded-lg text-white font-bold text-[13px] transition cursor-pointer disabled:opacity-40 ${
+                                      method === "Cash" ? "bg-zinc-900 hover:bg-zinc-800" : "bg-rose-600 hover:bg-rose-700"
+                                    }`}>
+                                    Save {method}
+                                  </button>
+                                ))}
+                                <button
+                                  type="button"
+                                  onClick={() => setExtraEntry(null)}
+                                  className="px-1 text-[13px] font-bold text-zinc-600 underline cursor-pointer">
+                                  Cancel
+                                </button>
+                              </div>
+                              <p className="text-[13px] text-zinc-600">
+                                Type only the extra, not the whole payment. Total received will be{" "}
+                                <strong className="text-zinc-900">{formatNaira(amountReceived({ ...b, extraPaid: Number(extraEntry.amount) }))}</strong>.
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px] font-bold">
+                              <button
+                                type="button"
+                                onClick={() => setExtraEntry({ id: b.id, amount: b.extraPaid ? String(b.extraPaid) : "" })}
+                                className="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition cursor-pointer">
+                                {b.extraPaid > 0 ? "Change Extra" : "+ Client Paid More"}
+                              </button>
+                              {b.extraPaid > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveExtra(b.id)}
+                                  className="text-zinc-600 hover:text-rose-600 underline cursor-pointer">
+                                  Remove Extra
+                                </button>
+                              )}
+                            </div>
+                          ))}
 
                           {/* Action Area based on Verification State */}
                           {isPending && (
@@ -4772,7 +4877,7 @@ function App() {
 
                                 <button
                                   type="button"
-                                  onClick={() => handleDeclineBooking(b.id)}
+                                  onClick={() => handleDeclineBooking(b)}
                                   className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-300 flex items-center gap-1 transition">
                                   <span>Decline</span>
                                 </button>
@@ -4814,19 +4919,34 @@ function App() {
                                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center gap-1 transition">
                                   <span>WhatsApp Thank You</span>
                                 </a>
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeclineBooking(b)}
+                                  className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-300 transition cursor-pointer">
+                                  Cancel Order
+                                </button>
                               </div>
                             </div>
                           )}
 
                           {isDeclined && (
-                            <div className="mt-2 pt-2 border-t border-zinc-200 flex items-center justify-between text-xs text-rose-700">
+                            <div className="mt-2 pt-2 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700">
                               <span>Declined / Payment Not Seen</span>
-                              <button
-                                type="button"
-                                onClick={() => handleVerifyPayment(b.id)}
-                                className="font-bold underline text-xs">
-                                Re-verify Payment
-                              </button>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <button
+                                  type="button"
+                                  onClick={() => handleVerifyPayment(b.id)}
+                                  className="font-bold underline text-xs cursor-pointer">
+                                  Re-verify Payment
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteBooking(b)}
+                                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer">
+                                  Delete Order
+                                </button>
+                              </div>
                             </div>
                           )}
 
@@ -5412,14 +5532,28 @@ function App() {
                       <td className="px-3 py-2">Amount Paid Online:</td>
                       <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.amountPaidOnline || receiptToPrint.depositPaid || 0)}</td>
                     </tr>
-                    {receiptToPrint.dueAtSalon > 0 && (
-                      <tr className={receiptToPrint.balancePaid ? "text-emerald-700" : "text-amber-800"}>
-                        <td className="px-3 py-2">
-                          {receiptToPrint.balancePaid
-                            ? `Balance Paid (${receiptToPrint.balanceMethod || "Studio"}):`
-                            : "Balance Due at Studio / Delivery:"}
-                        </td>
-                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.dueAtSalon)}</td>
+                    {receiptToPrint.extraPaid > 0 && (
+                      <tr className="text-emerald-700">
+                        <td className="px-3 py-2">Extra Paid ({receiptToPrint.extraMethod}):</td>
+                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.extraPaid)}</td>
+                      </tr>
+                    )}
+                    {receiptToPrint.balancePaid && (
+                      <tr className="text-emerald-700">
+                        <td className="px-3 py-2">Balance Paid ({receiptToPrint.balanceMethod || "Studio"}):</td>
+                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(receiptToPrint.balancePaidAmount || receiptToPrint.dueAtSalon)}</td>
+                      </tr>
+                    )}
+                    {balanceLeft(receiptToPrint) > 0 && (
+                      <tr className="text-amber-800">
+                        <td className="px-3 py-2">Balance Due at Studio / Delivery:</td>
+                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(balanceLeft(receiptToPrint))}</td>
+                      </tr>
+                    )}
+                    {receiptToPrint.extraPaid > 0 && receiptToPrint.status !== "Declined" && (
+                      <tr className="text-zinc-900 border-t border-zinc-200">
+                        <td className="px-3 py-2">Total Received:</td>
+                        <td className="px-3 py-2 text-right font-black text-sm">{formatNaira(amountReceived(receiptToPrint))}</td>
                       </tr>
                     )}
                   </tfoot>

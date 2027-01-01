@@ -121,6 +121,8 @@ In the Supabase SQL Editor, run [`supabase/migrations/20261231120000_visits.sql`
 
 If you used the earlier version, open the portal in the same browser you used before. Click **Move to Database** to bring over the orders and settings saved there.
 
+To record money a client paid on top of what was asked for (**Client Paid More** on an order), run [`supabase/migrations/20270101120000_extra_paid.sql`](supabase/migrations/20270101120000_extra_paid.sql) in the Supabase SQL Editor first.
+
 ### 9. Link a Google Sheet (optional)
 
 The sheet collects bookings every 10 minutes. Orders deleted in the portal stay in the sheet.

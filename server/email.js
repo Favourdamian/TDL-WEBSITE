@@ -1,5 +1,5 @@
 import { waitUntil } from "@vercel/functions";
-import { formatNaira } from "../shared/catalog.js";
+import { amountReceived, balanceLeft, formatNaira } from "../shared/catalog.js";
 import { rpc } from "./db.js";
 
 const env = (name) => (process.env[name] || "").trim();
@@ -64,7 +64,8 @@ export async function sendOwnerEmail(ownerEmail, booking) {
 export async function sendThankYouEmail(booking, ownerEmail) {
   await send(env("EMAILJS_TEMPLATE_ID") || ownerTemplate(), {
     ...bookingParams(booking),
-    amount_paid: formatNaira(booking.amountPaidOnline || booking.depositPaid),
+    amount_paid: formatNaira(amountReceived(booking)),
+    balance_due: formatNaira(balanceLeft(booking)),
     status: "Payment received, booking confirmed. Thank you!",
     to_name: booking.clientName,
     to_email: booking.clientEmail,

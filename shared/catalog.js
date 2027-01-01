@@ -197,6 +197,19 @@ export function paystackFee(amount) {
   return Math.min(2000, Math.ceil(total) - amount);
 }
 
+// Money received so far for a booking: paid when booking, the balance, and anything extra
+export function amountReceived(b) {
+  if (b.status === "Declined") return 0;
+  const balance = b.balancePaid ? b.balancePaidAmount || b.dueAtSalon || 0 : 0;
+  return (b.amountPaidOnline || b.depositPaid || 0) + balance + (b.extraPaid || 0);
+}
+
+// What the client still owes. Extra money paid early reduces the balance.
+export function balanceLeft(b) {
+  const balance = b.balancePaid ? b.balancePaidAmount || b.dueAtSalon || 0 : 0;
+  return Math.max(0, (b.dueAtSalon || 0) - balance - (b.extraPaid || 0));
+}
+
 // Any way a customer writes a Nigerian number -> the 234... form WhatsApp links need
 export function toWhatsAppNumber(phone) {
   return "234" + phone.replace(/\D/g, "").replace(/^(00)?234/, "").replace(/^0/, "");

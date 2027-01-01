@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
 import { drawSlice, newPromoCode } from "../server/wheel.js";
-import { paystackFee, toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
+import { amountReceived, balanceLeft, paystackFee, toCalendarRange, toWhatsAppNumber } from "../shared/catalog.js";
 import { OWNER, PUBLISHABLE, SECRET, STRANGER, startFakeSupabase, tokenFor } from "./fake-supabase.js";
 
 const realFetch = globalThis.fetch;
@@ -260,6 +260,8 @@ test("the Google Sheet export needs its own key and leaves out unpaid Paystack o
   assert.equal(exported[0][0], body.booking.id);
   assert.equal(exported[0][headers.indexOf("Phone")], "08030000000");
   assert.equal(exported[0][headers.indexOf("Total (NGN)")], 9450);
+  assert.equal(exported[0][headers.indexOf("Extra Paid (NGN)")], 0);
+  assert.equal(exported[0][headers.indexOf("Total Received (NGN)")], 5000);
   await denied(supabase.run("authenticated", STRANGER.id, "select public.api_export_bookings()"));
   await denied(supabase.run("anon", null, "select public.api_export_bookings()"));
 });
@@ -294,6 +296,30 @@ test("the owner can manage orders but not rewrite prices", async () => {
   assert.equal((await as("update public.bookings set status = 'Confirmed' returning id")).length, 1);
   await denied(as("update public.bookings set final_total = 1"));
   await denied(as("select * from public.admins"));
+});
+
+test("extra money from a client is added to the total and reduces the balance", async () => {
+  const { body } = await post(api.bookings, order());
+  const { id, paymentReference: reference } = body.booking; // 9,450 in all, 5,000 paid
+  const as = (sql) => supabase.run("authenticated", OWNER.id, sql);
+  await as("update public.bookings set status = 'Confirmed', extra_paid = 2000, extra_method = 'Transfer'");
+  await denied(supabase.run("anon", null, "update public.bookings set extra_paid = 1"));
+  await assert.rejects(as("update public.bookings set extra_paid = -1"), /check constraint/);
+
+  emails = [];
+  await post(api.thankClient, { reference }, { authorization: `Bearer ${tokenFor(OWNER)}` });
+  assert.equal(emails[0].template_params.amount_paid, "₦7,000");
+  assert.equal(emails[0].template_params.balance_due, "₦2,450");
+
+  const b = { id, status: "Confirmed", finalTotal: 9450, amountPaidOnline: 5000, dueAtSalon: 4450 };
+  const check = (extra, received, left) => assert.deepEqual([amountReceived({ ...b, ...extra }), balanceLeft({ ...b, ...extra })], [received, left]);
+  check({}, 5000, 4450); // also how it reads before the new columns exist
+  check({ extraPaid: 2000 }, 7000, 2450);
+  check({ extraPaid: 2000, balancePaid: true, balancePaidAmount: 2450 }, 9450, 0);
+  check({ extraPaid: 1000, balancePaid: true, balancePaidAmount: 4450 }, 10450, 0);
+  check({ extraPaid: 6000 }, 11000, 0);
+  check({ extraPaid: 0, balancePaid: true, balancePaidAmount: 2450 }, 7450, 2000); // extra removed afterwards
+  check({ extraPaid: 2000, status: "Declined" }, 0, 2450);
 });
 
 test("phone numbers and appointment times are converted correctly", () => {
